@@ -1,8 +1,20 @@
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
+import { NestFactory } from '@nestjs/core'
+import { AppModule } from './app.module'
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  await app.listen(process.env.PORT ?? 3000);
+  const app = await NestFactory.create(AppModule)
+  // Swagger Config
+  const config = new DocumentBuilder()
+    .setTitle('Flyra Central Server (NestJS)')
+    .setDescription(
+      'Backend central de serviços Flyra, responsável por gerenciar todos os drones e gerenciar os outros serviços (frontend, app mobile, app desktop).'
+    )
+    .setVersion('1.0')
+    .build()
+
+  const document = SwaggerModule.createDocument(app, config)
+  SwaggerModule.setup('swagger', app, document)
+  await app.listen(process.env.PORT ?? 3000)
 }
-bootstrap();
+bootstrap()
