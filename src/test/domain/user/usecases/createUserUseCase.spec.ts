@@ -1,7 +1,7 @@
-import { UserEntity } from '../../entities/userEntity'
+import { UserEntity } from '../../../../domain/user/entities/userEntity'
 import { FakeUserRepository } from '@/test/mocks/fakeUserRepository'
-import { CreateUserUseCase } from './createUserUseCase'
-import { CreateUserErrors } from '../../errors/createUserErrors'
+import { CreateUserUseCase } from '../../../../domain/user/usecases/createUser/createUserUseCase'
+import { CreateUserErrors } from '../../../../domain/user/errors/createUserErrors'
 
 let fakeUserRepository = new FakeUserRepository()
 let createUserUseCase = new CreateUserUseCase(fakeUserRepository)

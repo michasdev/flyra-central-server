@@ -1,11 +1,16 @@
 /**
- * `TargetPersistence` as Entity to persist on database and
- * `DomainAggreate` as Aggregate entity from domain
- * @method toPersistence receives a `DomainAggreate` target and transform it on `TargetPersistence`
- * @method toDomain receives a `TargetPersistence` target and transform it on `DomainAggreate`
+ * `TargetPrismaPersistence` as Entity to persist on database and
+ * `DomainEntity` as Aggregate entity from domain
+ * @method toPersistence receives a `DomainEntity` target and transform it on `TargetPrismaPersistence`
+ * @method toDomain receives a `TargetPrismaPersistence` target and transform it on `DomainEntity`
  *
  */
-export interface IMapperContract<TargetPersistence, DomainAggreate> {
-  toPersistence: (target: DomainAggreate) => TargetPersistence
-  toDomain: (target: TargetPersistence) => DomainAggreate
+export abstract class MapperContract {
+  static toPersistence<TargetPrismaPersistence, DomainEntity>(target: DomainEntity): TargetPrismaPersistence {
+    throw new Error("Method not implemented.");
+  }
+
+  static toDomain<TargetPrismaPersistence, DomainEntity>(target: TargetPrismaPersistence): DomainEntity {
+    throw new Error("Method not implemented.");
+  }
 }

@@ -19,11 +19,11 @@ model User {
   email        String        @unique
   password     String
   role         UserRole      @default(USER)
-  organization Organization? @relation(fields: [organizationId], references: [id])
+  organization Organization @relation(fields: [organizationId], references: [id])
 
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
-  organizationId String?
+  organizationId String
 
   @@map("users")
 }
