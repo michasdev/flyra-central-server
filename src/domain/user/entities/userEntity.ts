@@ -1,5 +1,6 @@
 import { $Enums } from '@prisma/client'
 import { Replace } from '@shared/utils'
+import { Exclude, Expose } from 'class-transformer'
 import { randomUUID } from 'crypto'
 
 export interface IUserSchema {
@@ -13,11 +14,17 @@ export interface IUserSchema {
 }
 
 export class UserEntity {
+  @Exclude()
   private props: IUserSchema
+
+  @Exclude()
   private _id: string
 
   constructor(
-    props: Replace<IUserSchema, { createdAt?: Date; updatedAt?: Date, role?: $Enums.UserRole }>,
+    props: Replace<
+      IUserSchema,
+      { createdAt?: Date; updatedAt?: Date; role?: $Enums.UserRole }
+    >,
     options: { id?: string } = {}
   ) {
     this.props = {
@@ -29,10 +36,12 @@ export class UserEntity {
     this._id = options.id || randomUUID()
   }
 
+  @Expose()
   get id(): string {
     return this._id
   }
 
+  @Expose()
   get role(): $Enums.UserRole {
     return this.props.role
   }
@@ -41,6 +50,7 @@ export class UserEntity {
     this.props.role = role
   }
 
+  @Expose()
   get organizationId(): string {
     return this.props.organizationId
   }
@@ -49,6 +59,7 @@ export class UserEntity {
     this.props.organizationId = organizationId
   }
 
+  @Expose()
   get email(): string {
     return this.props.email
   }
@@ -57,6 +68,7 @@ export class UserEntity {
     this.props.email = email
   }
 
+  @Exclude()
   get password(): string {
     return this.props.password
   }
@@ -65,6 +77,7 @@ export class UserEntity {
     this.props.password = password
   }
 
+  @Expose()
   get name(): string {
     return this.props.name
   }
@@ -73,10 +86,12 @@ export class UserEntity {
     this.props.name = name
   }
 
+  @Expose()
   get createdAt(): Date {
     return this.props.createdAt
   }
 
+  @Expose()
   get updatedAt(): Date {
     return this.props.updatedAt
   }

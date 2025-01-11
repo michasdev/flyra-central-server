@@ -25,7 +25,7 @@ export class UserMapper implements MapperContract {
         role: target.role,
         createdAt: target.createdAt,
         updatedAt: target.updatedAt,
-        organizationId: target.organizationId
+        organizationId: target.organizationId || ''
       },
       { id: target.id }
     )

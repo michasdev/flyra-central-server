@@ -46,9 +46,6 @@ describe('CreateUserUseCase', () => {
 
     expect(exec.isLeft()).toBeTruthy()
     expect(exec.isRight()).toBeFalsy()
-
-    if (exec.isLeft()) {
-      expect(exec.value.message).toEqual("User already exists")
-    }
+    expect(exec.value.errorValue).toEqual('User already exists')
   })
 })
