@@ -24,6 +24,7 @@
       "@infra/*": ["src/infra/*"],
       "@domain/*": ["src/domain/*"],
       "@core/*": ["src/core/*"],
+      "@test/*": ["src/test/*"]
     },
     "strict": true
   },

@@ -6,7 +6,7 @@ export interface IUserSchema {
   email: string
   password: string
   organizationId: string
-  role: UserRole
+  role?: UserRole
   createdAt: Date
   updatedAt: Date
 }
@@ -17,7 +17,7 @@ export class UserEntity {
 
   constructor(
     props: Replace<IUserSchema, { createdAt?: Date; updatedAt?: Date }>,
-    options: {id?: string} = {}
+    options: { id?: string } = {}
   ) {
     this.props = {
       ...props,
@@ -33,11 +33,19 @@ export class UserEntity {
   }
 
   get role(): UserRole {
-    return this.props.role
+    return this.props.role || UserRole.USER
   }
 
   set role(role: UserRole) {
     this.props.role = role
+  }
+
+  get organizationId(): string {
+    return this.props.organizationId
+  }
+
+  set organizationId(organizationId: string) {
+    this.props.organizationId = organizationId
   }
 
   get email(): string {
