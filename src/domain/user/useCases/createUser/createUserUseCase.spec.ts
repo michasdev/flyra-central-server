@@ -1,6 +1,7 @@
 import { UserEntity } from '../../entities/userEntity'
 import { FakeUserRepository } from '@/test/mocks/fakeUserRepository'
 import { CreateUserUseCase } from './createUserUseCase'
+import { CreateUserErrors } from '../../errors/createUserErrors'
 
 let fakeUserRepository = new FakeUserRepository()
 let createUserUseCase = new CreateUserUseCase(fakeUserRepository)
@@ -24,6 +25,30 @@ describe('CreateUserUseCase', () => {
     if (exec.isRight()) {
       expect(exec.value.getResult().user).toBeInstanceOf(UserEntity)
       expect(fakeUserRepository.users).toEqual([exec.value.getResult().user])
+    }
+  })
+
+  it('should not create a new user if email already exists', async () => {
+    const user = new UserEntity({
+      email: 'fakeMail',
+      name: 'fakeName',
+      password: 'fakePassword',
+      organizationId: 'fake'
+    })
+
+    fakeUserRepository.users.push(user)
+    const exec = await createUserUseCase.run({
+      email: 'fakeMail',
+      name: 'fakeName',
+      organizationId: 'fakeOrgId',
+      password: 'fakePassword'
+    })
+
+    expect(exec.isLeft()).toBeTruthy()
+    expect(exec.isRight()).toBeFalsy()
+
+    if (exec.isLeft()) {
+      expect(exec.value.message).toEqual("User already exists")
     }
   })
 })
