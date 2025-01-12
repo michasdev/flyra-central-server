@@ -1,0 +1,29 @@
+import { MiddlewareConsumer, Module } from '@nestjs/common'
+import { AuthController } from './auth.controller'
+import { JwtStrategy } from '@/domain/auth/strategies/jwt.strategy'
+import { LocalStrategy } from '@/domain/auth/strategies/local.strategy'
+import { SignInUseCase } from '@/domain/auth/usecases/signInUseCase'
+import { ValidateUserUseCase } from '@/domain/auth/usecases/validateUserUseCase'
+import { DatabaseModule } from '@/infra/database/database.module'
+import { JwtModule } from '@nestjs/jwt'
+import { UserModule } from '../user/user.module'
+import { SignInDTOValidateMiddleware } from '../../middlewares/signInDTOValidator.middleware'
+import { AccessControlService } from './access-control.service'
+
+@Module({
+  controllers: [AuthController],
+  providers: [LocalStrategy, JwtStrategy, ValidateUserUseCase, SignInUseCase, AccessControlService],
+  imports: [
+    DatabaseModule,
+    UserModule,
+    JwtModule.register({
+      secret: process.env.JWT_SECRET,
+      signOptions: { expiresIn: process.env.JWT_EXPIRES_IN }
+    })
+  ]
+})
+export class AuthModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(SignInDTOValidateMiddleware).forRoutes('auth/signIn')
+  }
+}

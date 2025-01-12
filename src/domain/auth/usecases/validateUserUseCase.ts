@@ -1,0 +1,39 @@
+import { IUseCaseContract } from '@/shared/domain/contracts/useCase.contract'
+import { Either, left, Result, right } from '@/shared/domain/core'
+import { Injectable } from '@nestjs/common'
+import { ValidateUserErrors } from '../errors/validateUserErrors'
+import { UserEntity } from '@/domain/user/entities/userEntity'
+import { UserRepositoryContract } from '@/domain/user/contracts/userRepository.contract'
+import { compare } from 'bcrypt'
+
+interface IValidateUserUseCaseInput {
+  email: string
+  password: string
+}
+
+export type TValidateUserUseCaseOutput = Either<
+  ValidateUserErrors.InvalidCredentials,
+  Result<UserEntity>
+>
+
+@Injectable()
+export class ValidateUserUseCase
+  implements
+    IUseCaseContract<IValidateUserUseCaseInput, TValidateUserUseCaseOutput>
+{
+  constructor(private readonly userRepository: UserRepositoryContract) {}
+
+  async run({
+    email,
+    password
+  }: IValidateUserUseCaseInput): Promise<TValidateUserUseCaseOutput> {
+    const user = await this.userRepository.findByEmail(email)
+    if (user) {
+      const matchPassword = await compare(password, user.password)
+      if (matchPassword) {
+        return right(Result.ok(user))
+      }
+    }
+    return left(new ValidateUserErrors.InvalidCredentials())
+  }
+}

@@ -1,0 +1,23 @@
+import { Strategy } from 'passport-local'
+import { PassportStrategy } from '@nestjs/passport'
+import { Injectable, UnauthorizedException } from '@nestjs/common'
+import {
+  ValidateUserUseCase
+} from '../usecases/validateUserUseCase'
+import { CheckResultInterceptor } from '@/infra/http/interceptors/checkResult.interceptor'
+import { UserEntity } from '@/domain/user/entities/userEntity'
+import { Result } from '@/shared/domain/core'
+
+@Injectable()
+export class LocalStrategy extends PassportStrategy(Strategy) {
+  constructor(private validateUserUseCase: ValidateUserUseCase) {
+    super({
+      usernameField: 'email'
+    })
+  }
+
+  async validate(email: string, password: string): Promise<Result<UserEntity>> {
+    const user = await this.validateUserUseCase.run({ email, password })
+    return CheckResultInterceptor(user)
+  }
+}

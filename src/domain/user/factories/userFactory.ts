@@ -1,3 +1,4 @@
+import { Role } from '@/shared/constants/enums/rolesEnum'
 import { UserEntity } from '../entities/userEntity'
 
 type Override = Partial<UserEntity>
@@ -9,6 +10,7 @@ export const makeUser = ({ id, ...user }: Override): UserEntity => {
       email: 'fake email',
       password: 'fake password',
       organizationId: user.organizationId ?? 'fakeorgID',
+      role: user.role ?? Role.ORG_OBSERVER,
       ...user
     },
     { id }

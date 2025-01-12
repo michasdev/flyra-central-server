@@ -4,10 +4,6 @@ import { Observable } from 'rxjs'
 import { Role } from '@/shared/constants/enums/rolesEnum'
 import { ROLE_KEY } from '@/shared/decorators/roles.decorator'
 import { AccessControlService } from '../modules/auth/access-control.service'
-export class TokenDto {
-  id: number
-  role: Role
-}
 
 @Injectable()
 export class RoleGuard implements CanActivate {
@@ -25,12 +21,13 @@ export class RoleGuard implements CanActivate {
     ])
 
     const request = context.switchToHttp().getRequest()
-    const token = request['token'] as TokenDto
+    const user = request.user;
+    if(!user) return false;
 
     for (let role of requiredRoles) {
       const result = this.accessControlService.isAuthorized({
         requiredRole: role,
-        currentRole: token.role
+        currentRole: user.role
       })
 
       if (result) {

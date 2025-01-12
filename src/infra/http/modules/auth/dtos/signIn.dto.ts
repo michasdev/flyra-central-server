@@ -11,7 +11,7 @@ export class SignInDTO {
   @MinLength(6)
   password: string
 
-  @IsUUID()
-  @IsNotEmpty()
-  organizationId: string
+//   @IsUUID()
+//   @IsNotEmpty()
+//   organizationId: string
 }
