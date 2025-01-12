@@ -14,11 +14,11 @@ datasource db {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  name         String
-  email        String       @unique
-  password     String
-  role         UserRole     @default(USER)
+  id       String   @id @default(cuid())
+  name     String
+  email    String   @unique
+  password String
+  role     UserRole @default(ORG_OBSERVER)
   // organization Organization? @relation(fields: [organizationId], references: [id])
 
   createdAt      DateTime @default(now())
@@ -41,7 +41,8 @@ model User {
 // }
 
 enum UserRole {
+  ORG_ADMIN
+  ORG_OPERATOR
+  ORG_OBSERVER
   SYSTEM_ADMIN
-  ORGANIZATION_ADMIN
-  USER
 }

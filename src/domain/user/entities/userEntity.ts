@@ -1,4 +1,4 @@
-import { $Enums } from '@prisma/client'
+import { Role } from '@/shared/constants/enums/rolesEnum'
 import { Replace } from '@shared/utils'
 import { Exclude, Expose } from 'class-transformer'
 import { randomUUID } from 'crypto'
@@ -8,7 +8,7 @@ export interface IUserSchema {
   email: string
   password: string
   organizationId: string
-  role: $Enums.UserRole
+  role: Role
   createdAt: Date
   updatedAt: Date
 }
@@ -23,7 +23,7 @@ export class UserEntity {
   constructor(
     props: Replace<
       IUserSchema,
-      { createdAt?: Date; updatedAt?: Date; role?: $Enums.UserRole }
+      { createdAt?: Date; updatedAt?: Date }
     >,
     options: { id?: string } = {}
   ) {
@@ -31,7 +31,6 @@ export class UserEntity {
       ...props,
       createdAt: props.createdAt || new Date(),
       updatedAt: props.updatedAt || new Date(),
-      role: props.role || $Enums.UserRole.USER
     }
     this._id = options.id || randomUUID()
   }
@@ -42,11 +41,11 @@ export class UserEntity {
   }
 
   @Expose()
-  get role(): $Enums.UserRole {
+  get role(): Role {
     return this.props.role
   }
 
-  set role(role: $Enums.UserRole) {
+  set role(role: Role) {
     this.props.role = role
   }
 

@@ -4,15 +4,15 @@ import { HttpStatus, Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@domain/user/contracts/userRepository.contract'
 import { UserEntity } from '@domain/user/entities/userEntity'
 import { hash } from 'bcrypt'
-import { $Enums } from '@prisma/client'
 import { CreateUserErrors } from '../../errors/createUserErrors'
+import { Role } from '@/shared/constants/enums/rolesEnum'
 
 interface ICreateUserUseCaseInput {
   name: string
   email: string
   password: string
   organizationId: string
-  role?: $Enums.UserRole
+  role: Role
 }
 
 type TCreateUserUseCaseOutput = Either<
@@ -23,7 +23,7 @@ type TCreateUserUseCaseOutput = Either<
       id: string
       name: string
       email: string
-      role: $Enums.UserRole
+      role: Role
       organizationId: string
     }
   }>
@@ -45,7 +45,7 @@ export class CreateUserUseCase
       name: data.name,
       password: await hash(data.password, 10),
       organizationId: data.organizationId,
-      role: data.role ?? $Enums.UserRole.USER
+      role: data.role
     })
 
     await this.userRepository.create(user)

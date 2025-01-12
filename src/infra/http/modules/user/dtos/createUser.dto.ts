@@ -1,12 +1,12 @@
-import { $Enums } from '@prisma/client'
 import {
   IsEmail,
-  IsOptional,
   IsString,
   IsNotEmpty,
   IsUUID,
-  IsEnum
+  IsEnum,
+  MinLength
 } from 'class-validator'
+import { Role } from '@/shared/constants/enums/rolesEnum';
 
 export class CreateUserDTO {
   @IsString()
@@ -19,13 +19,14 @@ export class CreateUserDTO {
 
   @IsString()
   @IsNotEmpty()
+  @MinLength(6)
   password: string
 
   @IsUUID()
   @IsNotEmpty()
   organizationId: string
 
-  @IsEnum($Enums.UserRole)
-  @IsOptional()
-  role?: $Enums.UserRole
+  @IsEnum(Role)
+  @IsNotEmpty()
+  role: Role
 }

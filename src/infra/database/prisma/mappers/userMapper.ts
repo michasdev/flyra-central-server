@@ -1,6 +1,7 @@
+import { Role } from '@/shared/constants/enums/rolesEnum'
 import { MapperContract } from '@/shared/domain/contracts/mapper.contract'
 import { UserEntity } from '@domain/user/entities/userEntity'
-import { $Enums, User as UserRaw } from '@prisma/client'
+import { User as UserRaw } from '@prisma/client'
 
 export class UserMapper implements MapperContract {
   static toPersistence(target: UserEntity): UserRaw {
@@ -22,7 +23,7 @@ export class UserMapper implements MapperContract {
         name: target.name,
         email: target.email,
         password: target.password,
-        role: target.role,
+        role: target.role as Role,
         createdAt: target.createdAt,
         updatedAt: target.updatedAt,
         organizationId: target.organizationId || ''
