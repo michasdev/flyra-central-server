@@ -1,0 +1,33 @@
+import { MapperContract } from '@/shared/domain/contracts/mapper.contract'
+import { UserEntity } from '@domain/user/entities/userEntity'
+import { $Enums, User as UserRaw } from '@prisma/client'
+
+export class UserMapper implements MapperContract {
+  static toPersistence(target: UserEntity): UserRaw {
+    return {
+      id: target.id,
+      email: target.email,
+      name: target.name,
+      password: target.password,
+      role: target.role,
+      createdAt: target.createdAt,
+      updatedAt: target.updatedAt,
+      organizationId: target.organizationId
+    }
+  }
+
+  static toDomain(target: UserRaw): UserEntity {
+    return new UserEntity(
+      {
+        name: target.name,
+        email: target.email,
+        password: target.password,
+        role: target.role,
+        createdAt: target.createdAt,
+        updatedAt: target.updatedAt,
+        organizationId: target.organizationId || ''
+      },
+      { id: target.id }
+    )
+  }
+}
