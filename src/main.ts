@@ -2,6 +2,7 @@ import { NestFactory, Reflector } from '@nestjs/core'
 import { AppModule } from './app.module'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common'
+import { BootstrapLog } from './shared/utils/bootstrapLog'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
@@ -19,6 +20,19 @@ async function bootstrap() {
 
   app.useGlobalPipes(new ValidationPipe())
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)))
-  await app.listen(process.env.PORT ?? 3000)
+  await app.listen(process.env.PORT ?? 3000, async () => {
+    BootstrapLog({
+      config: {
+        environment: process.env.ENVIRONMENT ?? 'development',
+        hostname: await app.getUrl() ?? 'localhost',
+        package_json_body: {
+          name: 'Flyra Central Server',
+          version: '1.0.0'
+        },
+        database_url: process.env.DATABASE_URL ?? 'none',
+        swagger: true
+      }
+    })
+  })
 }
 bootstrap()

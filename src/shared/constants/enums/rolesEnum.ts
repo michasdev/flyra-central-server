@@ -2,7 +2,7 @@ export enum Role {
   ORG_ADMIN = 'ORG_ADMIN',
   ORG_OPERATOR = 'ORG_OPERATOR',
   ORG_OBSERVER = 'ORG_OBSERVER',
-  SYSTEM_ADMIN = 'SYSTEM_ADMIN'
+  SYSTEM_ADMIN = 'SYSTEM_ADMIN',
 }
 
 // Administrador da Organização:

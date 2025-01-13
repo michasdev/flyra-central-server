@@ -19,7 +19,7 @@ model User {
   email      String   @unique
   password   String
   role       UserRole @default(ORG_OBSERVER)
-  jwtVersion Int      @default(0) 
+  jwtVersion Int      @default(0)
   // organization Organization? @relation(fields: [organizationId], references: [id])
 
   createdAt      DateTime @default(now())
@@ -28,6 +28,15 @@ model User {
 
   @@map("users")
 }
+
+model JwtBlacklist {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  expiresAt DateTime
+
+  @@map("jwt_blacklist")  
+}
+
 
 // model Organization {
 //   id          String  @id @default(cuid())
