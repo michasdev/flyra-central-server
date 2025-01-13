@@ -9,16 +9,23 @@ import { JwtModule } from '@nestjs/jwt'
 import { UserModule } from '../user/user.module'
 import { SignInDTOValidateMiddleware } from '../../middlewares/signInDTOValidator.middleware'
 import { AccessControlService } from './access-control.service'
+import { ENVIRONMENT } from '@/config/environment'
 
 @Module({
   controllers: [AuthController],
-  providers: [LocalStrategy, JwtStrategy, ValidateUserUseCase, SignInUseCase, AccessControlService],
+  providers: [
+    LocalStrategy,
+    JwtStrategy,
+    ValidateUserUseCase,
+    SignInUseCase,
+    AccessControlService
+  ],
   imports: [
     DatabaseModule,
     UserModule,
     JwtModule.register({
-      secret: process.env.JWT_SECRET,
-      signOptions: { expiresIn: process.env.JWT_EXPIRES_IN }
+      secret: ENVIRONMENT.JWT.SECRET,
+      signOptions: { expiresIn: ENVIRONMENT.JWT.EXPIRES_IN }
     })
   ]
 })
