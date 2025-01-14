@@ -12,6 +12,9 @@ interface ISignInUseCaseInput {
 type TSignInUseCaseOutput = Either<
   Result<UseCaseError>,
   Result<{
+    message: string
+    success: boolean,
+    user: UserEntity
     token: string
   }>
 >
@@ -34,7 +37,10 @@ export class SignInUseCase
     const jwtToken = this.jwtService.sign(payload)
     return right(
       Result.ok({
-        token: jwtToken
+        message: 'User signed in successfully',
+        success: true,
+        token: jwtToken,
+        user,
       })
     )
   }

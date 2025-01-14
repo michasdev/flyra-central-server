@@ -5,7 +5,8 @@ export namespace CreateUserErrors {
     public constructor () {
       super(false, {
         message: 'User already exists',
-        statusCode: 400
+        statusCode: 400,
+        success: false
       })
     }
   }

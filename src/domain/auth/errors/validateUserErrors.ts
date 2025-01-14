@@ -5,8 +5,9 @@ export namespace ValidateUserErrors {
   export class InvalidCredentials extends Result<UseCaseError> {
     public constructor() {
       super(false, {
-        message: 'Invalid credentials',
-        statusCode: HttpStatus.UNAUTHORIZED
+        message: 'Email ou senha incorretos',
+        statusCode: HttpStatus.UNAUTHORIZED,
+        success: false
       })
     }
   }

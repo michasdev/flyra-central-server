@@ -18,7 +18,8 @@ interface ICreateUserUseCaseInput {
 type TCreateUserUseCaseOutput = Either<
   CreateUserErrors.UserAlreadyExists,
   Result<{
-    message: string
+    message: string,
+    success: boolean,
     user: {
       id: string
       name: string
@@ -53,6 +54,7 @@ export class CreateUserUseCase
     return right(
       Result.ok({
         message: 'User created successfully',
+        success: true,
         user
       }),
       HttpStatus.CREATED
