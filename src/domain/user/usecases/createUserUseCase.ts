@@ -4,7 +4,7 @@ import { HttpStatus, Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@domain/user/contracts/userRepository.contract'
 import { UserEntity } from '@domain/user/entities/userEntity'
 import { hash } from 'bcrypt'
-import { CreateUserErrors } from '../../errors/createUserErrors'
+import { CreateUserErrors } from '../errors/createUserErrors'
 import { Role } from '@/shared/constants/enums/rolesEnum'
 
 interface ICreateUserUseCaseInput {

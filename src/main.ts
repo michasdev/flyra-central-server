@@ -21,11 +21,17 @@ async function bootstrap() {
 
   app.useGlobalPipes(new ValidationPipe())
   app.useGlobalInterceptors(new ClassSerializerInterceptor(app.get(Reflector)))
+
+  app.enableCors({
+    origin: '*', 
+    methods: 'GET,POST,PUT,DELETE'
+  })
+
   await app.listen(ENVIRONMENT.PORT, async () => {
     BootstrapLog({
       config: {
         environment: ENVIRONMENT.NODE_ENV,
-        hostname: await app.getUrl() ?? 'localhost',
+        hostname: (await app.getUrl()) ?? 'localhost',
         package_json_body: {
           name: 'Flyra Central Server',
           version: '1.0.0'

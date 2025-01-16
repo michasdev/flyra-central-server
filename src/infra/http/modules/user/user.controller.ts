@@ -4,7 +4,7 @@ import {
   Post,
 } from '@nestjs/common'
 import { CreateUserDTO } from './dtos/createUser.dto'
-import { CreateUserUseCase } from '@/domain/user/usecases/createUser/createUserUseCase'
+import { CreateUserUseCase } from '@/domain/user/usecases/createUserUseCase'
 import { CheckResultInterceptor } from '@infra/http/interceptors/checkResult.interceptor'
 import { ApiTags } from '@nestjs/swagger'
 import { Public } from '@/shared/decorators/isPublic.decorator'
