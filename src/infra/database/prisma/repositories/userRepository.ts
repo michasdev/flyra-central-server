@@ -36,8 +36,8 @@ export class UserRepository implements UserRepositoryContract {
     return UserMapper.toDomain(user)
   }
 
-  async save(user: UserEntity): Promise<void> {
-    await this.prisma.user.update({
+  async update(user: UserEntity): Promise<void> {
+    await this.prisma.user.update{
       where: {
         id: user.id
       },

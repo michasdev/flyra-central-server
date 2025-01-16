@@ -12,7 +12,7 @@ export class FakeUserRepository implements UserRepositoryContract {
   findById(id: string): Promise<UserEntity | null> {
     return Promise.resolve(this.users.find((user) => user.id === id) || null)
   }
-  save(user: UserEntity): Promise<void> {
+  update(user: UserEntity): Promise<void> {
     const { id, ...toUpdateProps } = user
     this.users.map((user) =>
       user.id === id ? { ...user, ...toUpdateProps } : user

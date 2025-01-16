@@ -4,21 +4,42 @@ import { Injectable, UnauthorizedException } from '@nestjs/common'
 import { IUserPayload } from '../models/userPayload.model'
 import { ENVIRONMENT } from '@/config/environment'
 import { FindUserUseCase } from '@/domain/user/usecases/find-user'
+import { ValidateTokenUseCase } from '../usecases/validateTokenUseCase'
+import { Request } from 'express'
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly findUserUseCase: FindUserUseCase) {
+  constructor(
+    private readonly findUserUseCase: FindUserUseCase,
+    private readonly validateTokenUseCase: ValidateTokenUseCase
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: ENVIRONMENT.JWT.SECRET
+      secretOrKey: ENVIRONMENT.JWT.SECRET,
+      passReqToCallback: true
     })
   }
 
-  async validate({ sub, ...payload }: IUserPayload) {
+  async validate(req: Request, { sub, ...payload }: IUserPayload) {
+    const authHeader = req.headers['authorization']
+    if (!authHeader) {
+      throw new UnauthorizedException('Authorization header not found')
+    }
+
+    const rawToken = authHeader.split(' ')[1]
     const user = await this.findUserUseCase.run({ id: sub })
+
     if (user.isLeft()) {
       throw new UnauthorizedException('User not found')
+    }
+
+    const isValidJwt = await this.validateTokenUseCase.run({
+      token: rawToken,
+      userId: sub
+    })
+    if (isValidJwt.isLeft()) {
+      throw new UnauthorizedException(isValidJwt.value.errorValue().message)
     }
 
     const { email, name, organizationId, role } = user.value.getResult().user
@@ -30,6 +51,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       role,
       createdAt: payload.createdAt
     }
-    return jwtPayloadUser;
+    
+    return jwtPayloadUser
   }
 }
