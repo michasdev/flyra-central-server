@@ -1,4 +1,3 @@
-import { Test, TestingModule } from '@nestjs/testing'
 import { JwtStrategy } from '@/domain/auth/strategies/jwt.strategy'
 import { FindUserUseCase } from '@/domain/user/usecases/find-user'
 import { ValidateTokenUseCase } from '@/domain/auth/usecases/validateTokenUseCase'
