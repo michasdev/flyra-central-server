@@ -10,6 +10,8 @@ import { UserModule } from '../user/user.module'
 import { SignInDTOValidateMiddleware } from '../../middlewares/signInDTOValidator.middleware'
 import { AccessControlService } from './access-control.service'
 import { ENVIRONMENT } from '@/config/environment'
+import { FindUserUseCase } from '@/domain/user/usecases/find-user'
+import { ValidateTokenUseCase } from '@/domain/auth/usecases/validateTokenUseCase'
 
 @Module({
   controllers: [AuthController],
@@ -17,6 +19,7 @@ import { ENVIRONMENT } from '@/config/environment'
     LocalStrategy,
     JwtStrategy,
     ValidateUserUseCase,
+    ValidateTokenUseCase,
     SignInUseCase,
     AccessControlService
   ],

@@ -8,7 +8,6 @@ export interface IAuthTokenSchema {
   issuedAt: Date
   expiresAt: Date
   createdAt: Date
-  revokedAt?: Date
 }
 
 export class AuthTokenEntity {
@@ -16,14 +15,14 @@ export class AuthTokenEntity {
   private _id: string
 
   constructor(
-    props: Replace<IAuthTokenSchema, { revokedAt?: Date }>,
+    props: Replace<IAuthTokenSchema, {}>,
     options: { id?: string } = {}
   ) {
     this.props = {
       ...props,
       createdAt: props.createdAt || new Date(),
       issuedAt: props.issuedAt || new Date(),
-      isRevoked: props.isRevoked || false,
+      isRevoked: props.isRevoked || false
     }
     this._id = options.id || randomUUID()
   }
