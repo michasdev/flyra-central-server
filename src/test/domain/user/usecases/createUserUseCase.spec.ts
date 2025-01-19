@@ -1,7 +1,8 @@
 import { UserEntity } from '../../../../domain/user/entities/userEntity'
 import { FakeUserRepository } from '@/test/mocks/fakeUserRepository'
-import { CreateUserUseCase } from '../../../../domain/user/usecases/createUser/createUserUseCase'
+import { CreateUserUseCase } from '../../../../domain/user/usecases/createUserUseCase'
 import { CreateUserErrors } from '../../../../domain/user/errors/createUserErrors'
+import { Role } from '@/shared/constants/enums/rolesEnum'
 
 let fakeUserRepository = new FakeUserRepository()
 let createUserUseCase = new CreateUserUseCase(fakeUserRepository)
@@ -17,6 +18,7 @@ describe('CreateUserUseCase', () => {
       email: 'fakeMail',
       name: 'fakeName',
       organizationId: 'fakeOrgId',
+      role: Role.ORG_OBSERVER,
       password: 'fakePassword'
     })
     expect(exec.isLeft()).toBeFalsy()
@@ -33,6 +35,7 @@ describe('CreateUserUseCase', () => {
       email: 'fakeMail',
       name: 'fakeName',
       password: 'fakePassword',
+      role: Role.ORG_OBSERVER,
       organizationId: 'fake'
     })
 
@@ -41,11 +44,12 @@ describe('CreateUserUseCase', () => {
       email: 'fakeMail',
       name: 'fakeName',
       organizationId: 'fakeOrgId',
+      role: Role.ORG_OBSERVER,
       password: 'fakePassword'
     })
 
     expect(exec.isLeft()).toBeTruthy()
     expect(exec.isRight()).toBeFalsy()
-    expect(exec.value.errorValue).toEqual('User already exists')
+    expect(exec.value.errorValue().message).toEqual('User already exists')
   })
 })

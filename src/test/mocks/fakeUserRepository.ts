@@ -1,6 +1,5 @@
 import { UserRepositoryContract } from '@domain/user/contracts/userRepository.contract'
 import { UserEntity } from '@domain/user/entities/userEntity'
-import { Injectable } from '@nestjs/common'
 
 export class FakeUserRepository implements UserRepositoryContract {
   public users: UserEntity[] = []

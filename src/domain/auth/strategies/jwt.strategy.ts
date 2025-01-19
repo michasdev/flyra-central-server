@@ -38,6 +38,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       token: rawToken,
       userId: sub
     })
+    
     if (isValidJwt.isLeft()) {
       throw new UnauthorizedException(isValidJwt.value.errorValue().message)
     }
@@ -51,7 +52,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
       role,
       createdAt: payload.createdAt
     }
-    
+
     return jwtPayloadUser
   }
 }

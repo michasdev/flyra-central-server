@@ -43,5 +43,6 @@ module.exports = {
   // coverageReporters: ['json', 'html'],
   moduleDirectories: ['node_modules', 'dirname'],
   coverageReporters: ['json', 'html'],
+  setupFiles: ['<rootDir>/jest.setup.ts'],
   rootDir: './',
 }
