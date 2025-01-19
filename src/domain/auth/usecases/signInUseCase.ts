@@ -47,8 +47,8 @@ export class SignInUseCase
       userId: user.id,
       isRevoked: false,
       createdAt: new Date(),
-      expiresAt: new Date(decodedToken.exp),
-      issuedAt: new Date(decodedToken.iat),
+      expiresAt: new Date(decodedToken.exp * 1000),
+      issuedAt: new Date(decodedToken.iat * 1000),
     })
 
     await this.authTokenRepository.create(authToken)
