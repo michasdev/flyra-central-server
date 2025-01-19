@@ -8,4 +8,5 @@ export abstract class AuthTokenRepositoryContract {
     abstract findByToken(token: string): Promise<AuthTokenEntity | null>;
     abstract findByUserId(userId: string): Promise<AuthTokenEntity | null>;
     abstract update(authToken: AuthTokenEntity): Promise<void>;
+    abstract deleteExpiredTokens(): Promise<number>;
 }

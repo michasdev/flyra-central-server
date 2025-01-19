@@ -1,4 +1,4 @@
-import { MiddlewareConsumer, Module } from '@nestjs/common'
+import { Logger, MiddlewareConsumer, Module } from '@nestjs/common'
 import { AuthController } from './auth.controller'
 import { JwtStrategy } from '@/domain/auth/strategies/jwt.strategy'
 import { LocalStrategy } from '@/domain/auth/strategies/local.strategy'
@@ -10,8 +10,8 @@ import { UserModule } from '../user/user.module'
 import { SignInDTOValidateMiddleware } from '../../middlewares/signInDTOValidator.middleware'
 import { AccessControlService } from './access-control.service'
 import { ENVIRONMENT } from '@/config/environment'
-import { FindUserUseCase } from '@/domain/user/usecases/find-user'
 import { ValidateTokenUseCase } from '@/domain/auth/usecases/validateTokenUseCase'
+import { RemoveExpiredTokensJob } from '@/domain/auth/jobs/removeExpiredTokens.job'
 
 @Module({
   controllers: [AuthController],
@@ -21,7 +21,9 @@ import { ValidateTokenUseCase } from '@/domain/auth/usecases/validateTokenUseCas
     ValidateUserUseCase,
     ValidateTokenUseCase,
     SignInUseCase,
-    AccessControlService
+    AccessControlService,
+    RemoveExpiredTokensJob,
+    Logger
   ],
   imports: [
     DatabaseModule,

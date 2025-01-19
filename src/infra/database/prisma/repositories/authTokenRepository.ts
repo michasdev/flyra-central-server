@@ -56,4 +56,16 @@ export class AuthTokenRepository implements AuthTokenRepositoryContract {
       data: AuthTokenMapper.toPersistence(authToken)
     })
   }
+
+  async deleteExpiredTokens(): Promise<number> {
+    const deletedTokens = await this.prisma.authToken.deleteMany({
+      where: {
+        expiresAt: {
+          lt: new Date()
+        }
+      }
+    })
+
+    return deletedTokens.count
+  }
 }

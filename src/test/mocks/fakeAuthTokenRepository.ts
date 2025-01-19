@@ -31,4 +31,16 @@ export class FakeAuthTokenRepository implements AuthTokenRepositoryContract {
     this.AuthTokens.push(AuthToken)
     return Promise.resolve()
   }
+
+  deleteExpiredTokens(): Promise<number> {
+    const now = new Date()
+
+    const initialLength = this.AuthTokens.length
+    this.AuthTokens = this.AuthTokens.filter(
+      (AuthToken) => new Date(AuthToken.expiresAt) > now
+    )
+
+    const deletedCount = initialLength - this.AuthTokens.length
+    return Promise.resolve(deletedCount)
+  }
 }
