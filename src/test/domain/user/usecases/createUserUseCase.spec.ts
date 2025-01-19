@@ -1,7 +1,6 @@
 import { UserEntity } from '../../../../domain/user/entities/userEntity'
 import { FakeUserRepository } from '@/test/mocks/fakeUserRepository'
 import { CreateUserUseCase } from '../../../../domain/user/usecases/createUserUseCase'
-import { CreateUserErrors } from '../../../../domain/user/errors/createUserErrors'
 import { Role } from '@/shared/constants/enums/rolesEnum'
 
 let fakeUserRepository = new FakeUserRepository()
