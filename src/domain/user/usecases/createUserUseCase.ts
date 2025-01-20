@@ -26,6 +26,7 @@ type TCreateUserUseCaseOutput = Either<
       email: string
       role: Role
       organizationId: string
+      isVerified: boolean
     }
   }>
 >
@@ -46,7 +47,8 @@ export class CreateUserUseCase
       name: data.name,
       password: await hash(data.password, 10),
       organizationId: data.organizationId,
-      role: data.role
+      role: data.role,
+      isVerified: false
     })
 
     await this.userRepository.create(user)

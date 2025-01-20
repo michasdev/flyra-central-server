@@ -9,6 +9,7 @@ export interface IUserSchema {
   password: string
   organizationId: string
   role: Role
+  isVerified: boolean
   createdAt: Date
   updatedAt: Date
 }
@@ -23,7 +24,7 @@ export class UserEntity {
   constructor(
     props: Replace<
       IUserSchema,
-      { createdAt?: Date; updatedAt?: Date }
+      { createdAt?: Date; updatedAt?: Date, isVerified?: boolean }
     >,
     options: { id?: string } = {}
   ) {
@@ -31,6 +32,7 @@ export class UserEntity {
       ...props,
       createdAt: props.createdAt || new Date(),
       updatedAt: props.updatedAt || new Date(),
+      isVerified: props.isVerified || false, 
     }
     this._id = options.id || randomUUID()
   }
@@ -38,6 +40,15 @@ export class UserEntity {
   @Expose()
   get id(): string {
     return this._id
+  }
+
+  @Expose()
+  get isVerified(): boolean {
+    return this.props.isVerified
+  }
+
+  set isVerified(isVerified: boolean) {
+    this.props.isVerified = isVerified
   }
 
   @Expose()

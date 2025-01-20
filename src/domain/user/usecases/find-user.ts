@@ -21,6 +21,7 @@ type TFindUserUseCaseOutput = Either<
       email: string
       role: Role
       organizationId: string
+      isVerified: boolean
     }
   }>
 >
@@ -42,7 +43,8 @@ export class FindUserUseCase
       name: userData.name,
       password: userData.password,
       organizationId: userData.organizationId,
-      role: userData.role
+      role: userData.role,
+      isVerified: userData.isVerified
     })
 
     return right(

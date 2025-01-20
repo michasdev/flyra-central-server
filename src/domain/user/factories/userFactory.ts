@@ -11,6 +11,7 @@ export const makeUser = ({ id, ...user }: Override): UserEntity => {
       password: 'fake password',
       organizationId: user.organizationId ?? 'fakeorgID',
       role: user.role ?? Role.ORG_OBSERVER,
+      isVerified: user.isVerified ?? false,
       ...user
     },
     { id }

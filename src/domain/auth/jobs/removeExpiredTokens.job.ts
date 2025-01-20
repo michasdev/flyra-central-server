@@ -9,7 +9,7 @@ export class RemoveExpiredTokensJob {
     private readonly logger: Logger
   ) {}
 
-  @Cron(CronExpression.EVERY_10_SECONDS)
+  @Cron(CronExpression.EVERY_HOUR)
   async handleCron() {
     const totalDeleted = await this.authTokenRepository.deleteExpiredTokens();
     this.logger.log(`Deleted ${totalDeleted} expired tokens`, RemoveExpiredTokensJob.name);
