@@ -1,6 +1,6 @@
 import { ValidateUserUseCase } from '@auth/application/usecases/validateUserUseCase'
 import { makeUser } from '@user/domain/factories/userFactory'
-import { FakeUserRepository } from '@test/modules/database/infra/repositories/fakeUserRepository'
+import { FakeUserRepository } from '@test/modules/user/infra/repositories/fakeUserRepository'
 import { hash } from 'bcrypt'
 
 describe('ValidateUserUseCase', () => {

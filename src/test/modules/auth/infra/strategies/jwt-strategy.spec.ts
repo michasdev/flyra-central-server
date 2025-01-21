@@ -4,8 +4,8 @@ import { ValidateTokenUseCase } from '@auth/application/usecases/validateTokenUs
 import { UnauthorizedException } from '@nestjs/common'
 import { Request } from 'express'
 import { IUserPayload } from '@auth/domain/models/userPayload.model'
-import { FakeUserRepository } from '@test/modules/database/infra/repositories/fakeUserRepository'
-import { FakeAuthTokenRepository } from '@test/modules/database/infra/repositories/fakeAuthTokenRepository'
+import { FakeUserRepository } from '@test/modules/user/infra/repositories/fakeUserRepository'
+import { FakeAuthTokenRepository } from '@test/modules/auth/infra/repositories/fakeAuthTokenRepository'
 import { Left, Right } from '@shared/domain/core'
 
 describe('JwtStrategy', () => {

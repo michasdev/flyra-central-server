@@ -1,4 +1,4 @@
-import { FakeAuthTokenRepository } from '@test/modules/database/infra/repositories/fakeAuthTokenRepository'
+import { FakeAuthTokenRepository } from '@test/modules/auth/infra/repositories/fakeAuthTokenRepository'
 import { ValidateTokenUseCase } from '@auth/application/usecases/validateTokenUseCase'
 import { AuthTokenEntity } from '@auth/domain/entities/authTokenEntity'
 

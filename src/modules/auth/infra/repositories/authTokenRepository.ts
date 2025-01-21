@@ -2,7 +2,7 @@ import { AuthTokenRepositoryContract } from '@auth/domain/contracts/authTokenRep
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@database/infra/prisma.service'
 import { AuthTokenEntity } from '@auth/domain/entities/authTokenEntity'
-import { AuthTokenMapper } from '@database/infra/mappers/authTokenMapper'
+import { AuthTokenMapper } from '@auth/infra/mappers/authTokenMapper'
 
 @Injectable()
 export class AuthTokenRepository implements AuthTokenRepositoryContract {

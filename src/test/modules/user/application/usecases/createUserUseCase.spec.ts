@@ -1,5 +1,5 @@
 import { UserEntity } from '@user/domain/entities/userEntity'
-import { FakeUserRepository } from '@test/modules/database/infra/repositories/fakeUserRepository'
+import { FakeUserRepository } from '@test/modules/user/infra/repositories/fakeUserRepository'
 import { CreateUserUseCase } from '@user/application/usecases/createUserUseCase'
 import { Role } from '@shared/constants/enums/rolesEnum'
 

@@ -1,4 +1,4 @@
-import { FakeAuthTokenRepository } from '@test/modules/database/infra/repositories/fakeAuthTokenRepository'
+import { FakeAuthTokenRepository } from '@test/modules/auth/infra/repositories/fakeAuthTokenRepository'
 import { SignInUseCase } from '@auth/application/usecases/signInUseCase'
 import { JwtService } from '@nestjs/jwt'
 import { makeUser } from '@user/domain/factories/userFactory'

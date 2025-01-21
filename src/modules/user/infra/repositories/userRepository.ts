@@ -2,7 +2,7 @@ import { UserRepositoryContract } from '@user/domain/contracts/userRepository.co
 import { UserEntity } from '@user/domain/entities/userEntity'
 import { Injectable } from '@nestjs/common'
 import { PrismaService } from '@database/infra/prisma.service'
-import { UserMapper } from '@database/infra/mappers/userMapper'
+import { UserMapper } from '@user/infra/mappers/userMapper'
 
 @Injectable()
 export class UserRepository implements UserRepositoryContract {
