@@ -1,6 +1,5 @@
-# NestJS Project with Docker
-
-Este é um projeto NestJS configurado para rodar com Docker. Ele inclui um banco de dados PostgreSQL pronto para uso. Siga as instruções abaixo para configurar o ambiente.
+# Flyra Central Server
+Este é um projeto NestJS que utiliza os conceitos do DDD. Este projeto utiliza Prisma, Postgre, NodeMailer, entre outros serviços.
 
 ## Pré-requisitos
 
