@@ -24,7 +24,8 @@
       "@test/*": ["src/test/*"],
       "@auth/*": ["src/modules/auth/*"],
       "@user/*": ["src/modules/user/*"],
-      "@database/*": ["src/modules/database/*"]
+      "@database/*": ["src/modules/database/*"],
+      "@mailer/*": ["src/modules/mailer/*"]
     },
     "strict": true
   },

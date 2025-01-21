@@ -17,5 +17,9 @@ export const ENVIRONMENT = {
     USERNAME: get('EMAIL_USERNAME').required().asEmailString(),
     PASSWORD: get('EMAIL_PASSWORD').required().asString(),
     PORT: get('EMAIL_PORT').required().asPortNumber()
+  },
+  REDIS: {
+    HOST: get('REDIS_HOST').required().asString(),
+    PORT: get('REDIS_PORT').required().asPortNumber()
   }
 }

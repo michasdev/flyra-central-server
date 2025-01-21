@@ -13,3 +13,8 @@ services:
       PGDATA: /data/postgres
     volumes: 
       - ./data/pg:/data/postgres
+  redis:
+    container_name: flyra-redis
+    image: redis:latest
+    ports:
+      - "6379:6379"

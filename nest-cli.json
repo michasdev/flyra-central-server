@@ -3,6 +3,10 @@
   "collection": "@nestjs/schematics",
   "sourceRoot": "src",
   "compilerOptions": {
+    "assets": [{
+      "include": "modules/mailer/presentation/templates/**/*",
+      "outDir": "dist/src"
+    }],
     "deleteOutDir": true,
     "plugins": ["@nestjs/swagger"]
   }
