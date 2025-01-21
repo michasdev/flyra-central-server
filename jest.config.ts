@@ -27,13 +27,12 @@ module.exports = {
   maxWorkers: 1,
   clearMocks: true,
   moduleNameMapper: {
-    '@/(.*)': '<rootDir>/src/$1',
-    '@@/(.*)': '<rootDir>/$1',
     '@shared/(.*)': '<rootDir>/src/shared/$1',
-    '@domain/(.*)': '<rootDir>/src/domain/$1',
-    '@core/(.*)': '<rootDir>/src/core/$1',
-    '@infra/(.*)': '<rootDir>/src/infra/$1',
-    '@test/(.*)': '<rootDir>/src/test/$1'
+    '@config/(.*)': '<rootDir>/src/config/$1',
+    '@test/(.*)': '<rootDir>/src/test/$1',
+    '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
+    '@user/(.*)': '<rootDir>/src/modules/user/$1',
+    '@database/(.*)': '<rootDir>/src/modules/database/$1',
   },
   testMatch: ['**/**.spec.ts'],
   modulePaths: ['<rootDir>', '/home/some/other/path'],

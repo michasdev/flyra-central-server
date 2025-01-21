@@ -14,7 +14,7 @@ export const ENVIRONMENT = {
   },
   EMAIL: {
     HOST: get('EMAIL_HOST').required().asString(),
-    USERNAME: get('EMAIL_USERNAME').required().asString(),
+    USERNAME: get('EMAIL_USERNAME').required().asEmailString(),
     PASSWORD: get('EMAIL_PASSWORD').required().asString(),
     PORT: get('EMAIL_PORT').required().asPortNumber()
   }

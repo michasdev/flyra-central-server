@@ -1,4 +1,4 @@
-import { IUserPayload } from "@/domain/auth/models/userPayload.model";
+import { IUserPayload } from "@/modules/auth/domain/models/userPayload.model";
 
 declare module 'express' {
   interface Request {

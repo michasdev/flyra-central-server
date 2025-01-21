@@ -1,6 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common'
 import { Cron, CronExpression } from '@nestjs/schedule'
-import { AuthTokenRepositoryContract } from '../contracts/authTokenRepository.contract'
+import { AuthTokenRepositoryContract } from '@auth/domain/contracts/authTokenRepository.contract';
 
 @Injectable()
 export class RemoveExpiredTokensJob {
