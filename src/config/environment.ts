@@ -11,5 +11,11 @@ export const ENVIRONMENT = {
   JWT: {
     SECRET: get('JWT_SECRET').required().asString(),
     EXPIRES_IN: get('JWT_EXPIRES_IN').required().asString()
+  },
+  EMAIL: {
+    HOST: get('EMAIL_HOST').required().asString(),
+    USERNAME: get('EMAIL_USERNAME').required().asString(),
+    PASSWORD: get('EMAIL_PASSWORD').required().asString(),
+    PORT: get('EMAIL_PORT').required().asPortNumber()
   }
 }
