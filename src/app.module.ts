@@ -1,12 +1,12 @@
 import { Module } from '@nestjs/common'
-import { DatabaseModule } from './infra/database/database.module'
-import { UserModule } from './infra/http/modules/user/user.module'
+import { DatabaseModule } from '@database/database.module'
+import { UserModule } from '@user/user.module'
 import { APP_GUARD } from '@nestjs/core'
-import { JwtAuthGuard } from './infra/http/guards/jwtAuth.guard'
-import { AuthModule } from './infra/http/modules/auth/auth.module'
+import { JwtAuthGuard } from '@auth/presentation/guards/jwtAuth.guard'
+import { AuthModule } from '@auth/auth.module'
 import { ScheduleModule } from '@nestjs/schedule'
 import { MailerModule } from '@nestjs-modules/mailer'
-import { ENVIRONMENT } from './config/environment'
+import { ENVIRONMENT } from '@config/environment'
 
 @Module({
   imports: [

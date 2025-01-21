@@ -2,8 +2,8 @@ import { NestFactory, Reflector } from '@nestjs/core'
 import { AppModule } from './app.module'
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common'
-import { BootstrapLog } from './shared/utils/bootstrapLog'
-import { ENVIRONMENT } from './config/environment'
+import { BootstrapLog } from '@shared/utils/bootstrapLog'
+import { ENVIRONMENT } from '@config/environment'
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule)
