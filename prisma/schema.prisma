@@ -14,18 +14,35 @@ datasource db {
 }
 
 model User {
-  id           String       @id @default(cuid())
-  name         String
-  email        String       @unique
-  password     String
-  role         UserRole     @default(USER)
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       UserRole @default(ORG_OBSERVER)
+  isVerified Boolean  @default(false)
   // organization Organization? @relation(fields: [organizationId], references: [id])
 
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
   organizationId String?
+  AuthToken      AuthToken[]
 
   @@map("users")
+}
+
+model AuthToken {
+  id        String  @id @default(cuid())
+  userId    String
+  token     String  @unique
+  isRevoked Boolean @default(false)
+
+  issuedAt  DateTime
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("auth_token")
 }
 
 // model Organization {
@@ -41,7 +58,8 @@ model User {
 // }
 
 enum UserRole {
+  ORG_ADMIN
+  ORG_OPERATOR
+  ORG_OBSERVER
   SYSTEM_ADMIN
-  ORGANIZATION_ADMIN
-  USER
 }

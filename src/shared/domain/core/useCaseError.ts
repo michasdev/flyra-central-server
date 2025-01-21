@@ -6,9 +6,10 @@ interface IUseCaseError {
 export abstract class UseCaseError implements IUseCaseError {
   public message: string
   public statusCode: number
-
-  constructor(message: string, statusCode: number) {
+  public success: boolean = false
+  constructor(message: string, statusCode: number, success: boolean = false) {
     this.message = message
     this.statusCode = statusCode
+    this.success = success
   }
 }

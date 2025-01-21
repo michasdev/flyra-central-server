@@ -19,13 +19,12 @@
     "noFallthroughCasesInSwitch": false,
     "strictPropertyInitialization": false,
     "paths": {
-      "@/*": ["src/*"],
-      "@@/*": ["./*"],
       "@shared/*": ["src/shared/*"],
-      "@infra/*": ["src/infra/*"],
-      "@domain/*": ["src/domain/*"],
-      "@core/*": ["src/core/*"],
-      "@test/*": ["src/test/*"]
+      "@config/*": ["src/config/*"],
+      "@test/*": ["src/test/*"],
+      "@auth/*": ["src/modules/auth/*"],
+      "@user/*": ["src/modules/user/*"],
+      "@database/*": ["src/modules/database/*"]
     },
     "strict": true
   },
