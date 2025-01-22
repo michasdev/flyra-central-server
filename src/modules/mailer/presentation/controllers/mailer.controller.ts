@@ -9,12 +9,13 @@ import { CheckResultInterceptor } from '@shared/domain/core/checkResult.intercep
 @Controller('mail')
 export class MailerController {
   constructor(private readonly sendValidateAccountEmailUseCase: SendValidateAccountEmailUseCase) {}
-  
+
   @Get('test')
   @Public()
   async test() {
-    const result = await this.sendValidateAccountEmailUseCase.run({ to: 'michelfreitas2018@gmail.com' })
+    // const result = await this.sendValidateAccountEmailUseCase.run({ to: 'michelfreitas2018@gmail.com' })
 
-    return CheckResultInterceptor(result)
+    // return CheckResultInterceptor(result)
+    return 'not implemented'
   }
 }

@@ -4,10 +4,11 @@ import { HttpStatus, Injectable } from '@nestjs/common'
 // import { SendValidateAccountEmailErrors } from '@user/domain/errors/SendValidateAccountEmailErrors'
 import { InjectQueue } from '@nestjs/bull'
 import { Queue } from 'bull'
-import { IMailModel } from 'src/modules/mailer/domain/models/mail.model'
+import { IMailModel } from '@mailer/domain/models/mail.model'
 
 type TSendValidateAccountEmailUseCaseInput = {
   to: string
+  targetUserId: string
 }
 
 type TSendValidateAccountEmailUseCaseOutput = Either<
@@ -35,7 +36,6 @@ export class SendValidateAccountEmailUseCase
   async run(
     data: TSendValidateAccountEmailUseCaseInput
   ): Promise<TSendValidateAccountEmailUseCaseOutput> {
-    console.log('caiu use case')
     const job = await this.emailQueue.add('sendValidateAccountEmail', {
       data
     })
