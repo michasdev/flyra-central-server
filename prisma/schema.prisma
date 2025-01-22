@@ -22,10 +22,11 @@ model User {
   isVerified Boolean  @default(false)
   // organization Organization? @relation(fields: [organizationId], references: [id])
 
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
-  organizationId String?
-  AuthToken      AuthToken[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  organizationId    String?
+  AuthToken         AuthToken[]
+  VerificationCodes VerificationCodes[]
 
   @@map("users")
 }
@@ -45,6 +46,21 @@ model AuthToken {
   @@map("auth_token")
 }
 
+model VerificationCodes {
+  id     String               @id @default(cuid())
+  userId String
+  code   String
+  type   VerificationCodeType
+  used   Boolean              @default(false)
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("verification_codes")
+}
+
 // model Organization {
 //   id          String  @id @default(cuid())
 //   name        String
@@ -62,4 +78,10 @@ enum UserRole {
   ORG_OPERATOR
   ORG_OBSERVER
   SYSTEM_ADMIN
+}
+
+enum VerificationCodeType {
+  EMAIL_VERIFICATION
+  PASSWORD_RECOVERY
+  LOGIN_CODE
 }
