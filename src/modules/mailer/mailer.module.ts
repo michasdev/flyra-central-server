@@ -5,7 +5,7 @@ import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer'
 import { join } from 'path'
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
 import { MailerController } from '@mailer/presentation/controllers/mailer.controller'
-import { SendValidateAccountEmailUseCase } from '@mailer/application/usecases/sendValidateAccountEmailUseCase'
+import { ValidateAccountMailerUseCase } from '@mailer/application/usecases/validateAccountMailerUseCase'
 import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
 
 @Module({
@@ -39,6 +39,6 @@ import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
     })
   ],
   controllers: [MailerController],
-  providers: [SendValidateAccountEmailUseCase, EmailProcessor]
+  providers: [ValidateAccountMailerUseCase, EmailProcessor]
 })
 export class MailerModule {}

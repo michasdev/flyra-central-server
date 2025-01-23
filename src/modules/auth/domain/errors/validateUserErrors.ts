@@ -11,4 +11,14 @@ export namespace ValidateUserErrors {
       })
     }
   }
+
+  export class UserNotFound extends Result<UseCaseError> {
+    public constructor() {
+      super(false, {
+        message: 'Usuário não encontrado',
+        statusCode: HttpStatus.NOT_FOUND,
+        success: false
+      })
+    }
+  }
 }

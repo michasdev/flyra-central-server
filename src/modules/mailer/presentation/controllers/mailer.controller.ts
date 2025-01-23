@@ -3,12 +3,12 @@ import {
   Get,
 } from '@nestjs/common'
 import { Public } from '@shared/decorators/isPublic.decorator'
-import { SendValidateAccountEmailUseCase } from 'src/modules/mailer/application/usecases/sendValidateAccountEmailUseCase'
+// import { SendValidateAccountEmailUseCase } from '@mailer/application/usecases/validateAccountsMailerUseCase'
 import { CheckResultInterceptor } from '@shared/domain/core/checkResult.interceptor'
 
 @Controller('mail')
 export class MailerController {
-  constructor(private readonly sendValidateAccountEmailUseCase: SendValidateAccountEmailUseCase) {}
+  // constructor(private readonly sendValidateAccountEmailUseCase: SendValidateAccountEmailUseCase) {}
 
   @Get('test')
   @Public()

@@ -18,4 +18,8 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     const user = await this.validateUserUseCase.run({ email, password })
     return CheckResultInterceptor(user)
   }
+
+  private isNumeric(value: string): boolean {
+    return /^[0-9]+$/.test(value); // Checa se o valor é numérico
+  }
 }

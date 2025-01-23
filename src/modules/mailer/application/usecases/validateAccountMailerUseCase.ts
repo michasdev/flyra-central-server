@@ -4,14 +4,12 @@ import { HttpStatus, Injectable } from '@nestjs/common'
 // import { SendValidateAccountEmailErrors } from '@user/domain/errors/SendValidateAccountEmailErrors'
 import { InjectQueue } from '@nestjs/bull'
 import { Queue } from 'bull'
-import { IMailModel } from '@mailer/domain/models/mail.model'
 
-type TSendValidateAccountEmailUseCaseInput = {
+type TValidateAccountMailerUseCaseInput = {
   to: string
-  targetUserId: string
 }
 
-type TSendValidateAccountEmailUseCaseOutput = Either<
+type TValidateAccountMailerUseCaseOutput = Either<
   //   SendValidateAccountEmailErrors.UserNotFound,
   Result<UseCaseError>,
   Result<{
@@ -22,11 +20,11 @@ type TSendValidateAccountEmailUseCaseOutput = Either<
 >
 
 @Injectable()
-export class SendValidateAccountEmailUseCase
+export class ValidateAccountMailerUseCase
   implements
     IUseCaseContract<
-      TSendValidateAccountEmailUseCaseInput,
-      TSendValidateAccountEmailUseCaseOutput
+      TValidateAccountMailerUseCaseInput,
+      TValidateAccountMailerUseCaseOutput
     >
 {
   constructor(
@@ -34,12 +32,11 @@ export class SendValidateAccountEmailUseCase
   ) {}
 
   async run(
-    data: TSendValidateAccountEmailUseCaseInput
-  ): Promise<TSendValidateAccountEmailUseCaseOutput> {
+    data: TValidateAccountMailerUseCaseInput
+  ): Promise<TValidateAccountMailerUseCaseOutput> {
     const job = await this.emailQueue.add('sendValidateAccountEmail', {
       data
     })
-    console.log(job)
 
     return right(
       Result.ok({
