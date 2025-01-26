@@ -4,7 +4,7 @@ import { HttpStatus, Injectable } from '@nestjs/common'
 import { SmtpError } from '@mailer/domain/errors/gmailSmtpErrors'
 import { MailerService } from '@nestjs-modules/mailer'
 import { ENVIRONMENT } from '@config/environment'
-import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtp-error-handler.use-case'
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtpErrorHandlerUseCase'
 
 type TLoginCodeMailerUseCaseInput = {
   to: string

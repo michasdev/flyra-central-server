@@ -9,7 +9,7 @@ import { ValidateAccountMailerUseCase } from '@mailer/application/usecases/valid
 import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
 import { LoginCodeMailerUseCase } from '@mailer/application/usecases/loginCodeMailerUseCase'
 import { SendLoginCodeProcessor } from '@mailer/infra/bull/processors/sendLoginCode.processor'
-import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtp-error-handler.use-case'
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtpErrorHandlerUseCase'
 
 @Module({
   imports: [

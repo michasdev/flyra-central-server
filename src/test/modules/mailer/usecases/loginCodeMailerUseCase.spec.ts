@@ -1,6 +1,6 @@
 import { LoginCodeMailerUseCase } from '@mailer/application/usecases/loginCodeMailerUseCase';
 import { MailerService } from '@nestjs-modules/mailer';
-import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtp-error-handler.use-case';
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtpErrorHandlerUseCase';
 import { SmtpErrors } from '@mailer/domain/errors/gmailSmtpErrors';
 
 describe('LoginCodeMailerUseCase', () => {

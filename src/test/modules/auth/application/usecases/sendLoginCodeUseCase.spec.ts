@@ -5,7 +5,7 @@ import { makeUser } from '@user/domain/factories/userFactory'
 import { LoginCodeErrors } from '@auth/domain/errors/loginCodeErrors'
 import { SmtpErrors } from '@mailer/domain/errors/gmailSmtpErrors'
 import { FakeVerificationCodeRepository } from '@test/modules/auth/infra/repositories/fakeVerificationCodeRepository'
-import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtp-error-handler.use-case'
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtpErrorHandlerUseCase'
 import { MailerService } from '@nestjs-modules/mailer'
 
 class FakeMailService extends MailerService {
