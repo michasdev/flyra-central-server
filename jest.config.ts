@@ -32,6 +32,7 @@ module.exports = {
     '@test/(.*)': '<rootDir>/src/test/$1',
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
     '@user/(.*)': '<rootDir>/src/modules/user/$1',
+    '@mailer/(.*)': '<rootDir>/src/modules/mailer/$1',
     '@database/(.*)': '<rootDir>/src/modules/database/$1',
   },
   testMatch: ['**/**.spec.ts'],

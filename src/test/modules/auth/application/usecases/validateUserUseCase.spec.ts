@@ -20,6 +20,7 @@ describe('ValidateUserUseCase', () => {
       email,
       password: await hash('fakepasswordincorrect', 10),
       id: 'fakeid',
+      isVerified: true,
       name: 'fakename',
       createdAt: new Date(),
       updatedAt: new Date()
@@ -30,6 +31,29 @@ describe('ValidateUserUseCase', () => {
     if (result.isLeft()) {
       expect(result.value.errorValue().message).toBe(
         'Email ou senha incorretos'
+      )
+    }
+  })
+
+  it('should return user not validated if user is not verified', async () => {
+    const email = 'fakemail@mail.com'
+    const password = 'fakepassword'
+
+    const user = makeUser({
+      email,
+      password: await hash('fakepasswordincorrect', 10),
+      id: 'fakeid',
+      isVerified: false,
+      name: 'fakename',
+      createdAt: new Date(),
+      updatedAt: new Date()
+    })
+    userRepository.users.push(user)
+    const result = await validateUserUseCase.run({ email, password })
+    expect(result.isLeft()).toBeTruthy()
+    if (result.isLeft()) {
+      expect(result.value.errorValue().message).toBe(
+        'Enviamos um código de validação para o seu email, por favor valide sua conta antes de fazer login'
       )
     }
   })
@@ -56,6 +80,7 @@ describe('ValidateUserUseCase', () => {
       password: await hash(password, 10),
       id: 'fakeid',
       name: 'fakename',
+      isVerified: true,
       createdAt: new Date(),
       updatedAt: new Date()
     })
