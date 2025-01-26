@@ -5,7 +5,7 @@ import { VerificationCodeType } from '@prisma/client';
 export class FakeVerificationCodeRepository
   implements VerificationCodeRepositoryContract
 {
-  private verificationCodes: VerificationCodeEntity[] = [];
+  public verificationCodes: VerificationCodeEntity[] = [];
 
   async create(verificationCode: VerificationCodeEntity): Promise<void> {
     this.verificationCodes.push(verificationCode);

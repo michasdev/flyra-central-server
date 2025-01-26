@@ -47,7 +47,7 @@ export class ValidateLoginCodeUseCase
       if (!user.isVerified) {
         return left(new ValidateUserErrors.UserNotValidated())
       }
-      
+
       const verificationCode = await this.verificationCodeRepository.findByCode(
         code,
         VerificationCodeType.LOGIN_CODE,
@@ -60,6 +60,7 @@ export class ValidateLoginCodeUseCase
       const toUpdateInfo = new VerificationCodeEntity(
         {
           ...verificationCode,
+          code: verificationCode.code,
           used: true,
           userId: verificationCode.userId,
           type: verificationCode.type,
