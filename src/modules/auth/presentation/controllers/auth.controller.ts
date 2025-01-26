@@ -1,4 +1,5 @@
 import {
+  Body,
   Controller,
   Get,
   HttpCode,
@@ -17,11 +18,16 @@ import { RoleGuard } from '@auth/presentation/guards/role.guard'
 import { Role } from '@shared/constants/enums/rolesEnum'
 import { Roles } from '@shared/decorators/roles.decorator'
 import { SendLoginCodeUseCase } from '@auth/application/usecases/sendLoginCodeUseCase'
+import { ValidateLoginCodeUseCase } from '@auth/application/usecases/validateLoginCodeUseCase'
+import { ValidateLoginCodeDTO } from '@auth/application/dtos/validateLoginCode.dto'
+import { SendLoginCodeDTO } from '@auth/application/dtos/sendLoginCode.dto'
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly signInUseCase: SignInUseCase,
+  constructor(
+    private readonly signInUseCase: SignInUseCase,
     private readonly sendLoginCodeUseCase: SendLoginCodeUseCase,
+    private readonly validateLoginCodeUseCase: ValidateLoginCodeUseCase
   ) {}
 
   @Post('signIn')
@@ -42,8 +48,17 @@ export class AuthController {
 
   @Post('sendLoginCode')
   @Public()
-  async sendLoginCode() {
-    const result = await this.sendLoginCodeUseCase.run({ email: 'michelfreitas2018@gmail.com' })
+  async sendLoginCode(@Body() { email }: SendLoginCodeDTO) {
+    const result = await this.sendLoginCodeUseCase.run({
+      email
+    })
+    return CheckResultInterceptor(result)
+  }
+
+  @Post('validateLoginCode')
+  @Public()
+  async validateLoginCode(@Body() { code, email }: ValidateLoginCodeDTO) {
+    const result = await this.validateLoginCodeUseCase.run({ email, code })
     return CheckResultInterceptor(result)
   }
 }

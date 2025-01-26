@@ -8,7 +8,7 @@ import { DatabaseModule } from '@database/database.module'
 import { JwtModule } from '@nestjs/jwt'
 import { UserModule } from '@user/user.module'
 import { SignInDTOValidateMiddleware } from '@auth/presentation/middlewares/signInDTOValidator.middleware'
-import { AccessControlService } from '@auth/domain/services/access-control.service'
+import { AccessControlService } from '@auth/infra/services/access-control.service'
 import { ENVIRONMENT } from '@config/environment'
 import { ValidateTokenUseCase } from '@auth/application/usecases/validateTokenUseCase'
 import { RemoveExpiredTokensJob } from '@auth/infra/jobs/removeExpiredTokens.job'
@@ -18,13 +18,15 @@ import { AuthTokenRepository } from '@auth/infra/repositories/authTokenRepositor
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
 import { VerificationCodeRepository } from '@auth/infra/repositories/verificationCodeRepository'
 import { MailerModule } from '@mailer/mailer.module'
+import { ValidateLoginCodeUseCase } from '@auth/application/usecases/validateLoginCodeUseCase'
 
 @Module({
   controllers: [AuthController],
   providers: [
-    SendLoginCodeUseCase,
     LocalStrategy,
     JwtStrategy,
+    SendLoginCodeUseCase,
+    ValidateLoginCodeUseCase,
     ValidateUserUseCase,
     ValidateTokenUseCase,
     SignInUseCase,

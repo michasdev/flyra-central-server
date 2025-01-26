@@ -3,7 +3,7 @@ import { Reflector } from '@nestjs/core'
 import { Observable } from 'rxjs'
 import { Role } from '@shared/constants/enums/rolesEnum'
 import { ROLE_KEY } from '@shared/decorators/roles.decorator'
-import { AccessControlService } from '@auth/domain/services/access-control.service'
+import { AccessControlService } from '@auth/infra/services/access-control.service'
 
 @Injectable()
 export class RoleGuard implements CanActivate {

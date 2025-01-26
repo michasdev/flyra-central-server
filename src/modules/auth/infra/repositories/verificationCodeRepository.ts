@@ -6,7 +6,9 @@ import { VerificationCodeMapper } from '@auth/infra/mappers/verificationCodeMapp
 import { VerificationCodeType } from '@prisma/client'
 
 @Injectable()
-export class VerificationCodeRepository implements VerificationCodeRepositoryContract {
+export class VerificationCodeRepository
+  implements VerificationCodeRepositoryContract
+{
   constructor(private prisma: PrismaService) {}
 
   async create(verificationCode: VerificationCodeEntity): Promise<void> {
@@ -15,34 +17,62 @@ export class VerificationCodeRepository implements VerificationCodeRepositoryCon
     })
   }
 
-  async findByCode(code: string, type: VerificationCodeType): Promise<VerificationCodeEntity| null> {
+  async findByCode(
+    code: string,
+    type: VerificationCodeType,
+    userId?: string
+  ): Promise<VerificationCodeEntity | null> {
     const verificationCode = await this.prisma.verificationCodes.findFirst({
       where: {
         code,
-        type
-      }
-    })
-
-    if (!verificationCode) return null
-    return VerificationCodeMapper.toDomain(verificationCode)
-  }
-
-  async findByUserId(userId: string): Promise<VerificationCodeEntity| null> {
-    const verificationCode = await this.prisma.verificationCodes.findFirst({
-      where: {
+        type,
         userId
       }
     })
 
     if (!verificationCode) return null
-    
     return VerificationCodeMapper.toDomain(verificationCode)
   }
 
-  async findById(id: string): Promise<VerificationCodeEntity| null> {
+  async findByUserId(
+    userId: string,
+    type: VerificationCodeType
+  ): Promise<VerificationCodeEntity | null> {
+    const verificationCode = await this.prisma.verificationCodes.findFirst({
+      where: {
+        userId,
+        type
+      }
+    })
+
+    if (!verificationCode) return null
+
+    return VerificationCodeMapper.toDomain(verificationCode)
+  }
+
+  async findById(id: string): Promise<VerificationCodeEntity | null> {
     const verificationCode = await this.prisma.verificationCodes.findUnique({
       where: {
         id
+      }
+    })
+
+    if (!verificationCode) return null
+    return VerificationCodeMapper.toDomain(verificationCode)
+  }
+
+  async findByNotExpired(
+    userId: string,
+    type: VerificationCodeType
+  ): Promise<VerificationCodeEntity | null> {
+    const verificationCode = await this.prisma.verificationCodes.findFirst({
+      where: {
+        userId,
+        expiresAt: {
+          gt: new Date()
+        },
+        used: false,
+        type
       }
     })
 
@@ -64,7 +94,12 @@ export class VerificationCodeRepository implements VerificationCodeRepositoryCon
       where: {
         expiresAt: {
           lt: new Date()
-        }
+        },
+        OR: [
+          {
+            used: true
+          }
+        ]
       }
     })
 

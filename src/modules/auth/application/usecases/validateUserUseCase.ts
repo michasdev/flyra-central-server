@@ -12,7 +12,7 @@ interface IValidateUserUseCaseInput {
 }
 
 export type TValidateUserUseCaseOutput = Either<
-  ValidateUserErrors.InvalidCredentials,
+  ValidateUserErrors.InvalidCredentials | ValidateUserErrors.UserNotValidated,
   Result<UserEntity>
 >
 
@@ -29,6 +29,9 @@ export class ValidateUserUseCase
   }: IValidateUserUseCaseInput): Promise<TValidateUserUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
     if (user) {
+      if(!user.isVerified) {
+        return left(new ValidateUserErrors.UserNotValidated())
+      }
       const matchPassword = await compare(password, user.password)
       if (matchPassword) {
         return right(Result.ok(user))

@@ -21,4 +21,14 @@ export namespace ValidateUserErrors {
       })
     }
   }
+
+  export class UserNotValidated extends Result<UseCaseError> {
+    public constructor() {
+      super(false, {
+        message: 'Enviamos um código de validação para o seu email, por favor valide sua conta antes de fazer login',
+        statusCode: HttpStatus.UNAUTHORIZED,
+        success: false
+      })
+    }
+  }
 }
