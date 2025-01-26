@@ -90,8 +90,6 @@ export class VerificationCodeRepository
   }
 
   async deleteExpired(): Promise<number> {
-    console.log(await this.prisma.verificationCodes.findMany())
-    console.log(new Date())
     const deletedTokens = await this.prisma.verificationCodes.deleteMany({
       where: {
         OR: [
