@@ -19,6 +19,7 @@ import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verif
 import { VerificationCodeRepository } from '@auth/infra/repositories/verificationCodeRepository'
 import { MailerModule } from '@mailer/mailer.module'
 import { ValidateLoginCodeUseCase } from '@auth/application/usecases/validateLoginCodeUseCase'
+import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/removeExpiredVerificationCodes'
 
 @Module({
   controllers: [AuthController],
@@ -32,6 +33,7 @@ import { ValidateLoginCodeUseCase } from '@auth/application/usecases/validateLog
     SignInUseCase,
     AccessControlService,
     RemoveExpiredTokensJob,
+    RemoveExpiredVerificationCodesJob,
     Logger,
     {
       provide: AuthTokenRepositoryContract,
