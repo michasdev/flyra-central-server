@@ -7,6 +7,9 @@ import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handleba
 import { MailerController } from '@mailer/presentation/controllers/mailer.controller'
 import { ValidateAccountMailerUseCase } from '@mailer/application/usecases/validateAccountMailerUseCase'
 import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
+import { LoginCodeMailerUseCase } from '@mailer/application/usecases/loginCodeMailerUseCase'
+import { SendLoginCodeProcessor } from '@mailer/infra/bull/processors/sendLoginCode.processor'
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtp-error-handler.use-case'
 
 @Module({
   imports: [
@@ -39,6 +42,7 @@ import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
     })
   ],
   controllers: [MailerController],
-  providers: [ValidateAccountMailerUseCase, EmailProcessor]
+  providers: [ValidateAccountMailerUseCase, LoginCodeMailerUseCase, SendLoginCodeProcessor, SMTPErrorHandlerUseCase, EmailProcessor],
+  exports: [ValidateAccountMailerUseCase, LoginCodeMailerUseCase]
 })
 export class MailerModule {}

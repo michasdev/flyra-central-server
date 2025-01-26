@@ -2,28 +2,30 @@ import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
-import { UserEntity } from '@user/domain/entities/userEntity'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
-import { compare } from 'bcrypt'
 import { VerificationCodeEntity, VerificationCodeType } from '@auth/domain/entities/verificationCodeEntity'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
 import { LoginCodeMailerUseCase } from '@mailer/application/usecases/loginCodeMailerUseCase'
+import { SmtpError } from '@mailer/domain/errors/gmailSmtpErrors'
 
-interface ISendAuthLoginCodeUseCaseInput {
+interface ISendLoginCodeUseCaseInput {
   email: string
 }
 
-export type TSendAuthLoginCodeUseCaseOutput = Either<
-  ValidateUserErrors.InvalidCredentials | ValidateUserErrors.UserNotFound,
-  Result<UserEntity>
+export type TSendLoginCodeUseCaseOutput = Either<
+  ValidateUserErrors.InvalidCredentials | ValidateUserErrors.UserNotFound | SmtpError,
+  Result<{
+    message: string
+    success: boolean
+  }>
 >
 
 @Injectable()
-export class SendAuthLoginCodeUseCase
+export class SendLoginCodeUseCase
   implements
     IUseCaseContract<
-      ISendAuthLoginCodeUseCaseInput,
-      TSendAuthLoginCodeUseCaseOutput
+      ISendLoginCodeUseCaseInput,
+      TSendLoginCodeUseCaseOutput
     >
 {
   constructor(private readonly userRepository: UserRepositoryContract,
@@ -33,7 +35,7 @@ export class SendAuthLoginCodeUseCase
 
   async run({
     email
-  }: ISendAuthLoginCodeUseCaseInput): Promise<TSendAuthLoginCodeUseCaseOutput> {
+  }: ISendLoginCodeUseCaseInput): Promise<TSendLoginCodeUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
     if (user) {
       const loginCode = new VerificationCodeEntity({
@@ -44,7 +46,14 @@ export class SendAuthLoginCodeUseCase
       })
       
       await this.verificationCodeRepository.create(loginCode)
-      const result = await this.loginCodeMailer.run({ to: email })
+      const result = await this.loginCodeMailer.run({ to: email, code: "teste" })
+      if(result.isLeft()) {
+        return left(result.value)
+      }
+      return right(Result.ok({
+        message: 'Email enviado com sucesso',
+        success: true
+      }))
     }
     return left(new ValidateUserErrors.InvalidCredentials())
   }

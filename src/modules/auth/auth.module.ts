@@ -12,10 +12,17 @@ import { AccessControlService } from '@auth/domain/services/access-control.servi
 import { ENVIRONMENT } from '@config/environment'
 import { ValidateTokenUseCase } from '@auth/application/usecases/validateTokenUseCase'
 import { RemoveExpiredTokensJob } from '@auth/infra/jobs/removeExpiredTokens.job'
+import { SendLoginCodeUseCase } from '@auth/application/usecases/sendLoginCodeUseCase'
+import { AuthTokenRepositoryContract } from '@auth/domain/contracts/authTokenRepository.contract'
+import { AuthTokenRepository } from '@auth/infra/repositories/authTokenRepository'
+import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
+import { VerificationCodeRepository } from '@auth/infra/repositories/verificationCodeRepository'
+import { MailerModule } from '@mailer/mailer.module'
 
 @Module({
   controllers: [AuthController],
   providers: [
+    SendLoginCodeUseCase,
     LocalStrategy,
     JwtStrategy,
     ValidateUserUseCase,
@@ -23,11 +30,21 @@ import { RemoveExpiredTokensJob } from '@auth/infra/jobs/removeExpiredTokens.job
     SignInUseCase,
     AccessControlService,
     RemoveExpiredTokensJob,
-    Logger
+    Logger,
+    {
+      provide: AuthTokenRepositoryContract,
+      useClass: AuthTokenRepository
+    },
+    {
+      provide: VerificationCodeRepositoryContract,
+      useClass: VerificationCodeRepository
+    }
   ],
+  exports: [AuthTokenRepositoryContract, VerificationCodeRepositoryContract],
   imports: [
     DatabaseModule,
     UserModule,
+    MailerModule,
     JwtModule.register({
       secret: ENVIRONMENT.JWT.SECRET,
       signOptions: { expiresIn: ENVIRONMENT.JWT.EXPIRES_IN }

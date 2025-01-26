@@ -16,10 +16,13 @@ import { CheckResultInterceptor } from '@shared/domain/core/checkResult.intercep
 import { RoleGuard } from '@auth/presentation/guards/role.guard'
 import { Role } from '@shared/constants/enums/rolesEnum'
 import { Roles } from '@shared/decorators/roles.decorator'
+import { SendLoginCodeUseCase } from '@auth/application/usecases/sendLoginCodeUseCase'
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly signInUseCase: SignInUseCase) {}
+  constructor(private readonly signInUseCase: SignInUseCase,
+    private readonly sendLoginCodeUseCase: SendLoginCodeUseCase,
+  ) {}
 
   @Post('signIn')
   @HttpCode(HttpStatus.OK)
@@ -35,5 +38,12 @@ export class AuthController {
   @UseGuards(JwtAuthGuard, RoleGuard)
   async test(@CurrentUser() currentUser) {
     return currentUser
+  }
+
+  @Post('sendLoginCode')
+  @Public()
+  async sendLoginCode() {
+    const result = await this.sendLoginCodeUseCase.run({ email: 'michelfreitas2018@gmail.com' })
+    return CheckResultInterceptor(result)
   }
 }
