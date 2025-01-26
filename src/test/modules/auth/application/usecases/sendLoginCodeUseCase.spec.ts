@@ -13,15 +13,15 @@ class FakeMailService extends MailerService {
     super(
       {
         transport: {
-          host: '', // Simulando transporte sem host
-          port: 0, // Sem porta, pois não estamos enviando e-mails de verdade
+          host: '',
+          port: 0,
           secure: false,
           auth: {
             user: '',
             pass: ''
           }
         },
-        options: {} // Outras opções do serviço de e-mail
+        options: {}
       },
       { createTransport: jest.fn() }
     )
@@ -41,7 +41,6 @@ describe('SendLoginCodeUseCase', () => {
   let smtpErrorHandlerUseCase: SMTPErrorHandlerUseCase
 
   beforeEach(() => {
-    // Inicializando as dependências falsas
     userRepository = new FakeUserRepository()
     verificationCodeRepository = new FakeVerificationCodeRepository()
     fakeMailService = new FakeMailService()
@@ -59,7 +58,7 @@ describe('SendLoginCodeUseCase', () => {
   })
 
   it('should send a login code if user is found and verified', async () => {
-    const user = makeUser({ isVerified: true }) // criando um usuário verificado
+    const user = makeUser({ isVerified: true })
     await userRepository.create(user)
 
     const result = await sendLoginCodeUseCase.run({ email: user.email })
@@ -70,7 +69,7 @@ describe('SendLoginCodeUseCase', () => {
   })
 
   it('should return an error if the user is not verified', async () => {
-    const user = makeUser({ isVerified: false }) // criando um usuário não verificado
+    const user = makeUser({ isVerified: false })
     await userRepository.create(user)
 
     const result = await sendLoginCodeUseCase.run({ email: user.email })

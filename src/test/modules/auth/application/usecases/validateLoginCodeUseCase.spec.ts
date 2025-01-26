@@ -21,7 +21,7 @@ describe('ValidateLoginCodeUseCase', () => {
     validateLoginCodeUseCase = new ValidateLoginCodeUseCase(
       userRepository,
       verificationCodeRepository,
-      {} as any // Mock do LoginCodeMailerUseCase
+      {} as any
     )
   })
 
@@ -52,7 +52,6 @@ describe('ValidateLoginCodeUseCase', () => {
     const user = makeUser({ isVerified: true })
     await userRepository.create(user)
 
-    // Criando um código de verificação válido, mas expirado ou já usado
     const verificationCode = new VerificationCodeEntity({
       userId: user.id,
       used: true,
@@ -74,7 +73,6 @@ describe('ValidateLoginCodeUseCase', () => {
     const user = makeUser({ isVerified: true })
     await userRepository.create(user)
 
-    // Criando um código de verificação válido e não utilizado
     const verificationCode = new VerificationCodeEntity({
       userId: user.id,
       used: false,
@@ -89,7 +87,7 @@ describe('ValidateLoginCodeUseCase', () => {
     })
 
     expect(result.isRight()).toBe(true)
-    expect(result.value.getResult()).toEqual(user) // Retornando o usuário
+    expect(result.value.getResult()).toEqual(user)
   })
 
   it('should update the code to "used" when successfully validated', async () => {

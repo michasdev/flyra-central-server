@@ -10,11 +10,11 @@ describe('LoginCodeMailerUseCase', () => {
 
   beforeEach(() => {
     mailerService = {
-      sendMail: jest.fn(), // Mock for the sendMail method
+      sendMail: jest.fn(),
     } as unknown as MailerService;
 
     smtpErrorHandlerUseCase = {
-      run: jest.fn(), // Mock for the run method
+      run: jest.fn(),
     } as unknown as SMTPErrorHandlerUseCase;
 
     loginCodeMailerUseCase = new LoginCodeMailerUseCase(
