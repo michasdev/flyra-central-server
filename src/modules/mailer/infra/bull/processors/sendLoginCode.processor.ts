@@ -15,7 +15,6 @@ export class SendLoginCodeProcessor {
   @Process('sendLoginCodeEmail')
   async sendLoginCodeEmail(job: Job<ISendLoginCodeProcessorInput>) {
     const { to, code } = job.data
-    console.log(to, code)
     try {
       await this.mailService.sendMail({
         to,

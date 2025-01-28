@@ -36,19 +36,32 @@ export class SignInUseCase
       name: user.name,
       role: user.role,
       organizationId: user.organizationId,
-      sub: user.id,
+      sub: user.id
     }
 
     const jwtToken = this.jwtService.sign(payload)
-    const decodedToken = this.jwtService.decode<IUserPayload & { iat: number; exp: number }>(jwtToken)
-
+    const decodedToken = this.jwtService.decode<
+      IUserPayload & { iat: number; exp: number }
+    >(jwtToken)
+    const hasJwtToken = await this.authTokenRepository.findByToken(jwtToken)
+    if (hasJwtToken) {
+      return right(
+        Result.ok({
+          message: 'User signed in successfully',
+          success: true,
+          token: jwtToken,
+          user
+        })
+      )
+    }
+    
     const authToken = new AuthTokenEntity({
       token: jwtToken,
       userId: user.id,
       isRevoked: false,
       createdAt: new Date(),
       expiresAt: new Date(decodedToken.exp * 1000),
-      issuedAt: new Date(decodedToken.iat * 1000),
+      issuedAt: new Date(decodedToken.iat * 1000)
     })
 
     await this.authTokenRepository.create(authToken)

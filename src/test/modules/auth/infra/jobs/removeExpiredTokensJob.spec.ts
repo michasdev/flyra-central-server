@@ -7,7 +7,7 @@ describe('RemoveExpiredTokensJob', () => {
   let removeExpiredTokensJob: RemoveExpiredTokensJob
   let authTokenRepositoryMock: jest.Mocked<AuthTokenRepositoryContract>
   let loggerMock: Logger
-
+                
   beforeEach(async () => {
     authTokenRepositoryMock = {
         deleteExpiredTokens: jest.fn()
