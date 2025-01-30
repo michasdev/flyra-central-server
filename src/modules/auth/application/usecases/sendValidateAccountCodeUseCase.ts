@@ -24,7 +24,7 @@ export type TSendValidationCodeUseCaseOutput = Either<
 >
 
 @Injectable()
-export class SendValidationCodeUseCase
+export class SendValidateAccountCodeUseCase
   implements
     IUseCaseContract<ISendValidationCodeUseCaseInput, TSendValidationCodeUseCaseOutput>
 {
