@@ -7,6 +7,7 @@ interface ISendLoginCodeProcessorInput {
   to: string
   code: string
 }
+//PS: This processor is not being used in the project
 
 @Processor('emailSending')
 export class SendLoginCodeProcessor {
@@ -15,18 +16,14 @@ export class SendLoginCodeProcessor {
   @Process('sendLoginCodeEmail')
   async sendLoginCodeEmail(job: Job<ISendLoginCodeProcessorInput>) {
     const { to, code } = job.data
-    try {
-      await this.mailService.sendMail({
-        to,
-        subject: 'Seu código de login da Flyra',
-        template: 'loginCode',
-        context: {
-          code: code
-        },
-        from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`
-      })
-    } catch (error) {
-      console.log(error)
-    }
+    await this.mailService.sendMail({
+      to,
+      subject: 'Seu código de login da Flyra',
+      template: 'loginCode',
+      context: {
+        code: code
+      },
+      from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`
+    })
   }
 }

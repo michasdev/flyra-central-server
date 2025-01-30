@@ -1,11 +1,13 @@
-import { Process, Processor } from '@nestjs/bull';
-import { Job } from 'bull';
-import { MailerService } from '@nestjs-modules/mailer';
-import { ENVIRONMENT } from '@config/environment';
+import { Process, Processor } from '@nestjs/bull'
+import { Job } from 'bull'
+import { MailerService } from '@nestjs-modules/mailer'
+import { ENVIRONMENT } from '@config/environment'
 
 interface ISendValidateAccountProcessorInput {
-    to: string
+  to: string
+  code: string
 }
+//PS: This processor is not being used in the project
 
 @Processor('emailSending')
 export class SendValidateAccountProcessor {
@@ -13,12 +15,15 @@ export class SendValidateAccountProcessor {
 
   @Process('sendValidateAccountEmail')
   async sendValidateAccountEmail(job: Job<ISendValidateAccountProcessorInput>) {
-    const { data } = job;
-    await this.mailService.sendMail({ 
-      ...data,
-      subject: 'Validação de conta',
+    const { to, code } = job.data
+    await this.mailService.sendMail({
+      to,
+      subject: 'Validação de conta Flyra',
       template: 'validateAccount',
+      context: {
+        code: code
+      },
       from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`
-    });
+    })
   }
 }

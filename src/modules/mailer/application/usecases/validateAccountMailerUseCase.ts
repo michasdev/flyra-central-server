@@ -1,21 +1,21 @@
 import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
 import { Either, Result, UseCaseError, left, right } from '@shared/domain/core'
 import { HttpStatus, Injectable } from '@nestjs/common'
-// import { SendValidateAccountEmailErrors } from '@user/domain/errors/SendValidateAccountEmailErrors'
-import { InjectQueue } from '@nestjs/bull'
-import { Queue } from 'bull'
+import { SmtpError } from '@mailer/domain/errors/gmailSmtpErrors'
+import { MailerService } from '@nestjs-modules/mailer'
+import { ENVIRONMENT } from '@config/environment'
+import { SMTPErrorHandlerUseCase } from '@mailer/application/usecases/smtpErrorHandlerUseCase'
 
 type TValidateAccountMailerUseCaseInput = {
   to: string
+  code: string
 }
 
 type TValidateAccountMailerUseCaseOutput = Either<
-  //   SendValidateAccountEmailErrors.UserNotFound,
-  Result<UseCaseError>,
+  SmtpError,
   Result<{
     message: string
     success: boolean
-    jobId: string
   }>
 >
 
@@ -28,21 +28,31 @@ export class ValidateAccountMailerUseCase
     >
 {
   constructor(
-    @InjectQueue('emailSending') private readonly emailQueue: Queue
+    private readonly mailService: MailerService,
+    private readonly smtpErrorHandlerUseCase: SMTPErrorHandlerUseCase
   ) {}
 
   async run(
     data: TValidateAccountMailerUseCaseInput
   ): Promise<TValidateAccountMailerUseCaseOutput> {
-    const job = await this.emailQueue.add('sendValidateAccountEmail', {
-      data
-    })
-
+    try {
+      await this.mailService.sendMail({
+        to: data.to,
+        subject: 'Validação de conta Flyra',
+        template: 'validateAccount',
+        context: {
+          code: data.code
+        },
+        from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`
+      })
+    } catch (error) {
+      const handledError = await this.smtpErrorHandlerUseCase.run({ error })
+      return left(handledError)
+    }
     return right(
       Result.ok({
         message: 'Email enviado com sucesso',
-        success: true,
-        jobId: job.id.toString()
+        success: true
       }),
       HttpStatus.CREATED
     )
