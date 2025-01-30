@@ -8,9 +8,9 @@ import {
   VerificationCodeType
 } from '@auth/domain/entities/verificationCodeEntity'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
-import { LoginCodeMailerUseCase } from '@mailer/application/usecases/loginCodeMailerUseCase'
 import { LoginCodeErrors } from '@auth/domain/errors/loginCodeErrors'
 import { UserEntity } from '@user/domain/entities/userEntity'
+import { SignInUseCase } from '@auth/application/usecases/signInUseCase'
 
 interface IValidateLoginCodeUseCaseInput {
   email: string
@@ -21,7 +21,12 @@ export type TValidateLoginCodeUseCaseOutput = Either<
   | LoginCodeErrors.InvalidOrExpiredCode
   | LoginCodeErrors.UserNotValidated
   | LoginCodeErrors.UserNotFound,
-  Result<UserEntity>
+  Result<{
+    message: string
+    success: boolean
+    user: UserEntity
+    token: string
+  }>
 >
 
 @Injectable()
@@ -35,7 +40,7 @@ export class ValidateLoginCodeUseCase
   constructor(
     private readonly userRepository: UserRepositoryContract,
     private readonly verificationCodeRepository: VerificationCodeRepositoryContract,
-    private readonly loginCodeMailer: LoginCodeMailerUseCase
+    private readonly signInUseCase: SignInUseCase
   ) {}
 
   async run({
@@ -70,8 +75,11 @@ export class ValidateLoginCodeUseCase
       )
 
       await this.verificationCodeRepository.update(toUpdateInfo)
-
-      return right(Result.ok(user))
+      const signInResult = await this.signInUseCase.run({ user })
+      if (signInResult.isRight()) {
+        const result = signInResult.value.getResult()
+        return right(Result.ok(result))
+      }
     }
     return left(new LoginCodeErrors.UserNotFound())
   }
