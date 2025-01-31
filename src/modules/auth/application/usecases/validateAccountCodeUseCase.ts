@@ -5,6 +5,7 @@ import { VerificationCodeType } from '@auth/domain/entities/verificationCodeEnti
 import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
+import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
 
 interface IValidateAccountCodeUseCaseInput {
   code: string
@@ -30,7 +31,8 @@ export class ValidateAccountCodeUseCase
 {
   constructor(
     private readonly userRepository: UserRepositoryContract,
-    private readonly verificationCodeRepository: VerificationCodeRepositoryContract
+    private readonly verificationCodeRepository: VerificationCodeRepositoryContract,
+    private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase
   ) {}
 
   async run({
@@ -49,6 +51,7 @@ export class ValidateAccountCodeUseCase
     const user = await this.userRepository.findById(verificationCode.userId)
     if (user) {
       if (user.isVerified) {
+        await this.sendValidateAccountCodeUseCase.run({ email: user.email })
         return left(new ValidateAccountErrors.UserAlreadyValidated())
       }
       user.isVerified = true

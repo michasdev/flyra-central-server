@@ -23,12 +23,15 @@ import { ValidateLoginCodeDTO } from '@auth/application/dtos/validateLoginCode.d
 import { SendLoginCodeDTO } from '@auth/application/dtos/sendLoginCode.dto'
 import { ValidateAccountCodeDTO } from '@auth/application/dtos/validateAccountCode.dto'
 import { ValidateAccountCodeUseCase } from '@auth/application/usecases/validateAccountCodeUseCase'
+import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
+import { SendValidateAccountCodeDTO } from '@auth/application/dtos/sendValidateAccountCode.dto'
 
 @Controller('auth')
 export class AuthController {
   constructor(
     private readonly signInUseCase: SignInUseCase,
     private readonly sendLoginCodeUseCase: SendLoginCodeUseCase,
+    private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase,
     private readonly validateLoginCodeUseCase: ValidateLoginCodeUseCase,
     private readonly validateAccountCodeUseCase: ValidateAccountCodeUseCase
   ) {}
@@ -53,6 +56,15 @@ export class AuthController {
   @Public()
   async sendLoginCode(@Body() { email }: SendLoginCodeDTO) {
     const result = await this.sendLoginCodeUseCase.run({
+      email
+    })
+    return CheckResultInterceptor(result)
+  }
+
+  @Post('sendValidateAccountCode')
+  @Public()
+  async sendValidateAccountCode(@Body() { email }: SendValidateAccountCodeDTO) {
+    const result = await this.sendValidateAccountCodeUseCase.run({
       email
     })
     return CheckResultInterceptor(result)

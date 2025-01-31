@@ -5,6 +5,7 @@ import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
 import { UserEntity } from '@user/domain/entities/userEntity'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
 import { compare } from 'bcrypt'
+import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
 
 interface IValidateUserUseCaseInput {
   email: string
@@ -21,7 +22,10 @@ export class ValidateUserUseCase
   implements
     IUseCaseContract<IValidateUserUseCaseInput, TValidateUserUseCaseOutput>
 {
-  constructor(private readonly userRepository: UserRepositoryContract) {}
+  constructor(
+    private readonly userRepository: UserRepositoryContract,
+    private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase
+  ) {}
 
   async run({
     email,
@@ -29,7 +33,8 @@ export class ValidateUserUseCase
   }: IValidateUserUseCaseInput): Promise<TValidateUserUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
     if (user) {
-      if(!user.isVerified) {
+      if (!user.isVerified) {
+        await this.sendValidateAccountCodeUseCase.run({ email: user.email })
         return left(new ValidateUserErrors.UserNotValidated())
       }
       const matchPassword = await compare(password, user.password)
