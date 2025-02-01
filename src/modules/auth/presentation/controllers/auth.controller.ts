@@ -25,6 +25,10 @@ import { ValidateAccountCodeDTO } from '@auth/application/dtos/validateAccountCo
 import { ValidateAccountCodeUseCase } from '@auth/application/usecases/validateAccountCodeUseCase'
 import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
 import { SendValidateAccountCodeDTO } from '@auth/application/dtos/sendValidateAccountCode.dto'
+import { SendResetPasswordCodeUseCase } from '@auth/application/usecases/sendPasswordResetCodeUseCase'
+import { ResetPasswordUseCase } from '@auth/application/usecases/resetPasswordUseCase'
+import { SendPasswordResetCodeDTO } from '@auth/application/dtos/sendPasswordResetCode.dto'
+import { ResetPasswordDTO } from '@auth/application/dtos/resetPassword.dto'
 
 @Controller('auth')
 export class AuthController {
@@ -32,8 +36,10 @@ export class AuthController {
     private readonly signInUseCase: SignInUseCase,
     private readonly sendLoginCodeUseCase: SendLoginCodeUseCase,
     private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase,
+    private readonly sendResetPasswordCodeUseCase: SendResetPasswordCodeUseCase,
     private readonly validateLoginCodeUseCase: ValidateLoginCodeUseCase,
-    private readonly validateAccountCodeUseCase: ValidateAccountCodeUseCase
+    private readonly validateAccountCodeUseCase: ValidateAccountCodeUseCase,
+    private readonly resetPasswordUseCase: ResetPasswordUseCase
   ) {}
 
   @Post('signIn')
@@ -60,7 +66,16 @@ export class AuthController {
     })
     return CheckResultInterceptor(result)
   }
-
+  
+  @Post('sendResetPasswordCode')
+  @Public()
+  async sendResetPasswordCode(@Body() { email }: SendPasswordResetCodeDTO) {
+    const result = await this.sendResetPasswordCodeUseCase.run({
+      email
+    })
+    return CheckResultInterceptor(result)
+  }
+  
   @Post('sendValidateAccountCode')
   @Public()
   async sendValidateAccountCode(@Body() { email }: SendValidateAccountCodeDTO) {
@@ -83,6 +98,17 @@ export class AuthController {
     @Body() { code, newPassword }: ValidateAccountCodeDTO
   ) {
     const result = await this.validateAccountCodeUseCase.run({
+      newPassword,
+      code
+    })
+    return CheckResultInterceptor(result)
+  }
+
+
+  @Post('resetPassword')
+  @Public()
+  async resetPassword(@Body() { code, newPassword }: ResetPasswordDTO) {
+    const result = await this.resetPasswordUseCase.run({
       newPassword,
       code
     })

@@ -21,5 +21,8 @@ export const ENVIRONMENT = {
   REDIS: {
     HOST: get('REDIS_HOST').required().asString(),
     PORT: get('REDIS_PORT').required().asPortNumber()
+  },
+  WEBSITE: {
+    RESET_PASSWORD_URL: get('WEBSITE_PASSWORD_RESET_URL').required().asUrlString(),
   }
 }

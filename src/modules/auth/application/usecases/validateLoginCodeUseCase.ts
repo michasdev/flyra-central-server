@@ -4,7 +4,6 @@ import { Injectable } from '@nestjs/common'
 import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
 import {
-  VerificationCodeEntity,
   VerificationCodeType
 } from '@auth/domain/entities/verificationCodeEntity'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
@@ -62,19 +61,9 @@ export class ValidateLoginCodeUseCase
         return left(new LoginCodeErrors.InvalidOrExpiredCode())
       }
 
-      const toUpdateInfo = new VerificationCodeEntity(
-        {
-          ...verificationCode,
-          code: verificationCode.code,
-          used: true,
-          userId: verificationCode.userId,
-          type: verificationCode.type,
-          expiresAt: verificationCode.expiresAt
-        },
-        { id: verificationCode.id }
-      )
+      verificationCode.used = true
 
-      await this.verificationCodeRepository.update(toUpdateInfo)
+      await this.verificationCodeRepository.update(verificationCode)
       const signInResult = await this.signInUseCase.run({ user })
       if (signInResult.isRight()) {
         const result = signInResult.value.getResult()

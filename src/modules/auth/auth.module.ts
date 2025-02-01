@@ -20,6 +20,10 @@ import { VerificationCodeRepository } from '@auth/infra/repositories/verificatio
 import { MailerModule } from '@mailer/mailer.module'
 import { ValidateLoginCodeUseCase } from '@auth/application/usecases/validateLoginCodeUseCase'
 import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/removeExpiredVerificationCodes'
+import { ValidateAccountCodeUseCase } from '@auth/application/usecases/validateAccountCodeUseCase'
+import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
+import { SendResetPasswordCodeUseCase } from '@auth/application/usecases/sendPasswordResetCodeUseCase'
+import { ResetPasswordUseCase } from '@auth/application/usecases/resetPasswordUseCase'
 
 @Module({
   controllers: [AuthController],
@@ -27,9 +31,13 @@ import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/removeExpire
     LocalStrategy,
     JwtStrategy,
     SendLoginCodeUseCase,
+    SendValidateAccountCodeUseCase,
+    SendResetPasswordCodeUseCase,
+    ResetPasswordUseCase,
     ValidateLoginCodeUseCase,
     ValidateUserUseCase,
     ValidateTokenUseCase,
+    ValidateAccountCodeUseCase,
     SignInUseCase,
     AccessControlService,
     RemoveExpiredTokensJob,

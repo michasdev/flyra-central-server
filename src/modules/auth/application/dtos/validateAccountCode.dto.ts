@@ -1,4 +1,4 @@
-import { IsEmail, IsNotEmpty, IsString, Length, MinLength } from 'class-validator'
+import { IsNotEmpty, IsString, Length } from 'class-validator'
 
 export class ValidateAccountCodeDTO {
   @IsString()
@@ -8,6 +8,6 @@ export class ValidateAccountCodeDTO {
 
   @IsString()
   @IsNotEmpty()
-  @MinLength(6)
+  @Length(6, 100)
   newPassword: string
 }

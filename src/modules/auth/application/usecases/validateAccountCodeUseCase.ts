@@ -1,7 +1,9 @@
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
 import { ValidateAccountErrors } from '@auth/domain/errors/validateAccountErrors'
 import { Injectable } from '@nestjs/common'
-import { VerificationCodeType } from '@auth/domain/entities/verificationCodeEntity'
+import {
+  VerificationCodeType
+} from '@auth/domain/entities/verificationCodeEntity'
 import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
@@ -54,8 +56,12 @@ export class ValidateAccountCodeUseCase
         await this.sendValidateAccountCodeUseCase.run({ email: user.email })
         return left(new ValidateAccountErrors.UserAlreadyValidated())
       }
+      
+      
+      verificationCode.used = true
       user.isVerified = true
       user.password = newPassword
+      await this.verificationCodeRepository.update(verificationCode)
       await this.userRepository.update(user)
       return right(
         Result.ok({
