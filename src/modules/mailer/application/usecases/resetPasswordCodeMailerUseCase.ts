@@ -1,5 +1,5 @@
 import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
-import { Either, Result, UseCaseError, left, right } from '@shared/domain/core'
+import { Either, Result, left, right } from '@shared/domain/core'
 import { HttpStatus, Injectable } from '@nestjs/common'
 import { SmtpError } from '@mailer/domain/errors/gmailSmtpErrors'
 import { MailerService } from '@nestjs-modules/mailer'
@@ -39,7 +39,7 @@ export class ResetPasswordCodeMailerUseCase
       await this.mailService.sendMail({
         to: data.to,
         subject: 'Recuperação de Senha',
-        template: 'resetPasswordCode',
+        template: 'resetPassword',
         context: {
           resetLink: data.link
         },

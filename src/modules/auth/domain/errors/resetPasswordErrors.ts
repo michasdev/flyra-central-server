@@ -15,7 +15,7 @@ export namespace ResetPasswordErrors {
   export class UserNotValidated extends Result<UseCaseError> {
     public constructor() {
       super(false, {
-        message: 'Sua conta ainda não foi validada, por favor verifique seu email',
+        message: 'Confira seu email para validar sua conta e definir sua senha',
         statusCode: HttpStatus.UNAUTHORIZED,
         success: false
       })
