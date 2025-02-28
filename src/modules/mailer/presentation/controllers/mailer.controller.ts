@@ -13,7 +13,7 @@ export class MailerController {
   @Get('test')
   @Public()
   async test() {
-    // const result = await this.sendValidateAccountEmailUseCase.run({ to: 'michelfreitas2018@gmail.com' })
+    // const result = await this.sendValidateAccountEmailUseCase.resolve({ to: 'michelfreitas2018@gmail.com' })
 
     // return CheckResultInterceptor(result)
     return 'not implemented'

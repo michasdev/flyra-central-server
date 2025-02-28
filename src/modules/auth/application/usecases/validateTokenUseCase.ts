@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { ValidateTokenErrors } from '@auth/domain/errors/validateTokenErrors'
@@ -17,11 +17,11 @@ export type TValidateTokenUseCaseOutput = Either<
 @Injectable()
 export class ValidateTokenUseCase
   implements
-    IUseCaseContract<IValidateTokenUseCaseInput, TValidateTokenUseCaseOutput>
+    UseCaseContract<IValidateTokenUseCaseInput, TValidateTokenUseCaseOutput>
 {
   constructor(private readonly authTokenRepository: AuthTokenRepositoryContract) {}
 
-  async run({
+  async resolve({
     token,
     userId
   }: IValidateTokenUseCaseInput): Promise<TValidateTokenUseCaseOutput> {

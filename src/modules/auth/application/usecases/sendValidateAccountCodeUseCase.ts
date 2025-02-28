@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
@@ -26,7 +26,7 @@ export type TSendValidationCodeUseCaseOutput = Either<
 @Injectable()
 export class SendValidateAccountCodeUseCase
   implements
-    IUseCaseContract<ISendValidationCodeUseCaseInput, TSendValidationCodeUseCaseOutput>
+    UseCaseContract<ISendValidationCodeUseCaseInput, TSendValidationCodeUseCaseOutput>
 {
   constructor(
     private readonly userRepository: UserRepositoryContract,
@@ -34,7 +34,7 @@ export class SendValidateAccountCodeUseCase
     private readonly validateAccountMailer: ValidateAccountMailerUseCase
   ) {}
 
-  async run({
+  async resolve({
     email
   }: ISendValidationCodeUseCaseInput): Promise<TSendValidationCodeUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
@@ -62,7 +62,7 @@ export class SendValidateAccountCodeUseCase
         await this.verificationCodeRepository.create(verificationCode)
       }
 
-      const result = await this.validateAccountMailer.run({
+      const result = await this.validateAccountMailer.resolve({
         to: email,
         code: verificationCode.code
       })

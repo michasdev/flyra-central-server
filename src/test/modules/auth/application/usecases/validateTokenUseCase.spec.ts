@@ -15,7 +15,7 @@ describe('ValidateTokenUseCase', () => {
       .spyOn(authTokenRepository, 'findByToken')
       .mockResolvedValueOnce(null)
 
-    const result = await validateTokenUseCase.run({
+    const result = await validateTokenUseCase.resolve({
       token: 'fakeToken',
       userId: 'fakeUserId'
     })
@@ -42,7 +42,7 @@ describe('ValidateTokenUseCase', () => {
 
     authTokenRepository.AuthTokens.push(fakeAuthToken)
 
-    const result = await validateTokenUseCase.run({
+    const result = await validateTokenUseCase.resolve({
       token: 'faketokenjwt',
       userId: 'fakeUserId'
     })
@@ -67,7 +67,7 @@ describe('ValidateTokenUseCase', () => {
   
       authTokenRepository.AuthTokens.push(fakeAuthToken)
   
-      const result = await validateTokenUseCase.run({
+      const result = await validateTokenUseCase.resolve({
         token: 'faketokenjwt',
         userId: 'fakeUserId'
       })

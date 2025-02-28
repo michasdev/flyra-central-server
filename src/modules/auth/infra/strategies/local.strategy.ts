@@ -15,7 +15,7 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(email: string, password: string): Promise<Result<UserEntity>> {
-    const user = await this.validateUserUseCase.run({ email, password })
+    const user = await this.validateUserUseCase.resolve({ email, password })
     return CheckResultInterceptor(user)
   }
 

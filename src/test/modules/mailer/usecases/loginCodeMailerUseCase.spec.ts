@@ -28,7 +28,7 @@ describe('LoginCodeMailerUseCase', () => {
 
     jest.spyOn(mailerService, 'sendMail').mockResolvedValueOnce(undefined);
 
-    const result = await loginCodeMailerUseCase.run(input);
+    const result = await loginCodeMailerUseCase.resolve(input);
 
     expect(mailerService.sendMail).toHaveBeenCalledWith({
       to: input.to,
@@ -53,10 +53,10 @@ describe('LoginCodeMailerUseCase', () => {
     jest.spyOn(mailerService, 'sendMail').mockRejectedValueOnce(new Error('SMTP Error'));
     jest.spyOn(smtpErrorHandlerUseCase, 'run').mockResolvedValueOnce(new SmtpErrors.AuthenticationFailed());
 
-    const result = await loginCodeMailerUseCase.run(input);
+    const result = await loginCodeMailerUseCase.resolve(input);
 
     expect(mailerService.sendMail).toHaveBeenCalled();
-    expect(smtpErrorHandlerUseCase.run).toHaveBeenCalledWith({
+    expect(smtpErrorHandlerUseCase.resolve).toHaveBeenCalledWith({
       error: new Error('SMTP Error'),
     });
 
@@ -72,10 +72,10 @@ describe('LoginCodeMailerUseCase', () => {
     jest.spyOn(mailerService, 'sendMail').mockRejectedValueOnce(new Error('SMTP Error'));
     jest.spyOn(smtpErrorHandlerUseCase, 'run').mockResolvedValueOnce(new SmtpErrors.InvalidSender());
 
-    const result = await loginCodeMailerUseCase.run(input);
+    const result = await loginCodeMailerUseCase.resolve(input);
 
     expect(mailerService.sendMail).toHaveBeenCalled();
-    expect(smtpErrorHandlerUseCase.run).toHaveBeenCalledWith({
+    expect(smtpErrorHandlerUseCase.resolve).toHaveBeenCalledWith({
       error: new Error('SMTP Error'),
     });
 

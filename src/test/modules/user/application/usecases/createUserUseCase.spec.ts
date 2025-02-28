@@ -13,7 +13,7 @@ describe('CreateUserUseCase', () => {
   })
 
   it('should create a new user', async () => {
-    const exec = await createUserUseCase.run({
+    const exec = await createUserUseCase.resolve({
       email: 'fakeMail',
       name: 'fakeName',
       organizationId: 'fakeOrgId',
@@ -39,7 +39,7 @@ describe('CreateUserUseCase', () => {
     })
 
     fakeUserRepository.users.push(user)
-    const exec = await createUserUseCase.run({
+    const exec = await createUserUseCase.resolve({
       email: 'fakeMail',
       name: 'fakeName',
       organizationId: 'fakeOrgId',

@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, Result, left, right } from '@shared/domain/core'
 import { HttpStatus, Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
@@ -33,11 +33,11 @@ type TCreateUserUseCaseOutput = Either<
 
 @Injectable()
 export class CreateUserUseCase
-  implements IUseCaseContract<ICreateUserUseCaseInput, TCreateUserUseCaseOutput>
+  implements UseCaseContract<ICreateUserUseCaseInput, TCreateUserUseCaseOutput>
 {
   constructor(private readonly userRepository: UserRepositoryContract) {}
 
-  async run(data: ICreateUserUseCaseInput): Promise<TCreateUserUseCaseOutput> {
+  async resolve(data: ICreateUserUseCaseInput): Promise<TCreateUserUseCaseOutput> {
     const userExists = await this.userRepository.findByEmail(data.email)
     if (userExists) {
       return left(new CreateUserErrors.UserAlreadyExists())

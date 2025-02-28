@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, Result, left, right } from '@shared/domain/core'
 import { HttpStatus, Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
@@ -28,11 +28,11 @@ type TFindUserUseCaseOutput = Either<
 
 @Injectable()
 export class FindUserUseCase
-  implements IUseCaseContract<IFindUserUseCaseInput, TFindUserUseCaseOutput>
+  implements UseCaseContract<IFindUserUseCaseInput, TFindUserUseCaseOutput>
 {
   constructor(private readonly userRepository: UserRepositoryContract) {}
 
-  async run(data: IFindUserUseCaseInput): Promise<TFindUserUseCaseOutput> {
+  async resolve(data: IFindUserUseCaseInput): Promise<TFindUserUseCaseOutput> {
     const userData = await this.userRepository.findById(data.id)
     if (!userData) {
       return left(new FindUserErrors.UserNotFound())

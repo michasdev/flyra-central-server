@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
@@ -31,7 +31,7 @@ export type TValidateLoginCodeUseCaseOutput = Either<
 @Injectable()
 export class ValidateLoginCodeUseCase
   implements
-    IUseCaseContract<
+    UseCaseContract<
       IValidateLoginCodeUseCaseInput,
       TValidateLoginCodeUseCaseOutput
     >
@@ -42,7 +42,7 @@ export class ValidateLoginCodeUseCase
     private readonly signInUseCase: SignInUseCase
   ) {}
 
-  async run({
+  async resolve({
     email,
     code
   }: IValidateLoginCodeUseCaseInput): Promise<TValidateLoginCodeUseCaseOutput> {
@@ -64,7 +64,7 @@ export class ValidateLoginCodeUseCase
       verificationCode.used = true
 
       await this.verificationCodeRepository.update(verificationCode)
-      const signInResult = await this.signInUseCase.run({ user })
+      const signInResult = await this.signInUseCase.resolve({ user })
       if (signInResult.isRight()) {
         const result = signInResult.value.getResult()
         return right(Result.ok(result))

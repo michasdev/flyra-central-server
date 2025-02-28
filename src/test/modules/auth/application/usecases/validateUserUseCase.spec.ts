@@ -26,7 +26,7 @@ describe('ValidateUserUseCase', () => {
       updatedAt: new Date()
     })
     userRepository.users.push(user)
-    const result = await validateUserUseCase.run({ email, password })
+    const result = await validateUserUseCase.resolve({ email, password })
     expect(result.isLeft()).toBeTruthy()
     if (result.isLeft()) {
       expect(result.value.errorValue().message).toBe(
@@ -49,7 +49,7 @@ describe('ValidateUserUseCase', () => {
       updatedAt: new Date()
     })
     userRepository.users.push(user)
-    const result = await validateUserUseCase.run({ email, password })
+    const result = await validateUserUseCase.resolve({ email, password })
     expect(result.isLeft()).toBeTruthy()
     if (result.isLeft()) {
       expect(result.value.errorValue().message).toBe(
@@ -62,7 +62,7 @@ describe('ValidateUserUseCase', () => {
     const email = 'fakemail@mail.com'
     const password = 'fakepassword'
 
-    const result = await validateUserUseCase.run({ email, password })
+    const result = await validateUserUseCase.resolve({ email, password })
     expect(result.isLeft()).toBeTruthy()
     if (result.isLeft()) {
       expect(result.value.errorValue().message).toBe(
@@ -85,7 +85,7 @@ describe('ValidateUserUseCase', () => {
       updatedAt: new Date()
     })
     userRepository.users.push(user)
-    const result = await validateUserUseCase.run({ email, password })
+    const result = await validateUserUseCase.resolve({ email, password })
     expect(result.isLeft()).toBeFalsy()
     expect(result.isRight()).toBeTruthy()
 

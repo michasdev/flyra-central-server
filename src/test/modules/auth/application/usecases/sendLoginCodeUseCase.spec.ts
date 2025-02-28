@@ -61,7 +61,7 @@ describe('SendLoginCodeUseCase', () => {
     const user = makeUser({ isVerified: true })
     await userRepository.create(user)
 
-    const result = await sendLoginCodeUseCase.run({ email: user.email })
+    const result = await sendLoginCodeUseCase.resolve({ email: user.email })
 
     expect(result.isRight()).toBe(true)
     expect(result.value.getResult().success).toBe(true)
@@ -72,14 +72,14 @@ describe('SendLoginCodeUseCase', () => {
     const user = makeUser({ isVerified: false })
     await userRepository.create(user)
 
-    const result = await sendLoginCodeUseCase.run({ email: user.email })
+    const result = await sendLoginCodeUseCase.resolve({ email: user.email })
 
     expect(result.isLeft()).toBe(true)
     expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotValidated)
   })
 
   it('should return an error if the user is not found', async () => {
-    const result = await sendLoginCodeUseCase.run({
+    const result = await sendLoginCodeUseCase.resolve({
       email: 'nonexistent@example.com'
     })
 

@@ -47,7 +47,7 @@ export class AuthController {
   @Public()
   @UseGuards(LocalAuthGuard)
   async signIn(@CurrentUser() req: UserEntity) {
-    const result = await this.signInUseCase.run({ user: req })
+    const result = await this.signInUseCase.resolve({ user: req })
     return CheckResultInterceptor(result)
   }
 
@@ -61,7 +61,7 @@ export class AuthController {
   @Post('sendLoginCode')
   @Public()
   async sendLoginCode(@Body() { email }: SendLoginCodeDTO) {
-    const result = await this.sendLoginCodeUseCase.run({
+    const result = await this.sendLoginCodeUseCase.resolve({
       email
     })
     return CheckResultInterceptor(result)
@@ -70,7 +70,7 @@ export class AuthController {
   @Post('sendResetPasswordCode')
   @Public()
   async sendResetPasswordCode(@Body() { email }: SendPasswordResetCodeDTO) {
-    const result = await this.sendResetPasswordCodeUseCase.run({
+    const result = await this.sendResetPasswordCodeUseCase.resolve({
       email
     })
     return CheckResultInterceptor(result)
@@ -79,7 +79,7 @@ export class AuthController {
   @Post('sendValidateAccountCode')
   @Public()
   async sendValidateAccountCode(@Body() { email }: SendValidateAccountCodeDTO) {
-    const result = await this.sendValidateAccountCodeUseCase.run({
+    const result = await this.sendValidateAccountCodeUseCase.resolve({
       email
     })
     return CheckResultInterceptor(result)
@@ -88,7 +88,7 @@ export class AuthController {
   @Post('validateLoginCode')
   @Public()
   async validateLoginCode(@Body() { code, email }: ValidateLoginCodeDTO) {
-    const result = await this.validateLoginCodeUseCase.run({ email, code })
+    const result = await this.validateLoginCodeUseCase.resolve({ email, code })
     return CheckResultInterceptor(result)
   }
 
@@ -97,7 +97,7 @@ export class AuthController {
   async validateAccountCode(
     @Body() { code, newPassword }: ValidateAccountCodeDTO
   ) {
-    const result = await this.validateAccountCodeUseCase.run({
+    const result = await this.validateAccountCodeUseCase.resolve({
       newPassword,
       code
     })
@@ -108,7 +108,7 @@ export class AuthController {
   @Post('resetPassword')
   @Public()
   async resetPassword(@Body() { code, newPassword }: ResetPasswordDTO) {
-    const result = await this.resetPasswordUseCase.run({
+    const result = await this.resetPasswordUseCase.resolve({
       newPassword,
       code
     })

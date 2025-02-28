@@ -4,7 +4,7 @@ import { Injectable } from '@nestjs/common'
 import {
   VerificationCodeType
 } from '@auth/domain/entities/verificationCodeEntity'
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
 import { SendValidateAccountCodeUseCase } from '@auth/application/usecases/sendValidateAccountCodeUseCase'
@@ -26,7 +26,7 @@ export type TValidateAccountCodeUseCaseOutput = Either<
 @Injectable()
 export class ValidateAccountCodeUseCase
   implements
-    IUseCaseContract<
+    UseCaseContract<
       IValidateAccountCodeUseCaseInput,
       TValidateAccountCodeUseCaseOutput
     >
@@ -37,7 +37,7 @@ export class ValidateAccountCodeUseCase
     private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase
   ) {}
 
-  async run({
+  async resolve({
     code,
     newPassword
   }: IValidateAccountCodeUseCaseInput): Promise<TValidateAccountCodeUseCaseOutput> {
@@ -53,7 +53,7 @@ export class ValidateAccountCodeUseCase
     const user = await this.userRepository.findById(verificationCode.userId)
     if (user) {
       if (user.isVerified) {
-        await this.sendValidateAccountCodeUseCase.run({ email: user.email })
+        await this.sendValidateAccountCodeUseCase.resolve({ email: user.email })
         return left(new ValidateAccountErrors.UserAlreadyValidated())
       }
       

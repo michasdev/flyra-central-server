@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { SmtpError, SmtpErrors } from '@mailer/domain/errors/gmailSmtpErrors'
 import { Injectable } from '@nestjs/common'
 
@@ -11,14 +11,14 @@ type TSMTPErrorHandlerUseCaseOutput = SmtpError
 @Injectable()
 export class SMTPErrorHandlerUseCase
   implements
-    IUseCaseContract<
+    UseCaseContract<
       TSMTPErrorHandlerUseCaseInput,
       TSMTPErrorHandlerUseCaseOutput
     >
 {
   constructor() {}
 
-  async run({
+  async resolve({
     error
   }: TSMTPErrorHandlerUseCaseInput): Promise<TSMTPErrorHandlerUseCaseOutput> {
     const errorMessage = error.message || ''

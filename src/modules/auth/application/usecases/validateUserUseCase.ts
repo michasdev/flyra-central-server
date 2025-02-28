@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
@@ -20,21 +20,21 @@ export type TValidateUserUseCaseOutput = Either<
 @Injectable()
 export class ValidateUserUseCase
   implements
-    IUseCaseContract<IValidateUserUseCaseInput, TValidateUserUseCaseOutput>
+    UseCaseContract<IValidateUserUseCaseInput, TValidateUserUseCaseOutput>
 {
   constructor(
     private readonly userRepository: UserRepositoryContract,
     private readonly sendValidateAccountCodeUseCase: SendValidateAccountCodeUseCase
   ) {}
 
-  async run({
+  async resolve({
     email,
     password
   }: IValidateUserUseCaseInput): Promise<TValidateUserUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
     if (user) {
       if (!user.isVerified) {
-        await this.sendValidateAccountCodeUseCase.run({ email: user.email })
+        await this.sendValidateAccountCodeUseCase.resolve({ email: user.email })
         return left(new ValidateUserErrors.UserNotValidated())
       }
       const matchPassword = await compare(password, user.password)

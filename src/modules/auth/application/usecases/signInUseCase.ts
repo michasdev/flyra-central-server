@@ -3,7 +3,7 @@ import { Injectable } from '@nestjs/common'
 import { IUserPayload } from '@auth/domain/models/userPayload.model'
 import { JwtService } from '@nestjs/jwt'
 import { Either, Result, right, UseCaseError } from '@shared/domain/core'
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/authTokenRepository.contract'
 import { AuthTokenEntity } from '@auth/domain/entities/authTokenEntity'
 
@@ -23,13 +23,13 @@ type TSignInUseCaseOutput = Either<
 
 @Injectable()
 export class SignInUseCase
-  implements IUseCaseContract<ISignInUseCaseInput, TSignInUseCaseOutput>
+  implements UseCaseContract<ISignInUseCaseInput, TSignInUseCaseOutput>
 {
   constructor(
     private readonly jwtService: JwtService,
     private readonly authTokenRepository: AuthTokenRepositoryContract
   ) {}
-  async run({ user }: ISignInUseCaseInput): Promise<TSignInUseCaseOutput> {
+  async resolve({ user }: ISignInUseCaseInput): Promise<TSignInUseCaseOutput> {
     const payload: IUserPayload = {
       createdAt: new Date(user.createdAt.toJSON()),
       email: user.email,

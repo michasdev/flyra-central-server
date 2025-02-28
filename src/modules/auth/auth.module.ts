@@ -1,5 +1,5 @@
 import { Logger, MiddlewareConsumer, Module } from '@nestjs/common'
-import { AuthController } from '@auth/presentation/controllers/auth.controller'
+import { AuthController } from '@auth/infra/controllers/auth.controller'
 import { JwtStrategy } from '@auth/infra/strategies/jwt.strategy'
 import { LocalStrategy } from '@auth/infra/strategies/local.strategy'
 import { SignInUseCase } from '@auth/application/usecases/signInUseCase'

@@ -26,7 +26,7 @@ describe('ValidateLoginCodeUseCase', () => {
   })
 
   it('should return an error if user is not found', async () => {
-    const result = await validateLoginCodeUseCase.run({
+    const result = await validateLoginCodeUseCase.resolve({
       email: 'nonexistentuser@example.com',
       code: 'someCode'
     })
@@ -39,7 +39,7 @@ describe('ValidateLoginCodeUseCase', () => {
     const user = makeUser({ isVerified: false })
     await userRepository.create(user)
 
-    const result = await validateLoginCodeUseCase.run({
+    const result = await validateLoginCodeUseCase.resolve({
       email: user.email,
       code: 'someCode'
     })
@@ -60,7 +60,7 @@ describe('ValidateLoginCodeUseCase', () => {
     })
     await verificationCodeRepository.create(verificationCode)
 
-    const result = await validateLoginCodeUseCase.run({
+    const result = await validateLoginCodeUseCase.resolve({
       email: user.email,
       code: verificationCode.code
     })
@@ -81,7 +81,7 @@ describe('ValidateLoginCodeUseCase', () => {
     })
     await verificationCodeRepository.create(verificationCode)
 
-    const result = await validateLoginCodeUseCase.run({
+    const result = await validateLoginCodeUseCase.resolve({
       email: user.email,
       code: verificationCode.code
     })
@@ -102,7 +102,7 @@ describe('ValidateLoginCodeUseCase', () => {
     })
     await verificationCodeRepository.create(verificationCode)
 
-    await validateLoginCodeUseCase.run({
+    await validateLoginCodeUseCase.resolve({
       email: user.email,
       code: verificationCode.code
     })

@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, Result, UseCaseError, left, right } from '@shared/domain/core'
 import { HttpStatus, Injectable } from '@nestjs/common'
 import { SmtpError } from '@mailer/domain/errors/gmailSmtpErrors'
@@ -22,7 +22,7 @@ type TLoginCodeMailerUseCaseOutput = Either<
 @Injectable()
 export class LoginCodeMailerUseCase
   implements
-    IUseCaseContract<
+    UseCaseContract<
       TLoginCodeMailerUseCaseInput,
       TLoginCodeMailerUseCaseOutput
     >
@@ -31,7 +31,7 @@ export class LoginCodeMailerUseCase
     private readonly smtpErrorHandlerUseCase: SMTPErrorHandlerUseCase
   ) {}
 
-  async run(
+  async resolve(
     data: TLoginCodeMailerUseCaseInput
   ): Promise<TLoginCodeMailerUseCaseOutput> {
     try {
@@ -45,7 +45,7 @@ export class LoginCodeMailerUseCase
         from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`
       })
     } catch (error) {
-      const handledError = await this.smtpErrorHandlerUseCase.run({ error })
+      const handledError = await this.smtpErrorHandlerUseCase.resolve({ error })
       return left(handledError)
     }
     return right(

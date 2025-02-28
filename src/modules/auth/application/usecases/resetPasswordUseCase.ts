@@ -1,50 +1,35 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { ValidateUserErrors } from '@auth/domain/errors/validateUserErrors'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
-import {
-  VerificationCodeEntity,
-  VerificationCodeType
-} from '@auth/domain/entities/verificationCodeEntity'
+import { VerificationCodeType } from '@auth/domain/entities/verificationCodeEntity'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verificationCodeRepository.contract'
 import { ResetPasswordErrors } from '@auth/domain/errors/resetPasswordErrors'
 import { UserEntity } from '@user/domain/entities/userEntity'
 
-interface IResetPasswordUseCaseInput {
-  code: string
-  newPassword: string
-}
-
-export type TResetPasswordUseCaseOutput = Either<
+type Errors =
   | ResetPasswordErrors.InvalidOrExpiredCode
   | ResetPasswordErrors.UserNotValidated
-  | ResetPasswordErrors.UserNotFound,
-  Result<{
-    message: string
-    success: boolean
-    user: UserEntity
-    token: string
-  }>
->
+  | ResetPasswordErrors.UserNotFound
 
 @Injectable()
 export class ResetPasswordUseCase
   implements
-    IUseCaseContract<
-      IResetPasswordUseCaseInput,
-      TResetPasswordUseCaseOutput
-    >
+    UseCaseContract<ResetPasswordUseCase.Input, ResetPasswordUseCase.Output>
 {
   constructor(
     private readonly userRepository: UserRepositoryContract,
     private readonly verificationCodeRepository: VerificationCodeRepositoryContract
   ) {}
 
-  async run({
+  async resolve({
     code,
     newPassword
-  }: IResetPasswordUseCaseInput): Promise<TResetPasswordUseCaseOutput> {
+  }: ResetPasswordUseCase.Input): UseCaseContract.toResult<
+    ResetPasswordUseCase.Output,
+    Errors
+  > {
     const verificationCode = await this.verificationCodeRepository.findByCode(
       code,
       VerificationCodeType.PASSWORD_RECOVERY
@@ -66,4 +51,23 @@ export class ResetPasswordUseCase
     }
     return left(new ResetPasswordErrors.InvalidOrExpiredCode())
   }
+}
+
+export namespace ResetPasswordUseCase {
+  export const PROVIDER = Symbol('ResetPasswordUseCase')
+
+  export type Input = {
+    code: string
+    newPassword: string
+  }
+
+  export type Output = Either<
+    Errors,
+    Result<{
+      message: string
+      success: boolean
+      user: UserEntity
+      token: string
+    }>
+  >
 }

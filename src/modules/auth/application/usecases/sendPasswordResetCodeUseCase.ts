@@ -1,4 +1,4 @@
-import { IUseCaseContract } from '@shared/domain/contracts/useCase.contract'
+import { UseCaseContract } from '@shared/domain/contracts/services/useCase.contract'
 import { Either, left, Result, right } from '@shared/domain/core'
 import { Injectable } from '@nestjs/common'
 import { UserRepositoryContract } from '@user/domain/contracts/userRepository.contract'
@@ -30,7 +30,7 @@ export type TSendResetPasswordCodeUseCaseOutput = Either<
 @Injectable()
 export class SendResetPasswordCodeUseCase
   implements
-    IUseCaseContract<
+    UseCaseContract<
       ISendResetPasswordCodeUseCaseInput,
       TSendResetPasswordCodeUseCaseOutput
     >
@@ -41,7 +41,7 @@ export class SendResetPasswordCodeUseCase
     private readonly resetPasswordCodeMailer: ResetPasswordCodeMailerUseCase
   ) {}
 
-  async run({
+  async resolve({
     email
   }: ISendResetPasswordCodeUseCaseInput): Promise<TSendResetPasswordCodeUseCaseOutput> {
     const user = await this.userRepository.findByEmail(email)
@@ -70,7 +70,7 @@ export class SendResetPasswordCodeUseCase
         await this.verificationCodeRepository.create(resetPasswordCode)
       }
 
-      const result = await this.resetPasswordCodeMailer.run({
+      const result = await this.resetPasswordCodeMailer.resolve({
         to: email,
         link:
           ENVIRONMENT.WEBSITE.RESET_PASSWORD_URL +

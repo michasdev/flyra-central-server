@@ -28,13 +28,13 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     }
 
     const rawToken = authHeader.split(' ')[1]
-    const user = await this.findUserUseCase.run({ id: sub })
+    const user = await this.findUserUseCase.resolve({ id: sub })
 
     if (user.isLeft()) {
       throw new UnauthorizedException('User not found')
     }
 
-    const isValidJwt = await this.validateTokenUseCase.run({
+    const isValidJwt = await this.validateTokenUseCase.resolve({
       token: rawToken,
       userId: sub
     })

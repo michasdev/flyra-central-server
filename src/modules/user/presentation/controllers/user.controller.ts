@@ -17,7 +17,7 @@ export class UserController {
   @Public()
   @Post('/create')
   async create(@Body() user: CreateUserDTO) {
-    const result = await this.createUserUseCase.run(user)
+    const result = await this.createUserUseCase.resolve(user)
     return CheckResultInterceptor(result)
   }
 }

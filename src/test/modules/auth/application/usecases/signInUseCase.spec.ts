@@ -19,7 +19,7 @@ describe('SignInUseCase', () => {
     const mock = jest.spyOn(authTokenRepository, 'create')
     const fakeUser = makeUser({})
 
-    const result = await signInUseCase.run({ user: fakeUser })
+    const result = await signInUseCase.resolve({ user: fakeUser })
 
     expect(mock).toHaveBeenCalledTimes(1)
 
