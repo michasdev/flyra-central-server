@@ -1,5 +1,5 @@
 import { VerificationCodeEntity, VerificationCodeType } from '@auth/domain/entities/verificationCodeEntity'
-import { MapperContract } from '@shared/domain/contracts/mapper.contract'
+import { MapperContract } from '@shared/domain/contracts/services/mapper.contract'
 import { VerificationCodes as VerificationCodeRaw } from '@prisma/client'
 
 export class VerificationCodeMapper implements MapperContract {

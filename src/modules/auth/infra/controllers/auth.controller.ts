@@ -28,7 +28,7 @@ import { SendValidateAccountCodeDTO } from '@auth/application/dtos/sendValidateA
 import { SendResetPasswordCodeUseCase } from '@auth/application/usecases/sendPasswordResetCodeUseCase'
 import { ResetPasswordUseCase } from '@auth/application/usecases/resetPasswordUseCase'
 import { SendPasswordResetCodeDTO } from '@auth/application/dtos/sendPasswordResetCode.dto'
-import { ResetPasswordDTO } from '@auth/application/dtos/resetPassword.dto'
+import { ResetPasswordDTO } from '@auth/infra/controllers/reset-password/resetPassword.dto'
 
 @Controller('auth')
 export class AuthController {

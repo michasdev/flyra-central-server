@@ -1,5 +1,5 @@
 import { AuthTokenEntity } from '@auth/domain/entities/authTokenEntity'
-import { MapperContract } from '@shared/domain/contracts/mapper.contract'
+import { MapperContract } from '@shared/domain/contracts/services/mapper.contract'
 import { AuthToken as AuthTokenRaw } from '@prisma/client'
 
 export class AuthTokenMapper implements MapperContract {

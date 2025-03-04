@@ -1,5 +1,5 @@
 import { Role } from '@shared/constants/enums/rolesEnum'
-import { MapperContract } from '@shared/domain/contracts/mapper.contract'
+import { MapperContract } from '@shared/domain/contracts/services/mapper.contract'
 import { UserEntity } from '@user/domain/entities/userEntity'
 import { User as UserRaw } from '@prisma/client'
 

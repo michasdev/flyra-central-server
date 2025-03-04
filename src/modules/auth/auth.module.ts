@@ -33,7 +33,6 @@ import { ResetPasswordUseCase } from '@auth/application/usecases/resetPasswordUs
     SendLoginCodeUseCase,
     SendValidateAccountCodeUseCase,
     SendResetPasswordCodeUseCase,
-    ResetPasswordUseCase,
     ValidateLoginCodeUseCase,
     ValidateUserUseCase,
     ValidateTokenUseCase,
@@ -43,6 +42,10 @@ import { ResetPasswordUseCase } from '@auth/application/usecases/resetPasswordUs
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
     Logger,
+    {
+      provide: ResetPasswordUseCase.PROVIDER,
+      useClass: ResetPasswordUseCase
+    },
     {
       provide: AuthTokenRepositoryContract,
       useClass: AuthTokenRepository
