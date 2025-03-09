@@ -44,6 +44,7 @@ const rules = {
         '/^@main/',
         '/^@shared/',
         '/^@auth/',
+        '/^@user/',
         'parent',
         'sibling',
         'index',

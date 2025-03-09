@@ -29,6 +29,79 @@ model Logs {
   @@index([runner])
   @@index([startTime])
   @@index([totalTime])
-
   @@map("logs")
+}
+
+model User {
+  id         String   @id @default(cuid())
+  name       String
+  email      String   @unique
+  password   String
+  role       UserRole @default(ORG_OBSERVER)
+  isVerified Boolean  @default(false)
+  // organization Organization? @relation(fields: [organizationId], references: [id])
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+  deletedAt         DateTime?
+  organizationId    String?
+  AuthToken         AuthToken[]
+  VerificationCodes VerificationCodes[]
+
+  @@map("users")
+}
+
+model AuthToken {
+  id        String  @id @default(cuid())
+  userId    String
+  token     String  @unique
+  isRevoked Boolean @default(false)
+
+  issuedAt  DateTime
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("auth_token")
+}
+
+model VerificationCodes {
+  id     String               @id @default(cuid())
+  userId String
+  code   String
+  type   VerificationCodeType
+  used   Boolean              @default(false)
+
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("verification_codes")
+}
+
+// model Organization {
+//   id          String  @id @default(cuid())
+//   name        String
+//   description String?
+
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+//   users     User[]
+
+//   @@map("organizations")
+// }
+
+enum UserRole {
+  ORG_ADMIN
+  ORG_OPERATOR
+  ORG_OBSERVER
+  SYSTEM_ADMIN
+}
+
+enum VerificationCodeType {
+  EMAIL_VERIFICATION
+  PASSWORD_RECOVERY
+  LOGIN_CODE
 }

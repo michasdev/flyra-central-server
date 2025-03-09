@@ -32,6 +32,7 @@
         "@main/*": ["main/*"],
         "@shared/*": ["shared/*"],
         "@auth/*": ["modules/auth/*"],
+        "@user/*": ["modules/user/*"],
       }
     },
     "include": [

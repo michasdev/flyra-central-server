@@ -7,6 +7,7 @@ const config: Config = {
     '@main/(.*)': '<rootDir>/src/main/$1',
     '@shared/(.*)': '<rootDir>/src/shared/$1',
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
+    '@user/(.*)': '<rootDir>/src/modules/user/$1',
   },
   testTimeout: 100000,
   collectCoverageFrom: [
@@ -23,7 +24,7 @@ const config: Config = {
     '!<rootDir>/src/**/*.feature.ts',
     '!<rootDir>/src/**/*.module.ts',
     '!<rootDir>/src/**/*.model.ts',
-    '!<rootDir>/src/main/**/*'
+    '!<rootDir>/src/main/**/*',
   ],
   coverageDirectory: 'coverage-report-units',
   testEnvironment: 'node',
@@ -31,21 +32,15 @@ const config: Config = {
   maxWorkers: 1,
   clearMocks: true,
   transform: {
-    '.+\\.ts$': 'ts-jest'
+    '.+\\.ts$': 'ts-jest',
   },
   testMatch: ['**/**.spec.ts'],
   transformIgnorePatterns: ['node_modules/(?!axios)'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  modulePaths: [
-    '<rootDir>',
-    '/home/some/other/path'
-  ],
+  modulePaths: ['<rootDir>', '/home/some/other/path'],
   coverageReporters: ['json', 'html'],
-  roots: [
-    '<rootDir>/src',
-    '<rootDir>/tests/units'
-  ],
-  moduleDirectories: ['node_modules', 'dirname']
+  roots: ['<rootDir>/src', '<rootDir>/tests/units'],
+  moduleDirectories: ['node_modules', 'dirname'],
 }
 
 export default config

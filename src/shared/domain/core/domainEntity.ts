@@ -25,8 +25,8 @@ export abstract class Entity<T extends BaseDomainEntity> {
     return this?.props?.updatedAt ?? new Date()
   }
 
-  public get deletedAt(): Date {
-    return this?.props?.deletedAt ?? new Date()
+  public get deletedAt(): Date | null {
+    return this?.props?.deletedAt ?? null
   }
 
   public get isNew(): boolean {
