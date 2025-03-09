@@ -16,9 +16,9 @@ describe('Serializable', () => {
 
   it('Should serialize data using esserializer', () => {
     const mockData = { key: 'value' }
-    const mockSerializedData = JSON.stringify(mockData);
+    const mockSerializedData = JSON.stringify(mockData)
 
-    (seriabler.serialize as jest.Mock).mockReturnValue(mockSerializedData)
+    ;(seriabler.serialize as jest.Mock).mockReturnValue(mockSerializedData)
 
     const result = serializable.serialize(mockData)
 
@@ -28,9 +28,9 @@ describe('Serializable', () => {
 
   it('Should handle serialization of different data types', () => {
     const mockData = [1, 2, 3]
-    const mockSerializedData = JSON.stringify(mockData);
+    const mockSerializedData = JSON.stringify(mockData)
 
-    (seriabler.serialize as jest.Mock).mockReturnValue(mockSerializedData)
+    ;(seriabler.serialize as jest.Mock).mockReturnValue(mockSerializedData)
 
     const result = serializable.serialize(mockData)
 

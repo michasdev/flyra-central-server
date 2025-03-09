@@ -3,12 +3,12 @@ import { AggregateRoot, BaseDomainEntity } from '@shared/domain/core'
 
 // Definimos uma entidade de exemplo que estende a classe BaseDomainEntity
 class TestEntity extends BaseDomainEntity {
-  constructor (
+  constructor(
     public name: string,
     createdAt?: Date,
     updatedAt?: Date,
     isDeleted?: boolean,
-    deletedAt?: Date | null
+    deletedAt?: Date | null,
   ) {
     super(createdAt, updatedAt, isDeleted, deletedAt)
   }
@@ -16,13 +16,15 @@ class TestEntity extends BaseDomainEntity {
 
 // Definimos uma classe de exemplo que estende a classe AggregateRoot
 class TestAggregateRoot extends AggregateRoot<TestEntity> {
-  constructor (props: TestEntity, id: string) {
+  constructor(props: TestEntity, id: string) {
     super(props, id)
   }
 
-  public get value () { return this.props }
+  public get value() {
+    return this.props
+  }
 
-  public callAddDomainEvent (domainEvent: IDomainEventContract): void {
+  public callAddDomainEvent(domainEvent: IDomainEventContract): void {
     this.addDomainEvent(domainEvent)
   }
 }
@@ -49,7 +51,7 @@ describe('AggregateRoot', () => {
 
       const domainEvent: IDomainEventContract = {
         dateTimeOccurred: new Date(),
-        getAggregateId: () => id
+        getAggregateId: () => id,
       }
 
       aggregateRoot.callAddDomainEvent(domainEvent)
@@ -67,7 +69,7 @@ describe('AggregateRoot', () => {
 
       const domainEvent: IDomainEventContract = {
         dateTimeOccurred: new Date(),
-        getAggregateId: () => id
+        getAggregateId: () => id,
       }
 
       aggregateRoot.callAddDomainEvent(domainEvent)

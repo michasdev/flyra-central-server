@@ -10,7 +10,7 @@ export type LogsDocument = LogsDB & Document
   timestamps: false,
   versionKey: false,
   suppressReservedKeysWarning: true,
-  id: false
+  id: false,
 })
 export class LogsDB {
   @Prop({ required: true, immutable: true, index: true, unique: true })

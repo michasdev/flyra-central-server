@@ -1,9 +1,12 @@
 import { IPresententationProtocol } from '@shared/domain/contracts/presentation/IProtocols.contract'
-import { BaseProjectError, ERROR_PROTOCOLS } from '@shared/domain/protocols/baseProjectErrors'
+import {
+  BaseProjectError,
+  ERROR_PROTOCOLS,
+} from '@shared/domain/protocols/baseProjectErrors'
 
 describe('BaseProjectError', () => {
   class CustomError extends BaseProjectError {
-    public constructor (cause?: string) {
+    public constructor(cause?: string) {
       super(ERROR_PROTOCOLS.BAD_REQUEST, 'Custom error message', cause)
     }
   }
@@ -30,7 +33,7 @@ describe('BaseProjectError', () => {
 
   it('Should return default message if not set message', () => {
     class CustomErrorNotProps extends BaseProjectError {
-      public constructor () {
+      public constructor() {
         super()
       }
     }
@@ -41,7 +44,9 @@ describe('BaseProjectError', () => {
     expect(newSut.getCauseError()).toBeUndefined()
     expect(newSut.getProtocol().message).toBe('An unexpected error occurred')
     expect(newSut.getProtocol().statusCode).toBe(500)
-    expect(newSut.getProtocol().statusMessage).toBe(ERROR_PROTOCOLS.INTERNAL_SERVER_ERROR)
+    expect(newSut.getProtocol().statusMessage).toBe(
+      ERROR_PROTOCOLS.INTERNAL_SERVER_ERROR,
+    )
     expect(newSut.getProtocol().data).toBeNull()
   })
 })

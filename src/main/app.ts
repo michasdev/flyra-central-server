@@ -2,7 +2,12 @@ import { Logger, ValidationPipe } from '@nestjs/common'
 import { AbstractHttpAdapter, HttpAdapterHost } from '@nestjs/core'
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 import 'colors'
-import { FastifyPluginCallback, FastifyPluginOptions, FastifyRegisterOptions, RawServerDefault } from 'fastify'
+import {
+  FastifyPluginCallback,
+  FastifyPluginOptions,
+  FastifyRegisterOptions,
+  RawServerDefault,
+} from 'fastify'
 import { hostname } from 'os'
 
 import { DTOErrors } from '@shared/app/errors/dtoErrors'
@@ -17,13 +22,13 @@ import { ENVIRONMENT } from './env/environment'
  * The `AppComponent` class implements the `DESIGNER COMPOSE` pattern to orchestrate and organize
  * the application's configuration objects. This allows the application's configurations
  * to be better tested and distributed in a modular and extensible manner.
- * 
+ *
  * The class encapsulates the NestFastify application and provides methods to register plugins,
  * configure body parsers, add security headers, and capture exceptions.
- * 
+ *
  * @example
  * const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
- * 
+ *
  * AppComponent.build(app)
  *   .registerPlugin(somePlugin, someOptions)
  *   .mergeBodyParser('json', 209_715_200)
@@ -33,8 +38,8 @@ import { ENVIRONMENT } from './env/environment'
 export class AppComponent {
   readonly #appLogger: Logger = new Logger('AppConstructor')
 
-  private constructor (
-    protected readonly app: NestFastifyApplication<RawServerDefault>
+  private constructor(
+    protected readonly app: NestFastifyApplication<RawServerDefault>,
   ) {
     app.enableCors()
     app.use('trust proxy', true)
@@ -45,60 +50,71 @@ export class AppComponent {
     this.registerValidators()
   }
 
-  public getInstance (): NestFastifyApplication<RawServerDefault> {
+  public getInstance(): NestFastifyApplication<RawServerDefault> {
     return this.app
   }
 
-  public static build  (app: NestFastifyApplication<RawServerDefault>): AppComponent {
+  public static build(
+    app: NestFastifyApplication<RawServerDefault>,
+  ): AppComponent {
     return new AppComponent(app)
-  } 
+  }
 
-  public registerPlugin <Options extends FastifyPluginOptions = any> (
+  public registerPlugin<Options extends FastifyPluginOptions = any>(
     plugin: FastifyPluginCallback<Options>,
-    opts?: FastifyRegisterOptions<Options>
+    opts?: FastifyRegisterOptions<Options>,
   ): this {
     void this.app.register(plugin, opts)
     this.#appLogger.log(`Plugin ${plugin.name} registered`)
     return this
   }
 
-  public mergeBodyParser (parserRaw = 'json', limit = 209_715_200): this {
+  public mergeBodyParser(parserRaw = 'json', limit = 209_715_200): this {
     void this.app.useBodyParser(parserRaw, {
-      bodyLimit: limit
+      bodyLimit: limit,
     })
     this.#appLogger.log(`Body parser ${parserRaw} merged with limit ${limit}`)
     return this
   }
 
-  private useSecurityHeaders (): void {
+  private useSecurityHeaders(): void {
     void this.app.useGlobalInterceptors(new SecurityHeadersInterceptor())
     this.#appLogger.log('Security headers enabled')
   }
 
-  private useCaptureExceptions ({ httpAdapter }: HttpAdapterHost<AbstractHttpAdapter<any, any, any>>): void {
+  private useCaptureExceptions({
+    httpAdapter,
+  }: HttpAdapterHost<AbstractHttpAdapter<any, any, any>>): void {
     void this.app.useGlobalFilters(new CaptureExceptionFilter(httpAdapter))
     this.#appLogger.log('Exception filter enabled')
   }
 
-  private registerValidators (): void {
-    void this.app.useGlobalPipes(new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: { enableImplicitConversion: true },
-      exceptionFactory (errors) {
-        return new DTOErrors(errors)
-      }
-    }))
+  private registerValidators(): void {
+    void this.app.useGlobalPipes(
+      new ValidationPipe({
+        whitelist: true,
+        forbidNonWhitelisted: true,
+        transform: true,
+        transformOptions: { enableImplicitConversion: true },
+        exceptionFactory(errors) {
+          return new DTOErrors(errors)
+        },
+      }),
+    )
     this.#appLogger.log('Validators registered')
   }
 
   public registerEnvironmentVariables(): void {
-    this.#appLogger.log('=============== ENVIRONMENT VARIABLES ==============='.blue)
+    this.#appLogger.log(
+      '=============== ENVIRONMENT VARIABLES ==============='.blue,
+    )
 
     for (const [key, value] of Object.entries(ENVIRONMENT)) {
       if (typeof value === 'object' && value !== null) {
-        for (const [keyENV, valueENV] of Object.entries(value)) this.#appLogger.log(`${key.white} - ${keyENV}: ${valueENV?.toString()?.magenta}`)
+        for (const [keyENV, valueENV] of Object.entries(value))
+          this.#appLogger.log(
+            `${key.white} - ${keyENV}: ${valueENV?.toString()?.magenta}`,
+          )
       } else if (typeof value === 'function') {
         const func = value as () => any
         this.#appLogger.log(`${func.name.white}: ${func().toString().magenta}`)
@@ -107,13 +123,17 @@ export class AppComponent {
       }
     }
 
-    this.#appLogger.log('====================================================='.blue)
+    this.#appLogger.log(
+      '====================================================='.blue,
+    )
   }
 
-  public async listen (port = ENVIRONMENT.PORT): Promise<this> {
-    void await this.app.listen(port, '0.0.0.0', () => {
-      this.#appLogger.log(`Application is running is litenning on ${port} when in ${hostname}`)
-    })
+  public async listen(port = ENVIRONMENT.PORT): Promise<this> {
+    void (await this.app.listen(port, '0.0.0.0', () => {
+      this.#appLogger.log(
+        `Application is running is litenning on ${port} when in ${hostname}`,
+      )
+    }))
     return this
   }
 }

@@ -4,16 +4,16 @@ export class Left<L, A> {
   readonly value: L
   readonly status: number
 
-  constructor (value: L, status?: number) {
+  constructor(value: L, status?: number) {
     this.value = value
     this.status = status ?? 500
   }
 
-  isLeft (): this is Left<L, A> {
+  isLeft(): this is Left<L, A> {
     return true
   }
 
-  isRight (): this is Right<L, A> {
+  isRight(): this is Right<L, A> {
     return false
   }
 }
@@ -22,16 +22,16 @@ export class Right<L, A> {
   readonly value: A
   readonly status: number
 
-  constructor (value: A, status?: number) {
+  constructor(value: A, status?: number) {
     this.value = value
     this.status = status ?? 200
   }
 
-  isLeft (): this is Left<L, A> {
+  isLeft(): this is Left<L, A> {
     return false
   }
 
-  isRight (): this is Right<L, A> {
+  isRight(): this is Right<L, A> {
     return true
   }
 }

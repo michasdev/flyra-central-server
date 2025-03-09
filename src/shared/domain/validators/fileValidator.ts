@@ -1,23 +1,41 @@
 import { randomUUID } from 'node:crypto'
 
-type TAcceptFiles = 'PNG' | 'JPG' | 'JPEG' | 'MP4' | 'OGG' | 'GIF' | 'PDF' | 'TIFF' | 'TIF' | 'WEBP'
+type TAcceptFiles =
+  | 'PNG'
+  | 'JPG'
+  | 'JPEG'
+  | 'MP4'
+  | 'OGG'
+  | 'GIF'
+  | 'PDF'
+  | 'TIFF'
+  | 'TIF'
+  | 'WEBP'
 
 export class FileValidator {
   #isValidFile: boolean = false
   #fileName: string = ''
   #fileExtension: string = ''
 
-  private constructor (
+  private constructor(
     private readonly file: Buffer,
-    private readonly mimeType: string
+    private readonly mimeType: string,
   ) {}
 
-  public get isValid (): boolean { return this.#isValidFile }
-  public get bufferPicture (): Buffer { return this.file }
-  public get fileName (): string { return this.#fileName }
-  public get fileExtension (): string { return this.#fileExtension }
+  public get isValid(): boolean {
+    return this.#isValidFile
+  }
+  public get bufferPicture(): Buffer {
+    return this.file
+  }
+  public get fileName(): string {
+    return this.#fileName
+  }
+  public get fileExtension(): string {
+    return this.#fileExtension
+  }
 
-  public validate (acceptType: TAcceptFiles[]) {
+  public validate(acceptType: TAcceptFiles[]) {
     const extension = this.mimeType.split('/')[1]
 
     if (!acceptType.includes(extension.toUpperCase() as TAcceptFiles)) {
@@ -27,11 +45,11 @@ export class FileValidator {
     }
 
     return {
-      getName: this.getName.bind(this)
+      getName: this.getName.bind(this),
     }
   }
 
-  private getName (existName?: string) {
+  private getName(existName?: string) {
     if (existName) {
       this.#fileName = existName
     }
@@ -41,11 +59,11 @@ export class FileValidator {
     this.#fileName = `${randomUUID()}.${ext}`
 
     return {
-      size: this.size.bind(this)
+      size: this.size.bind(this),
     }
   }
 
-  private size (maxMB: number): this {
+  private size(maxMB: number): this {
     const size = Buffer.byteLength(this.file)
     const calculatedInMB = size / 1000000
 
@@ -56,7 +74,7 @@ export class FileValidator {
     return this
   }
 
-  public static extract (file: Buffer, mimeType: string): FileValidator {
+  public static extract(file: Buffer, mimeType: string): FileValidator {
     return new FileValidator(file, mimeType)
   }
 }

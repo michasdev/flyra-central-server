@@ -11,4 +11,3 @@ export * from './gateway/ILogger.contract'
 
 export * from './presentation/IController.contract'
 export * from './presentation/IProtocols.contract'
-

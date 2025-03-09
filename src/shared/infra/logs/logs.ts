@@ -7,10 +7,8 @@ export const Logs = (): void => {
   return void init({
     dsn: ENVIRONMENT.LOGS.SENTRY_DNS,
     enabled: ENVIRONMENT.LOGS.ENABLED,
-    integrations: [
-      nodeProfilingIntegration()
-    ],
+    integrations: [nodeProfilingIntegration()],
     tracesSampleRate: 1.0,
-    profilesSampleRate: 1.0
+    profilesSampleRate: 1.0,
   })
 }

@@ -5,7 +5,7 @@
         "tagName": "v${version}",
         "push": true
     },
-    "bitbucket": {
+    "github": {
       "release": true
     },
     "plugins": {

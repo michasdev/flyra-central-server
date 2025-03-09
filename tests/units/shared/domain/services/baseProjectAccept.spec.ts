@@ -7,18 +7,20 @@ type MockedAnyOutput = {
 }
 
 describe('BaseProjectAccept', () => {
-  const mockedData: MockedAnyOutput[] = Array.from({ length: 10 })
-    .map((_, i) => ({
+  const mockedData: MockedAnyOutput[] = Array.from({ length: 10 }).map(
+    (_, i) => ({
       id: i + 1,
-      name: `Name ${i + 1}`
-    }))
+      name: `Name ${i + 1}`,
+    }),
+  )
 
   beforeEach(() => {
     jest.clearAllMocks()
   })
 
   it('Should return Protocol success with data response', () => {
-    const sut: IPresententationProtocol<MockedAnyOutput[]> = BaseProjectAccept.OK<MockedAnyOutput[]>(mockedData)
+    const sut: IPresententationProtocol<MockedAnyOutput[]> =
+      BaseProjectAccept.OK<MockedAnyOutput[]>(mockedData)
 
     const response = sut.getProtocol()
     expect(response.data).toEqual(mockedData)

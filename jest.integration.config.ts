@@ -19,7 +19,7 @@ const config: Config = {
     '!<rootDir>/src/@types/*',
     '!<rootDir>/src/docs/*',
     '!<rootDir>/src/main.ts',
-    '!<rootDir>/src/@modules/user/infra/services/strategies/**/*.ts'
+    '!<rootDir>/src/@modules/user/infra/services/strategies/**/*.ts',
   ],
   coverageDirectory: 'coverage-integrations',
   testEnvironment: 'node',
@@ -32,20 +32,14 @@ const config: Config = {
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
   },
   testRegex: ['.+\\.test\\.ts$'],
-  modulePaths: [
-    '<rootDir>',
-    '/home/some/other/path'
-  ],
-  roots: [
-    '<rootDir>/src',
-    '<rootDir>/tests/integration'
-  ],
+  modulePaths: ['<rootDir>', '/home/some/other/path'],
+  roots: ['<rootDir>/src', '<rootDir>/tests/integration'],
   transform: {
-    '\\.ts$': 'ts-jest'
+    '\\.ts$': 'ts-jest',
   },
   // coverageReporters: ['json', 'html'],
   moduleDirectories: ['node_modules', 'dirname'],
-  coverageReporters: ['json', 'html']
+  coverageReporters: ['json', 'html'],
 }
 
 export default config

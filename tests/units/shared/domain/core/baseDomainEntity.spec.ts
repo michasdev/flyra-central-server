@@ -1,11 +1,11 @@
 import { BaseDomainEntity } from '@shared/domain/core'
 
 class TestEntity extends BaseDomainEntity {
-  constructor (
+  constructor(
     createdAt?: Date,
     updatedAt?: Date,
     isDeleted?: boolean,
-    deletedAt?: Date | null
+    deletedAt?: Date | null,
   ) {
     super(createdAt, updatedAt, isDeleted, deletedAt)
   }

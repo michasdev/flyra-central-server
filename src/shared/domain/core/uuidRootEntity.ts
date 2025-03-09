@@ -1,9 +1,9 @@
 import { v4 } from 'uuid'
 
 export class UUIDRootEntity {
-  public constructor () {}
+  public constructor() {}
 
-  public generate (): string {
+  public generate(): string {
     return v4()
   }
 }

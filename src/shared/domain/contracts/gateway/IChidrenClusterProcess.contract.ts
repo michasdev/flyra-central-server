@@ -1,7 +1,9 @@
 export interface IChildrenClusterProcessContract {
   spawn: () => void
-  publisEvents: (events: IChildrenClusterProcessContract.TPublisherEvents) => void
-  dispatchMessage: <T extends string> (message: T) => void
+  publisEvents: (
+    events: IChildrenClusterProcessContract.TPublisherEvents,
+  ) => void
+  dispatchMessage: <T extends string>(message: T) => void
   clear: () => void
 }
 
@@ -13,9 +15,9 @@ export namespace IChildrenClusterProcessContract {
   export const PROVIDER = Symbol('IChildrenClusterProcessContract')
 
   export type TPublisherEvents<SM extends Record<string, any> = object> = {
-    onError: (...args: any[]) => void;
-    onMessage: (...args: any[]) => void;
-    sendMessage: SM;
+    onError: (...args: any[]) => void
+    onMessage: (...args: any[]) => void
+    sendMessage: SM
   }
 
   export type TMessageChildrenFrom = {

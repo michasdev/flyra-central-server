@@ -13,35 +13,33 @@ export class LogService extends LoggerRoot {
   private colordebug = Color.xterm(201).underline
   private colorWarn = Color.xterm(12).underline
 
-  private constructor (
-    private readonly rootName: string
-  ) {
+  private constructor(private readonly rootName: string) {
     super()
     this.logger = new Logger(this.rootName)
     this.logger.verbose(this.colorRegister('Registration logger with success'))
-  } 
+  }
 
-  public static register (nameRoot: string): LoggerRoot {
+  public static register(nameRoot: string): LoggerRoot {
     return new LogService(nameRoot)
   }
 
-  public log (message: string): void {
+  public log(message: string): void {
     this.logger.log(this.colorLog(message.toUpperCase()))
   }
 
-  public warn (message: string): void {
+  public warn(message: string): void {
     this.logger.warn(this.colorWarn(message.toUpperCase()))
   }
 
-  public error (message: string, error: any): void {
+  public error(message: string, error: any): void {
     this.logger.error(this.colorError(message.toUpperCase()), error)
   }
 
-  public info (message: string): void {
+  public info(message: string): void {
     this.logger.warn(this.colorInfo(message.toUpperCase()))
   }
 
-  public debug (message: string): void {
+  public debug(message: string): void {
     this.logger.debug(this.colordebug(message.toUpperCase()))
   }
 }

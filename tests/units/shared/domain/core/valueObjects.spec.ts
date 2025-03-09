@@ -7,13 +7,13 @@ describe('ValueObject', () => {
   }
 
   class TestValueObject extends ValueObject<TestValueObjectProps> {
-    public constructor (
-      props: TestValueObjectProps
-    ) {
+    public constructor(props: TestValueObjectProps) {
       super(props)
     }
 
-    public get value (): TestValueObjectProps { return this.props }
+    public get value(): TestValueObjectProps {
+      return this.props
+    }
   }
 
   it('should create a new value object', () => {

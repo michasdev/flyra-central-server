@@ -1,20 +1,27 @@
 import { Controller, Get } from '@nestjs/common'
-import { HealthCheck, HealthCheckService, HealthIndicatorResult, MemoryHealthIndicator } from '@nestjs/terminus'
+import {
+  HealthCheck,
+  HealthCheckService,
+  HealthIndicatorResult,
+  MemoryHealthIndicator,
+} from '@nestjs/terminus'
 import psTree from 'ps-tree'
 
 @Controller('diagnostics/health')
 export class HealthController {
-  public constructor (
+  public constructor(
     private readonly health: HealthCheckService,
-    private readonly memoryIndicator: MemoryHealthIndicator
+    private readonly memoryIndicator: MemoryHealthIndicator,
   ) {}
 
   @Get()
   @HealthCheck()
   public check() {
     return this.health.check([
-      async () => this.memoryIndicator.checkRSS('memory_rss', 8 * 1024 * 1024 * 1024),
-      async () => this.memoryIndicator.checkHeap('memory_heap', 7.5 * 1024 * 1024 * 1024),
+      async () =>
+        this.memoryIndicator.checkRSS('memory_rss', 8 * 1024 * 1024 * 1024),
+      async () =>
+        this.memoryIndicator.checkHeap('memory_heap', 7.5 * 1024 * 1024 * 1024),
       async () => this.checkNodeProcesses(),
     ])
   }

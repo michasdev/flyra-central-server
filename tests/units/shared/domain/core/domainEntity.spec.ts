@@ -1,20 +1,22 @@
 import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
 class TestEntityProps extends BaseDomainEntity {
-  constructor (
+  constructor(
     public name: string,
-    public age: number
+    public age: number,
   ) {
     super()
   }
 }
 
 class TestEntity extends Entity<TestEntityProps> {
-  constructor (props: TestEntityProps, id: string) {
+  constructor(props: TestEntityProps, id: string) {
     super(props, id)
   }
 
-  public get id (): string { return this._id }
+  public get id(): string {
+    return this._id
+  }
 }
 
 describe('Entity', () => {

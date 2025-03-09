@@ -1,16 +1,22 @@
-import { ILogAggregateRoot, LogRootAggregate } from '@shared/domain/bases/logRootAggregate'
+import {
+  ILogAggregateRoot,
+  LogRootAggregate,
+} from '@shared/domain/bases/logRootAggregate'
 
 export type IFilterInterface<T = Record<string, any>> = Partial<T>
 
 export enum IFilterOrdernationType {
   ASC = 1,
-  DESC = -1
+  DESC = -1,
 }
 export type IFilterOrdernation = Record<string, IFilterOrdernationType>
 
 export interface IGenericRepositoryContract<DomainAggregate> {
   upsert: (domainObjet: DomainAggregate) => Promise<void>
-  upsertMany: (domainObjet: DomainAggregate[]) => Promise<{ totalInsert: number, totalFailure: { code: string, reason: string }[] }>
+  upsertMany: (domainObjet: DomainAggregate[]) => Promise<{
+    totalInsert: number
+    totalFailure: { code: string; reason: string }[]
+  }>
   getLastTimestamp: () => Promise<number>
 }
 

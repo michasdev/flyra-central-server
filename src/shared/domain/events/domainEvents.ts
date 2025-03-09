@@ -13,7 +13,7 @@ export class DomainEvents {
    * the unit of work.
    */
 
-  public static markAggregateForDispatch (aggregate: AggregateRoot<any>): void {
+  public static markAggregateForDispatch(aggregate: AggregateRoot<any>): void {
     const aggregateFound = !!this.findMarkedAggregateByID(aggregate.id)
 
     if (!aggregateFound) {
@@ -21,31 +21,34 @@ export class DomainEvents {
     }
   }
 
-  private static dispatchAggregateEvents (aggregate: AggregateRoot<any>): void {
+  private static dispatchAggregateEvents(aggregate: AggregateRoot<any>): void {
     this.logDomainEventDispatch(aggregate)
 
-    aggregate.domainEvents.forEach((event: IDomainEventContract) => { this.dispatch(event) }
-    )
+    aggregate.domainEvents.forEach((event: IDomainEventContract) => {
+      this.dispatch(event)
+    })
   }
 
-  private static logDomainEventDispatch (aggregate: AggregateRoot<any>): void {
+  private static logDomainEventDispatch(aggregate: AggregateRoot<any>): void {
     const thisClass = Reflect.getPrototypeOf(this)
     const domainEventClass = Reflect.getPrototypeOf(aggregate)
 
     if (!process.env.NO_CONSOLE_LOG) {
-      console.log(`[Domain Event Dispatched]: ${thisClass?.constructor.name} ==> ${domainEventClass?.constructor.name}`)
+      console.log(
+        `[Domain Event Dispatched]: ${thisClass?.constructor.name} ==> ${domainEventClass?.constructor.name}`,
+      )
     }
   }
 
-  private static removeAggregateFromMarkedDispatchList (
-    aggregate: AggregateRoot<any>
+  private static removeAggregateFromMarkedDispatchList(
+    aggregate: AggregateRoot<any>,
   ): void {
     const index = this.markedAggregates.findIndex((a) => a.equals(aggregate.id))
     this.markedAggregates.splice(index, 1)
   }
 
-  private static findMarkedAggregateByID (
-    id: string
+  private static findMarkedAggregateByID(
+    id: string,
   ): AggregateRoot<any> | null {
     let found = null
     for (const aggregate of this.markedAggregates) {
@@ -57,7 +60,7 @@ export class DomainEvents {
     return found
   }
 
-  public static dispatchEventsForAggregate (id: string): void {
+  public static dispatchEventsForAggregate(id: string): void {
     const aggregate = this.findMarkedAggregateByID(id)
 
     if (aggregate) {
@@ -67,22 +70,25 @@ export class DomainEvents {
     }
   }
 
-  public static register (callback: (event: IDomainEventContract) => void, eventClassName: string): void {
+  public static register(
+    callback: (event: IDomainEventContract) => void,
+    eventClassName: string,
+  ): void {
     if (!this.handlersMap.hasOwnProperty(eventClassName)) {
       this.handlersMap[eventClassName] = []
     }
     this.handlersMap[eventClassName].push(callback)
   }
 
-  public static clearHandlers (): void {
+  public static clearHandlers(): void {
     this.handlersMap = {}
   }
 
-  public static clearMarkedAggregates (): void {
+  public static clearMarkedAggregates(): void {
     this.markedAggregates = []
   }
 
-  private static dispatch (event: IDomainEventContract): void {
+  private static dispatch(event: IDomainEventContract): void {
     const eventClassName: string = event.constructor.name
 
     if (this.handlersMap.hasOwnProperty(eventClassName)) {

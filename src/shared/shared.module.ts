@@ -7,10 +7,8 @@ import { LogsRepository } from './infra/schemas/logsRepository'
 @Module({
   imports: [],
   providers: [
-    { provide: ILogsRepositoryContract.PROVIDER, useClass: LogsRepository }
+    { provide: ILogsRepositoryContract.PROVIDER, useClass: LogsRepository },
   ],
-  exports: [
-    ILogsRepositoryContract.PROVIDER
-  ]
+  exports: [ILogsRepositoryContract.PROVIDER],
 })
 export class SharedModule {}

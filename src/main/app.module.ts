@@ -11,10 +11,9 @@ import { HealthController } from './healthCheck/heathCheck.controller'
     ConfigModule.forRoot(),
     ScheduleModule.forRoot(),
     TerminusModule,
-    HttpModule
+    HttpModule,
   ],
   controllers: [HealthController],
-  providers: []
+  providers: [],
 })
-export class AppModule { }
-
+export class AppModule {}

@@ -1,5 +1,7 @@
 export interface IPresententationProtocol<OutputData> {
-  getProtocol: (customMessage?: string) => IPresententationProtocol.Protocol<OutputData>
+  getProtocol: (
+    customMessage?: string,
+  ) => IPresententationProtocol.Protocol<OutputData>
 }
 
 export namespace IPresententationProtocol {

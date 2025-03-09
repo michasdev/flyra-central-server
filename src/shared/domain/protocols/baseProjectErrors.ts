@@ -1,12 +1,17 @@
 import { IPresententationProtocol } from '@shared/domain/contracts/presentation/IProtocols.contract'
 
-export abstract class BaseProjectError extends Error implements IPresententationProtocol<null> {
+export abstract class BaseProjectError
+  extends Error
+  implements IPresententationProtocol<null>
+{
   public readonly status: number
 
-  public constructor (
+  public constructor(
     private readonly _type: ERROR_PROTOCOLS = ERROR_PROTOCOLS.INTERNAL_SERVER_ERROR,
-    private readonly _message: string | string[] = 'An unexpected error occurred',
-    private readonly _cause?: string
+    private readonly _message:
+      | string
+      | string[] = 'An unexpected error occurred',
+    private readonly _cause?: string,
   ) {
     super()
     super.message = this._message as string
@@ -14,16 +19,16 @@ export abstract class BaseProjectError extends Error implements IPresententation
     this.status = ERROR_STATUS_MAP[this._type] || 500
   }
 
-  public getProtocol (): IPresententationProtocol.Protocol<null> {
+  public getProtocol(): IPresententationProtocol.Protocol<null> {
     return {
       statusCode: this.status,
       statusMessage: this._type,
       message: this.message,
-      data: null
+      data: null,
     }
   }
 
-  public getCauseError () {
+  public getCauseError() {
     return this._cause
   }
 }
@@ -53,5 +58,5 @@ const ERROR_STATUS_MAP: { [key in ERROR_PROTOCOLS]: number } = {
   [ERROR_PROTOCOLS.INTERNAL_SERVER_ERROR]: 500,
   [ERROR_PROTOCOLS.NOT_IMPLEMENTED]: 501,
   [ERROR_PROTOCOLS.BAD_GATEWAY]: 502,
-  [ERROR_PROTOCOLS.SERVICE_UNAVAILABLE]: 503
+  [ERROR_PROTOCOLS.SERVICE_UNAVAILABLE]: 503,
 }
