@@ -1,0 +1,49 @@
+{
+    "ts-node": {
+      "require": [
+        "tsconfig-paths/register"
+      ],
+      "compilerOptions": {
+        "module": "CommonJS",
+        "typeRoots": ["./node_modules/@types", "./src/@types"]
+      },
+    },
+    "compilerOptions": {
+      "sourceMap": true,
+      "module": "ESNext",
+      "target": "ESNext",
+      "moduleResolution": "node",
+      "allowJs": true,
+      "outDir": "./dist",
+      "rootDir": ".",
+      "removeComments": true,
+      "typeRoots": [
+        "./node_modules/@types", 
+        "./src/@types"
+      ],
+      "esModuleInterop": true,
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true,
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "baseUrl": "./src",
+      "strict": true,
+      "paths": {
+        "@main/*": ["main/*"],
+        "@shared/*": ["shared/*"],
+        "@auth/*": ["modules/auth/*"],
+      }
+    },
+    "include": [
+      "src/**/*.ts",
+      "tests/**/*.ts",
+      "jest.config.ts",
+      "jest.integration.config.ts",
+      "src/@types/**/*"
+     ],
+    "exclude": [
+      "node_modules",
+      "**/*.html",
+      "indexes"
+    ]
+  }

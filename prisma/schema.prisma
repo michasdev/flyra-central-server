@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Logs {
+  id            String   @id @unique @default(uuid())
+  runner        String
+  startTime     String
+  totalTime     String?
+  endTime       String?
+  totalData     Int      @default(0)
+  onMachine     String   @default("0")
+  successful    Int      @default(0)
+  failed        Int      @default(0)
+  errorMessages String[] @default([])
+
+  @@index([id])
+  @@index([runner])
+  @@index([startTime])
+  @@index([totalTime])
+
+  @@map("logs")
+}
