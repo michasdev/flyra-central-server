@@ -6,11 +6,11 @@ Administrador da Organização:
  - Configura os drones vinculados à organização.
  - Acessa relatórios e histórico de alertas.
 
- Operador:
+Operador:
  - Monitora o sistema em tempo real.
  - Recebe e responde a alertas.
  - Configura rotas ou tarefas dos drones (se permitido).
 
- Observador:
+Observador:
  - Visualiza alertas, relatórios e transmissões ao vivo.
  - Não tem acesso a configurações ou comandos.

@@ -12,12 +12,11 @@ export enum IFilterOrdernationType {
 export type IFilterOrdernation = Record<string, IFilterOrdernationType>
 
 export interface IGenericRepositoryContract<DomainAggregate> {
-  upsert: (domainObjet: DomainAggregate) => Promise<void>
-  upsertMany: (domainObjet: DomainAggregate[]) => Promise<{
+  upsert: (domainObject: DomainAggregate) => Promise<void>
+  upsertMany: (domainObject: DomainAggregate[]) => Promise<{
     totalInsert: number
     totalFailure: { code: string; reason: string }[]
   }>
-  getLastTimestamp: () => Promise<number>
 }
 
 export interface IGenericDAOContract<DAO> {
