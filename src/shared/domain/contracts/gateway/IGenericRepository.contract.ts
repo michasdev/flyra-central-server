@@ -3,7 +3,7 @@ import {
   LogRootAggregate,
 } from '@shared/domain/bases/logRootAggregate'
 
-export type IFilterInterface<T = Record<string, any>> = Partial<T>
+export type IFilterInterface<T> = T
 
 export enum IFilterOrdernationType {
   ASC = 1,

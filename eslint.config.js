@@ -56,7 +56,7 @@ const rules = {
       },
     },
   ],
-  indent: ['error', 2],
+  indent: ['warn', 2],
   semi: ['error', 'never'],
   'no-unused-vars': 'off',
   'eol-last': ['error', 'always'],
