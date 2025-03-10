@@ -19,7 +19,7 @@
     "test-integration-cmd:debug": "node --env-file=.env.test --inspect-brk -r tsconfig-paths/register ./node_modules/jest/bin/jest.js -c ./jest.integration.config.ts --runInBand --detectOpenHandles --no-cache --forceExit",
     "test-integration:debug": "node --env-file=.env.test --inspect-brk -r tsconfig-paths/register node_modules/.bin/jest -c ./jest.integration.config.ts --runInBand --detectOpenHandles --no-cache --forceExit",
     "test:ci-integration": "npx jest --config=./jest.integration.config.ts --coverage --runInBand --passWithNoTests --no-cache --detectOpenHandles --forceExit ",
-    "dev": "npm run docker:up && node . --env=development",
+    "dev": "npm run docker:up && node . --env=development --watch",
     "dev:debug": "npm run docker:up && node  . --env=development --debug",
     "qas": "node . --env=qas",
     "qas:debug": "node . --env=qas --debug",
