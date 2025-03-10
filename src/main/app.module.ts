@@ -4,6 +4,10 @@ import { ConfigModule } from '@nestjs/config'
 import { ScheduleModule } from '@nestjs/schedule'
 import { TerminusModule } from '@nestjs/terminus'
 
+import { SharedModule } from '@shared/shared.module'
+
+import { UserModule } from '@user/user.module'
+
 import { HealthController } from './healthCheck/heathCheck.controller'
 
 @Module({
@@ -12,6 +16,8 @@ import { HealthController } from './healthCheck/heathCheck.controller'
     ScheduleModule.forRoot(),
     TerminusModule,
     HttpModule,
+    SharedModule,
+    UserModule,
   ],
   controllers: [HealthController],
   providers: [],

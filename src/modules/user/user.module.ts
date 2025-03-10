@@ -1,5 +1,7 @@
 import { Module } from '@nestjs/common'
 
+import { SharedModule } from '@shared/shared.module'
+
 import { IUserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
 import { UserMapper } from '@user/infra/database/mappers/user.mapper'
 import { UserRepository } from '@user/infra/database/repositories/user.repository'
@@ -16,6 +18,7 @@ const databaseProviders = [
 ]
 
 @Module({
+  imports: [SharedModule],
   controllers: [],
   providers: [...databaseProviders],
 })
