@@ -33,6 +33,7 @@
         "@shared/*": ["shared/*"],
         "@auth/*": ["modules/auth/*"],
         "@user/*": ["modules/user/*"],
+        "@mailer/*": ["modules/mailer/*"],
       }
     },
     "include": [

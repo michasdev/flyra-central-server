@@ -10,7 +10,7 @@ import {
 } from 'fastify'
 import { hostname } from 'os'
 
-import { DTOErrors } from '@shared/app/errors/dtoErrors'
+import { DTOErrors } from '@shared/application/errors/dtoErrors'
 import { SecurityHeadersInterceptor } from '@shared/infra/decorators/securityHeaders'
 import { CaptureExceptionFilter } from '@shared/infra/logs/catch.logs'
 

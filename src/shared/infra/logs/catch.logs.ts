@@ -3,7 +3,7 @@ import { BaseExceptionFilter } from '@nestjs/core'
 import * as Sentry from '@sentry/node'
 import { FastifyReply } from 'fastify'
 
-import { InternalExceptionError } from '@shared/app/errors/exceptionError'
+import { InternalExceptionError } from '@shared/application/errors/exceptionError'
 import { BaseProjectError } from '@shared/domain/protocols/baseProjectErrors'
 
 @Catch()

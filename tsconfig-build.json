@@ -18,6 +18,5 @@
     "**/*test.ts",
     "integration",
     "jest.*",
-    "scripts/generator.keys.ts"
   ]
 }

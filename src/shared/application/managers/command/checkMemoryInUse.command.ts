@@ -1,6 +1,6 @@
 import { Logger } from '@nestjs/common'
 
-import { CheckMemoryInUseCommandsContract } from '@shared/app/contracts/commands.contract'
+import { CheckMemoryInUseCommandsContract } from '@shared/application/contracts/commands.contract'
 import { ICommandContract } from '@shared/domain/contracts/application/ICommands.contract'
 
 export class CheckMemoryInUseCommand
