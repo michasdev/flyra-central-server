@@ -2,11 +2,11 @@ import { Inject } from '@nestjs/common'
 
 import { PrismaService } from '@shared/infra/database/services/prisma.service'
 
-import { IUserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
+import { UserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
 import { UserEntity } from '@user/domain/entities/user.entity'
 import { UserMapper } from '@user/infra/database/mappers/user.mapper'
 
-export class UserRepository implements IUserRepositoryContract {
+export class UserRepository implements UserRepositoryContract {
   constructor(
     @Inject(UserMapper.PROVIDER)
     private readonly userMapper: UserMapper,
@@ -15,7 +15,7 @@ export class UserRepository implements IUserRepositoryContract {
   ) {}
 
   public async find(
-    filter: IUserRepositoryContract.TUserFilter,
+    filter: UserRepositoryContract.TUserFilter,
   ): Promise<UserEntity | null> {
     const user = await this.prisma.user.findFirst({
       where: filter,
@@ -25,7 +25,7 @@ export class UserRepository implements IUserRepositoryContract {
   }
 
   public async findAll(
-    filter?: IUserRepositoryContract.TUserFilter,
+    filter?: UserRepositoryContract.TUserFilter,
     limit: number = 10,
   ): Promise<UserEntity[]> {
     const users = await this.prisma.user.findMany({
