@@ -5,6 +5,8 @@ import { SharedModule } from '@shared/shared.module'
 import { UserMapper } from '@user/infra/database/mappers/user.mapper'
 import { UserRepository } from '@user/infra/database/repositories/user.repository'
 
+import { UserRepositoryContract } from './domain/contracts/repositories/user-repository.contract'
+
 const databaseProviders = [
   {
     provide: UserMapper.PROVIDER,

@@ -19,9 +19,7 @@ export abstract class UserRepositoryContract
     limit?: number,
   ): Promise<UserEntity[]>
 
-  abstract upsertMany(
-    domainObject: UserEntity[],
-  ): Promise<{
+  abstract upsertMany(domainObject: UserEntity[]): Promise<{
     totalInsert: number
     totalFailure: { code: string; reason: string }[]
   }>

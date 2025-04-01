@@ -36,9 +36,7 @@ export abstract class VerificationCodeRepositoryContract
     limit?: number,
   ): Promise<VerificationCodeEntity[]>
 
-  abstract upsertMany(
-    domainObject: VerificationCodeEntity[],
-  ): Promise<{
+  abstract upsertMany(domainObject: VerificationCodeEntity[]): Promise<{
     totalInsert: number
     totalFailure: { code: string; reason: string }[]
   }>

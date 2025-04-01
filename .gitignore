@@ -49,6 +49,7 @@ Thumbs.db
 *.wmv
 
 .env.*
+.env
 !.env.example
 
 package-lock.json
