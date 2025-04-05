@@ -57,4 +57,8 @@ export class VerificationCodeEntity extends Entity<TVerificationCodeEntityProps>
   public equals(id: string): boolean {
     return this._id === id
   }
+
+  public static generateCode(): string {
+    return Math.floor(100000 + Math.random() * 900000).toString()
+  }
 }
