@@ -7,20 +7,24 @@ import { UserRepository } from '@user/infra/database/repositories/user.repositor
 
 import { UserRepositoryContract } from './domain/contracts/repositories/user-repository.contract'
 
-const databaseProviders = [
-  {
-    provide: UserMapper.PROVIDER,
-    useClass: UserMapper,
-  },
-  {
-    provide: UserRepositoryContract.REPOSITORY_INJECTOR,
-    useClass: UserRepository,
-  },
-]
-
 @Module({
   imports: [SharedModule],
   controllers: [],
-  providers: [...databaseProviders],
+  providers: [
+    {
+      provide: UserMapper.PROVIDER,
+      useClass: UserMapper,
+    },
+    {
+      provide: UserRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: UserRepository,
+    },
+  ],
+  exports: [
+    {
+      provide: UserRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: UserRepository,
+    },
+  ],
 })
 export class UserModule {}

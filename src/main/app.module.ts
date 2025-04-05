@@ -1,11 +1,14 @@
+import { MailerModule } from '@mailer/mailer.module'
 import { HttpModule } from '@nestjs/axios'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
-import { CqrsModule, EventBus } from '@nestjs/cqrs'
+import { CqrsModule } from '@nestjs/cqrs'
 import { ScheduleModule } from '@nestjs/schedule'
 import { TerminusModule } from '@nestjs/terminus'
 
 import { SharedModule } from '@shared/shared.module'
+
+import { AuthModule } from '@auth/auth.module'
 
 import { UserModule } from '@user/user.module'
 
@@ -20,13 +23,10 @@ import { HealthController } from './healthCheck/heathCheck.controller'
     HttpModule,
     SharedModule,
     UserModule,
+    AuthModule,
+    MailerModule,
   ],
   controllers: [HealthController],
-  providers: [
-    {
-      provide: 'EVENT_BUS',
-      useClass: EventBus,
-    },
-  ],
+  providers: [],
 })
 export class AppModule {}

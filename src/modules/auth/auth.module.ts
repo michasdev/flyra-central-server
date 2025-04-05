@@ -1,36 +1,48 @@
+import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
+import { CqrsModule, EventBus } from '@nestjs/cqrs'
 
 import { SharedModule } from '@shared/shared.module'
 
+import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
+import { SendLoginCodeController } from '@auth/infra/controllers/send-login-code/send-login-code.controller'
 import { AuthTokenMapper } from '@auth/infra/database/mappers/auth-token.mapper'
 import { VerificationCodeMapper } from '@auth/infra/database/mappers/verification-code.mapper'
 import { AuthTokenRepository } from '@auth/infra/database/repositories/auth-token.repository'
 import { VerificationCodeRepository } from '@auth/infra/database/repositories/verification-code.repository'
 
-const databaseProviders = [
-  {
-    provide: AuthTokenMapper.PROVIDER,
-    useClass: AuthTokenMapper,
-  },
-  {
-    provide: AuthTokenRepositoryContract.REPOSITORY_INJECTOR,
-    useClass: AuthTokenRepository,
-  },
-  {
-    provide: VerificationCodeMapper.PROVIDER,
-    useClass: VerificationCodeMapper,
-  },
-  {
-    provide: VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
-    useClass: VerificationCodeRepository,
-  },
-]
+import { UserModule } from '@user/user.module'
 
 @Module({
-  imports: [SharedModule],
-  controllers: [],
-  providers: [...databaseProviders],
+  imports: [CqrsModule, SharedModule, UserModule, MailerModule],
+  controllers: [SendLoginCodeController],
+  providers: [
+    {
+      provide: AuthTokenMapper.PROVIDER,
+      useClass: AuthTokenMapper,
+    },
+    {
+      provide: AuthTokenRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: AuthTokenRepository,
+    },
+    {
+      provide: VerificationCodeMapper.PROVIDER,
+      useClass: VerificationCodeMapper,
+    },
+    {
+      provide: VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: VerificationCodeRepository,
+    },
+    {
+      provide: 'EVENT_BUS',
+      useExisting: EventBus,
+    },
+    {
+      provide: SendLoginCodeUseCase.PROVIDER,
+      useClass: SendLoginCodeUseCase,
+    },
+  ],
 })
 export class AuthModule {}

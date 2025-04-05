@@ -12,5 +12,15 @@ export const ENVIRONMENT = {
     SENTRY_DNS: get('SENTRY_DNS').asString(),
     ENABLED: get('LOG_ENABLED').default('false').asBool().valueOf(),
   },
+  REDIS: {
+    HOST: get('REDIS_HOST').required().asString(),
+    PORT: get('REDIS_PORT').required().asInt(),
+  },
+  EMAIL: {
+    HOST: get('EMAIL_HOST').required().asString(),
+    PORT: get('EMAIL_PORT').required().asInt(),
+    USERNAME: get('EMAIL_USERNAME').required().asString(),
+    PASSWORD: get('EMAIL_PASSWORD').required().asString(),
+  },
   TIMEOUT_OPERATION: get('TIMEOUT_OPERATION').default(1500000).asInt(),
 }
