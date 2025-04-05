@@ -13,7 +13,7 @@ const databaseProviders = [
     useClass: UserMapper,
   },
   {
-    provide: UserRepositoryContract.USER_REPOSITORY_INJECTOR,
+    provide: UserRepositoryContract.REPOSITORY_INJECTOR,
     useClass: UserRepository,
   },
 ]

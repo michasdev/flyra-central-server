@@ -28,7 +28,7 @@ export abstract class UserRepositoryContract
 }
 
 export namespace UserRepositoryContract {
-  export const USER_REPOSITORY_INJECTOR = Symbol('UserRepositoryContract')
+  export const REPOSITORY_INJECTOR = Symbol('UserRepositoryContract')
   export type TUserFilter = IFilterInterface<Prisma.UserWhereInput>
   export type TDOUserRepository = {
     users: IGenericRepositoryContract<UserEntity>

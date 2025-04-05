@@ -47,7 +47,7 @@ export abstract class VerificationCodeRepositoryContract
 }
 
 export namespace VerificationCodeRepositoryContract {
-  export const USER_REPOSITORY_INJECTOR = Symbol(
+  export const REPOSITORY_INJECTOR = Symbol(
     'VerificationCodeRepositoryContract',
   )
   export type TVerificationCodeFilter =
