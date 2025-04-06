@@ -2,7 +2,7 @@ import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
 import { ERoles } from '@user/domain/enums/roles.enum'
 
-type TUserEntityProps = {
+export type TUserEntityProps = {
   name: string
   id: string
   email: string

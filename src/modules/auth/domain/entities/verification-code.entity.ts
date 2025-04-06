@@ -2,7 +2,7 @@ import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
 import { EVerificationCodeType } from '@auth/domain/enums/verification-code-type.enum'
 
-type TVerificationCodeEntityProps = {
+export type TVerificationCodeEntityProps = {
   id: string
   userId: string
   code: string

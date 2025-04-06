@@ -26,14 +26,15 @@
       "emitDecoratorMetadata": true,
       "skipLibCheck": true,
       "forceConsistentCasingInFileNames": true,
-      "baseUrl": "./src",
+      "baseUrl": "./",
       "strict": true,
       "paths": {
-        "@main/*": ["main/*"],
-        "@shared/*": ["shared/*"],
-        "@auth/*": ["modules/auth/*"],
-        "@user/*": ["modules/user/*"],
-        "@mailer/*": ["modules/mailer/*"],
+        "@tests/*": ["tests/*"],
+        "@main/*": ["src/main/*"],
+        "@shared/*": ["src/shared/*"],
+        "@auth/*": ["src/modules/auth/*"],
+        "@user/*": ["src/modules/user/*"],
+        "@mailer/*": ["src/modules/mailer/*"],
       }
     },
     "include": [

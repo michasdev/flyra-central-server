@@ -3,7 +3,7 @@ import type { Config } from 'jest'
 const config: Config = {
   collectCoverage: false,
   moduleNameMapper: {
-    '@/tests/(.+)': '<rootDir>/tests/units/$1',
+    '@tests/(.+)': '<rootDir>/tests/$1',
     '@main/(.*)': '<rootDir>/src/main/$1',
     '@shared/(.*)': '<rootDir>/src/shared/$1',
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
