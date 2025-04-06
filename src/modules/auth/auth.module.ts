@@ -12,6 +12,8 @@ import { AuthTokenMapper } from '@auth/infra/database/mappers/auth-token.mapper'
 import { VerificationCodeMapper } from '@auth/infra/database/mappers/verification-code.mapper'
 import { AuthTokenRepository } from '@auth/infra/database/repositories/auth-token.repository'
 import { VerificationCodeRepository } from '@auth/infra/database/repositories/verification-code.repository'
+import { RemoveExpiredTokensJob } from '@auth/infra/jobs/remove-expired-tokens.job'
+import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/remove-expired-verification-codes.job'
 
 import { UserModule } from '@user/user.module'
 
@@ -43,6 +45,8 @@ import { UserModule } from '@user/user.module'
       provide: SendLoginCodeUseCase.PROVIDER,
       useClass: SendLoginCodeUseCase,
     },
+    RemoveExpiredTokensJob,
+    RemoveExpiredVerificationCodesJob,
   ],
 })
 export class AuthModule {}

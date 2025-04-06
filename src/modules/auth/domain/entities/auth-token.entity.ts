@@ -1,6 +1,6 @@
 import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
-type TAuthTokenEntityProps = {
+export type TAuthTokenEntityProps = {
   id: string
   userId: string
   token: string
