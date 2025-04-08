@@ -22,5 +22,9 @@ export const ENVIRONMENT = {
     USERNAME: get('EMAIL_USERNAME').required().asString(),
     PASSWORD: get('EMAIL_PASSWORD').required().asString(),
   },
+  JWT: {
+    SECRET: get('JWT_SECRET').required().asString(),
+    EXPIRES_IN: get('JWT_EXPIRES_IN').default('1h').asString(),
+  },
   TIMEOUT_OPERATION: get('TIMEOUT_OPERATION').default(1500000).asInt(),
 }

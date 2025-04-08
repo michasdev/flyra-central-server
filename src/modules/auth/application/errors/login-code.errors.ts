@@ -14,7 +14,7 @@ export namespace LoginCodeErrors {
     public constructor() {
       super(
         ERROR_PROTOCOLS.UNAUTHORIZED,
-        'Enviamos um código de validação para o seu email, por favor valide sua conta antes de fazer login',
+        'Você precisa fazer login via OTP (código de 6 digitos) para validar sua conta.',
       )
     }
   }

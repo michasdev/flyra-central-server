@@ -2,7 +2,7 @@ import { InjectQueue } from '@nestjs/bull'
 import { EventsHandler, IEventHandler } from '@nestjs/cqrs'
 import { Queue } from 'bull'
 
-import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generate.event'
+import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 
 @EventsHandler(LoginCodeGeneratedEvent)
 export class LoginCodeGeneratedHandler

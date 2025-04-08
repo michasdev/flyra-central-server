@@ -1,3 +1,5 @@
+import { Exclude, Expose } from 'class-transformer'
+
 import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
 import { ERoles } from '@user/domain/enums/roles.enum'
@@ -20,44 +22,54 @@ export class UserEntity extends Entity<TUserEntityProps> {
     super(props, props.id, isNew)
   }
 
+  @Expose()
   public get id(): string {
     return this._id
   }
 
+  @Expose()
   public get name(): string {
     return this.props.name
   }
 
+  @Expose()
   public get email(): string {
     return this.props.email
   }
 
+  @Exclude()
   public get password(): string {
     return this.props.password
   }
 
+  @Expose()
   public get role(): ERoles {
     return this.props.role
   }
 
+  @Exclude()
   public get isVerified(): boolean {
     return this.props.isVerified
   }
 
+  @Expose()
   public get organizationId(): string | null {
     return this.props.organizationId
   }
 
+  @Exclude()
   public get createdAt(): Date {
     return new Date(this.props.createdAt)
   }
 
+  @Exclude()
   public get updatedAt(): Date {
     return this.props.updatedAt
       ? new Date(this.props.updatedAt)
       : this.props.createdAt
   }
 
+  @Exclude()
   public get deletedAt(): Date | null {
     return this.props.deletedAt
   }

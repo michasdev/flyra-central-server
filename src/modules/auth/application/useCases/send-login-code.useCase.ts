@@ -1,11 +1,11 @@
-import { Inject, Injectable } from '@nestjs/common'
+import { Inject } from '@nestjs/common'
 import { EventBus } from '@nestjs/cqrs'
 
 import { UseCaseContract } from '@shared/domain/contracts'
 import { left, right } from '@shared/domain/core'
 
 import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
-import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generate.event'
+import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 import { EVerificationCodeType } from '@auth/domain/enums/verification-code-type.enum'
@@ -17,7 +17,6 @@ type Errors =
   | LoginCodeErrors.UserNotValidated
   | LoginCodeErrors.UserNotFound
 
-@Injectable()
 export class SendLoginCodeUseCase
   implements
     UseCaseContract<

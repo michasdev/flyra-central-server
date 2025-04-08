@@ -1,4 +1,4 @@
-import { LoginCodeGeneratedHandler } from '@mailer/application/event-handles/login-code-generated.handler'
+import { LoginCodeGeneratedHandler } from '@mailer/application/event-handlers/login-code-generated.handler'
 import { MailProcessor } from '@mailer/infra/queue/mail.processor'
 import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer'
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter'

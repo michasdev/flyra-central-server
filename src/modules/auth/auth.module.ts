@@ -1,9 +1,13 @@
 import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
-import { CqrsModule, EventBus } from '@nestjs/cqrs'
+import { CommandBus, CqrsModule, EventBus } from '@nestjs/cqrs'
+import { JwtModule } from '@nestjs/jwt'
+
+import { ENVIRONMENT } from '@main/env/environment'
 
 import { SharedModule } from '@shared/shared.module'
 
+import { ValidateUserHandler } from '@auth/application/handlers/validate-user.handler'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
@@ -14,11 +18,21 @@ import { AuthTokenRepository } from '@auth/infra/database/repositories/auth-toke
 import { VerificationCodeRepository } from '@auth/infra/database/repositories/verification-code.repository'
 import { RemoveExpiredTokensJob } from '@auth/infra/jobs/remove-expired-tokens.job'
 import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/remove-expired-verification-codes.job'
+import { LocalStrategy } from '@auth/infra/strategies/local.strategy'
 
 import { UserModule } from '@user/user.module'
 
 @Module({
-  imports: [CqrsModule, SharedModule, UserModule, MailerModule],
+  imports: [
+    CqrsModule,
+    SharedModule,
+    UserModule,
+    MailerModule,
+    JwtModule.register({
+      secret: ENVIRONMENT.JWT.SECRET,
+      signOptions: { expiresIn: ENVIRONMENT.JWT.EXPIRES_IN },
+    }),
+  ],
   controllers: [SendLoginCodeController],
   providers: [
     {
@@ -42,11 +56,17 @@ import { UserModule } from '@user/user.module'
       useExisting: EventBus,
     },
     {
+      provide: 'COMMAND_BUS',
+      useExisting: CommandBus,
+    },
+    {
       provide: SendLoginCodeUseCase.PROVIDER,
       useClass: SendLoginCodeUseCase,
     },
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
+    ValidateUserHandler,
+    LocalStrategy,
   ],
 })
 export class AuthModule {}

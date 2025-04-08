@@ -4,7 +4,7 @@ import { VerificationCodeEntityMocked } from '@tests/mocks/modules/auth/domain/v
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
 import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
-import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generate.event'
+import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
