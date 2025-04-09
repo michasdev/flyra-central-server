@@ -14,7 +14,7 @@ export type TUserEntityProps = {
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
-  organizationId: string | null
+  organizationId: string
 } & BaseDomainEntity
 
 export class UserEntity extends Entity<TUserEntityProps> {
@@ -53,7 +53,7 @@ export class UserEntity extends Entity<TUserEntityProps> {
   }
 
   @Expose()
-  public get organizationId(): string | null {
+  public get organizationId(): string {
     return this.props.organizationId
   }
 

@@ -1,7 +1,7 @@
 import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
 import { CqrsModule } from '@nestjs/cqrs'
-import { JwtModule } from '@nestjs/jwt'
+import { JwtModule, JwtService } from '@nestjs/jwt'
 
 import { ENVIRONMENT } from '@main/env/environment'
 
@@ -65,6 +65,10 @@ import { UserModule } from '@user/user.module'
     {
       provide: ValidateUserUseCase.PROVIDER,
       useClass: ValidateUserUseCase,
+    },
+    {
+      provide: 'JWT_SERVICE',
+      useExisting: JwtService,
     },
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
