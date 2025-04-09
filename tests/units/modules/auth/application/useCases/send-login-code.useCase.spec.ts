@@ -1,4 +1,4 @@
-import { EventBus } from '@nestjs/cqrs'
+import { EventBus, QueryBus } from '@nestjs/cqrs'
 import { Test } from '@nestjs/testing'
 import { VerificationCodeEntityMocked } from '@tests/mocks/modules/auth/domain/verification-code-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
@@ -9,12 +9,11 @@ import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 
-import { UserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
 import { UserEntity } from '@user/domain/entities/user.entity'
 
 describe('SendLoginCodeUseCase', () => {
   let sendLoginCodeUseCase: SendLoginCodeUseCase
-  let userRepository: jest.Mocked<UserRepositoryContract>
+  let queryBus: jest.Mocked<QueryBus>
   let verificationCodeRepository: jest.Mocked<VerificationCodeRepositoryContract>
   let eventBus: jest.Mocked<EventBus>
   let mockUser: UserEntity
@@ -25,9 +24,9 @@ describe('SendLoginCodeUseCase', () => {
       providers: [
         SendLoginCodeUseCase,
         {
-          provide: UserRepositoryContract.REPOSITORY_INJECTOR,
+          provide: 'QUERY_BUS',
           useValue: {
-            find: jest.fn(),
+            execute: jest.fn(),
           },
         },
         {
@@ -47,7 +46,7 @@ describe('SendLoginCodeUseCase', () => {
     }).compile()
 
     sendLoginCodeUseCase = moduleRef.get(SendLoginCodeUseCase)
-    userRepository = moduleRef.get(UserRepositoryContract.REPOSITORY_INJECTOR)
+    queryBus = moduleRef.get('QUERY_BUS')
     verificationCodeRepository = moduleRef.get(
       VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
     )
@@ -57,7 +56,7 @@ describe('SendLoginCodeUseCase', () => {
   })
 
   it('should return UserNotFound error if user is not found', async () => {
-    userRepository.find.mockResolvedValue(null)
+    queryBus.execute.mockResolvedValue(null)
 
     const result = await sendLoginCodeUseCase.resolve({
       email: mockUser.email,
@@ -72,7 +71,7 @@ describe('SendLoginCodeUseCase', () => {
       ...mockUser,
       isVerified: false,
     } as UserEntity
-    userRepository.find.mockResolvedValue(unverifiedUser)
+    queryBus.execute.mockResolvedValue(unverifiedUser)
 
     const result = await sendLoginCodeUseCase.resolve({
       email: mockUser.email,
@@ -83,7 +82,7 @@ describe('SendLoginCodeUseCase', () => {
   })
 
   it('should reuse an existing non-expired login code', async () => {
-    userRepository.find.mockResolvedValue(mockUser)
+    queryBus.execute.mockResolvedValue(mockUser)
     verificationCodeRepository.findByNotExpired.mockResolvedValue(
       mockVerificationCode,
     )
@@ -107,7 +106,7 @@ describe('SendLoginCodeUseCase', () => {
   })
 
   it('should generate a new login code if no non-expired code exists', async () => {
-    userRepository.find.mockResolvedValue(mockUser)
+    queryBus.execute.mockResolvedValue(mockUser)
     verificationCodeRepository.findByNotExpired.mockResolvedValue(null)
 
     const result = await sendLoginCodeUseCase.resolve({

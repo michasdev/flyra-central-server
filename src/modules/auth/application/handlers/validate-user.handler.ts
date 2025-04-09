@@ -4,7 +4,7 @@ import { CommandHandler, ICommandHandler } from '@nestjs/cqrs'
 import { ValidateUserCommand } from '@auth/application/commands/validate-user.command'
 import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
 
-@CommandHandler(ValidateUserHandler)
+@CommandHandler(ValidateUserCommand)
 export class ValidateUserHandler
   implements ICommandHandler<ValidateUserCommand>
 {

@@ -1,4 +1,4 @@
-import { Inject, Injectable, UnauthorizedException } from '@nestjs/common'
+import { Inject, Injectable } from '@nestjs/common'
 import { CommandBus } from '@nestjs/cqrs'
 import { PassportStrategy } from '@nestjs/passport'
 import { Strategy } from 'passport-local'
@@ -21,14 +21,9 @@ export class LocalStrategy extends PassportStrategy(Strategy) {
     email: string,
     password: string,
   ): Promise<ValidateUserUseCase.Output> {
-    let user: ValidateUserUseCase.Output
-    try {
-      user = await this.commandBus.execute(
-        new ValidateUserCommand(email, password),
-      )
-    } catch {
-      throw new UnauthorizedException('Invalid credentials')
-    }
+    const user = await this.commandBus.execute(
+      new ValidateUserCommand(email, password),
+    )
 
     return user
   }

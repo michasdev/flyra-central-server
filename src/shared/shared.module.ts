@@ -1,10 +1,9 @@
 import { Module } from '@nestjs/common'
+import { CommandBus, EventBus, QueryBus } from '@nestjs/cqrs'
 
 // import { ILogsRepositoryContract } from '@shared/domain/contracts'
 import { PrismaService } from '@shared/infra/database/services/prisma.service'
 import { LogService } from '@shared/infra/utils/logger'
-
-// import { LogsRepository } from './infra/schemas/logsRepository'
 
 @Module({
   imports: [],
@@ -17,7 +16,18 @@ import { LogService } from '@shared/infra/utils/logger'
         return Logger
       },
     },
-    // { provide: ILogsRepositoryContract.PROVIDER, useClass: LogsRepository },
+    {
+      provide: 'EVENT_BUS',
+      useExisting: EventBus,
+    },
+    {
+      provide: 'COMMAND_BUS',
+      useExisting: CommandBus,
+    },
+    {
+      provide: 'QUERY_BUS',
+      useExisting: QueryBus,
+    },
   ],
   exports: [
     PrismaService.PROVIDER,
@@ -28,6 +38,18 @@ import { LogService } from '@shared/infra/utils/logger'
         return Logger
       },
     },
-  ], //ILogsRepositoryContract.PROVIDER,
+    {
+      provide: 'EVENT_BUS',
+      useExisting: EventBus,
+    },
+    {
+      provide: 'COMMAND_BUS',
+      useExisting: CommandBus,
+    },
+    {
+      provide: 'QUERY_BUS',
+      useExisting: QueryBus,
+    },
+  ],
 })
 export class SharedModule {}

@@ -1,14 +1,17 @@
 import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
-import { CommandBus, CqrsModule, EventBus } from '@nestjs/cqrs'
+import { CqrsModule } from '@nestjs/cqrs'
 import { JwtModule } from '@nestjs/jwt'
 
 import { ENVIRONMENT } from '@main/env/environment'
 
 import { SharedModule } from '@shared/shared.module'
 
+import { ValidateJwtHandler } from '@auth/application/handlers/validate-jwt.handler'
 import { ValidateUserHandler } from '@auth/application/handlers/validate-user.handler'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validate-jwt.useCase'
+import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { SendLoginCodeController } from '@auth/infra/controllers/send-login-code/send-login-code.controller'
@@ -52,20 +55,21 @@ import { UserModule } from '@user/user.module'
       useClass: VerificationCodeRepository,
     },
     {
-      provide: 'EVENT_BUS',
-      useExisting: EventBus,
-    },
-    {
-      provide: 'COMMAND_BUS',
-      useExisting: CommandBus,
-    },
-    {
       provide: SendLoginCodeUseCase.PROVIDER,
       useClass: SendLoginCodeUseCase,
+    },
+    {
+      provide: ValidateJwtUseCase.PROVIDER,
+      useClass: ValidateJwtUseCase,
+    },
+    {
+      provide: ValidateUserUseCase.PROVIDER,
+      useClass: ValidateUserUseCase,
     },
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
     ValidateUserHandler,
+    ValidateJwtHandler,
     LocalStrategy,
   ],
 })

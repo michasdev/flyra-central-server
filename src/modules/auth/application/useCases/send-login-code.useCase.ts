@@ -1,5 +1,5 @@
 import { Inject } from '@nestjs/common'
-import { EventBus } from '@nestjs/cqrs'
+import { EventBus, QueryBus } from '@nestjs/cqrs'
 
 import { UseCaseContract } from '@shared/domain/contracts'
 import { left, right } from '@shared/domain/core'
@@ -10,7 +10,7 @@ import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verif
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 import { EVerificationCodeType } from '@auth/domain/enums/verification-code-type.enum'
 
-import { UserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
+import { FindUserQuery } from '@user/application/queries/find-user.query'
 
 type Errors =
   | LoginCodeErrors.InvalidOrExpiredCode
@@ -26,8 +26,8 @@ export class SendLoginCodeUseCase
     >
 {
   constructor(
-    @Inject(UserRepositoryContract.REPOSITORY_INJECTOR)
-    private readonly userRepository: UserRepositoryContract,
+    @Inject('QUERY_BUS')
+    private readonly queryBus: QueryBus<FindUserQuery>,
     @Inject(VerificationCodeRepositoryContract.REPOSITORY_INJECTOR)
     private readonly verificationCodeRepository: VerificationCodeRepositoryContract,
     @Inject('EVENT_BUS')
@@ -40,21 +40,21 @@ export class SendLoginCodeUseCase
     SendLoginCodeUseCase.Output,
     Errors
   > {
-    const user = await this.userRepository.find({ email })
+    const user = await this.queryBus.execute(new FindUserQuery({ email }))
     if (user) {
       if (!user.isVerified) {
         return left(new LoginCodeErrors.UserNotValidated())
       }
 
-      const sendedLoginCode =
+      const alreadySendedCode =
         await this.verificationCodeRepository.findByNotExpired(
           user.id,
           EVerificationCodeType.LOGIN_CODE,
         ) // pega o ultimo codigo de login não expirado e apenas re-envia
       let loginCode: VerificationCodeEntity
 
-      if (sendedLoginCode) {
-        loginCode = sendedLoginCode
+      if (alreadySendedCode) {
+        loginCode = alreadySendedCode
       } else {
         loginCode = new VerificationCodeEntity({
           id: crypto.randomUUID(),

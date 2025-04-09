@@ -1,4 +1,5 @@
 import { Inject } from '@nestjs/common'
+import { QueryBus } from '@nestjs/cqrs'
 import { compare } from 'bcrypt'
 
 import { UseCaseContract } from '@shared/domain/contracts'
@@ -6,7 +7,7 @@ import { left, right } from '@shared/domain/core'
 
 import { ValidateUserErrors } from '@auth/application/errors/validate-user.errors'
 
-import { UserRepositoryContract } from '@user/domain/contracts/repositories/user-repository.contract'
+import { FindUserQuery } from '@user/application/queries/find-user.query'
 import { UserEntity } from '@user/domain/entities/user.entity'
 
 type Errors =
@@ -22,8 +23,8 @@ export class ValidateUserUseCase
     >
 {
   constructor(
-    @Inject(UserRepositoryContract.REPOSITORY_INJECTOR)
-    private readonly userRepository: UserRepositoryContract,
+    @Inject('QUERY_BUS')
+    private readonly queryBus: QueryBus<FindUserQuery>,
   ) {}
 
   async resolve({
@@ -33,7 +34,7 @@ export class ValidateUserUseCase
     ValidateUserUseCase.Output,
     Errors
   > {
-    const user = await this.userRepository.find({ email })
+    const user = await this.queryBus.execute(new FindUserQuery({ email }))
     if (user) {
       if (!user.isVerified) {
         return left(new ValidateUserErrors.UserNotValidated())
