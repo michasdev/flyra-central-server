@@ -22,7 +22,10 @@ describe('SendLoginCodeUseCase', () => {
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
-        SendLoginCodeUseCase,
+        {
+          provide: SendLoginCodeUseCase.PROVIDER,
+          useClass: SendLoginCodeUseCase,
+        },
         {
           provide: 'QUERY_BUS',
           useValue: {
@@ -45,7 +48,7 @@ describe('SendLoginCodeUseCase', () => {
       ],
     }).compile()
 
-    sendLoginCodeUseCase = moduleRef.get(SendLoginCodeUseCase)
+    sendLoginCodeUseCase = moduleRef.get(SendLoginCodeUseCase.PROVIDER)
     queryBus = moduleRef.get('QUERY_BUS')
     verificationCodeRepository = moduleRef.get(
       VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,

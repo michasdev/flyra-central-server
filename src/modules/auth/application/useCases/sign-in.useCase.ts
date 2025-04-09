@@ -12,7 +12,7 @@ import { TJwtUserDTO } from '@auth/infra/strategies/jwt-user.dto'
 
 import { UserEntity } from '@user/domain/entities/user.entity'
 
-export type Errors = BaseProjectError
+type Errors = BaseProjectError
 export class SignInUseCase
   implements UseCaseContract<SignInUseCase.Input, SignInUseCase.Output, Errors>
 {
