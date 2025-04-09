@@ -54,7 +54,7 @@ describe('SendLoginCodeUseCase', () => {
       VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
     )
     eventBus = moduleRef.get('EVENT_BUS')
-    mockUser = UserEntityMocked()
+    mockUser = await UserEntityMocked()
     mockVerificationCode = VerificationCodeEntityMocked()
   })
 

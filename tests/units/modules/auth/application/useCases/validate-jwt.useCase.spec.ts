@@ -1,4 +1,4 @@
-import { faker } from '@faker-js/faker/.'
+import { faker } from '@faker-js/faker'
 import { QueryBus } from '@nestjs/cqrs'
 import { Test } from '@nestjs/testing'
 import { AuthTokenEntityMocked } from '@tests/mocks/modules/auth/domain/auth-token-entity.mock'
@@ -18,6 +18,7 @@ describe('ValidateJwtUseCase', () => {
   let queryBus: jest.Mocked<QueryBus<FindUserQuery>>
   let mockUser: UserEntity
   let mockAuthToken: AuthTokenEntity
+
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
@@ -45,7 +46,7 @@ describe('ValidateJwtUseCase', () => {
       AuthTokenRepositoryContract.REPOSITORY_INJECTOR,
     )
     queryBus = moduleRef.get('QUERY_BUS')
-    mockUser = UserEntityMocked()
+    mockUser = await UserEntityMocked()
     mockAuthToken = AuthTokenEntityMocked()
   })
 

@@ -1,4 +1,5 @@
 import { faker } from '@faker-js/faker'
+import { hash } from 'bcrypt'
 
 import {
   UserEntity,
@@ -6,15 +7,15 @@ import {
 } from '@user/domain/entities/user.entity'
 import { ERoles } from '@user/domain/enums/roles.enum'
 
-export const UserEntityMocked = (
+export const UserEntityMocked = async (
   props?: Partial<TUserEntityProps>,
-): UserEntity => {
+): Promise<UserEntity> => {
   const mockUser = new UserEntity({
     organizationId: faker.string.uuid(),
     id: faker.string.uuid(),
     name: faker.person.fullName(),
     email: faker.internet.email(),
-    password: faker.internet.password(),
+    password: await hash('valid-password', 10),
     isVerified: true,
     role: ERoles.ORG_ADMIN,
     createdAt: faker.date.past(),
