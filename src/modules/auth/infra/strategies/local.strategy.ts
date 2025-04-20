@@ -4,7 +4,7 @@ import { PassportStrategy } from '@nestjs/passport'
 import { Strategy } from 'passport-local'
 
 import { ValidateUserCommand } from '@auth/application/commands/validate-user.command'
-import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
+import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 
 @Injectable()
 export class LocalStrategy extends PassportStrategy(Strategy) {

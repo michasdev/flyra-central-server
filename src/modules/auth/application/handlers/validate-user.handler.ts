@@ -2,7 +2,7 @@ import { Inject } from '@nestjs/common'
 import { CommandHandler, ICommandHandler } from '@nestjs/cqrs'
 
 import { ValidateUserCommand } from '@auth/application/commands/validate-user.command'
-import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
+import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 
 @CommandHandler(ValidateUserCommand)
 export class ValidateUserHandler

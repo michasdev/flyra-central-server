@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger'
 import { IsEmail } from 'class-validator'
 
-import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
+import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
 
 export class SendLoginCodeDTO implements SendLoginCodeUseCase.Input {
   @IsEmail()

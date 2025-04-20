@@ -12,6 +12,7 @@ import { hostname } from 'os'
 
 import { DTOErrors } from '@shared/application/errors/dtoErrors'
 import { SecurityHeadersInterceptor } from '@shared/infra/decorators/securityHeaders'
+import { FastifyHttpExceptionFilter } from '@shared/infra/exceptions/fastify-http.exception'
 import { CaptureExceptionFilter } from '@shared/infra/logs/catch.logs'
 
 import { ENVIRONMENT } from './env/environment'
@@ -86,6 +87,7 @@ export class AppComponent {
     httpAdapter,
   }: HttpAdapterHost<AbstractHttpAdapter<any, any, any>>): void {
     void this.app.useGlobalFilters(new CaptureExceptionFilter(httpAdapter))
+    void this.app.useGlobalFilters(new FastifyHttpExceptionFilter(httpAdapter))
     this.#appLogger.log('Exception filter enabled')
   }
 

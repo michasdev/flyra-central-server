@@ -21,4 +21,20 @@ export class MailProcessor {
       from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`,
     })
   }
+
+  @Process('send-reset-password-code')
+  async handleSendResetPasswordCode(
+    job: Job<{ to: string; resetLink: string }>,
+  ) {
+    const { to, resetLink } = job.data
+    await this.mailService.sendMail({
+      to,
+      subject: 'Recuperação de senha - Flyra',
+      template: 'resetPassword',
+      context: {
+        resetLink,
+      },
+      from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`,
+    })
+  }
 }

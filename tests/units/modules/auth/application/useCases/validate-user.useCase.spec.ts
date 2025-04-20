@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
 import { ValidateUserErrors } from '@auth/application/errors/validate-user.errors'
-import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
+import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 
 import { FindUserQuery } from '@user/application/queries/find-user.query'
 import { UserEntity } from '@user/domain/entities/user.entity'

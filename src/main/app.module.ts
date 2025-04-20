@@ -3,6 +3,7 @@ import { HttpModule } from '@nestjs/axios'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { CqrsModule } from '@nestjs/cqrs'
+import { JwtModule } from '@nestjs/jwt'
 import { ScheduleModule } from '@nestjs/schedule'
 import { TerminusModule } from '@nestjs/terminus'
 
@@ -19,6 +20,7 @@ import { HealthController } from './healthCheck/heathCheck.controller'
     ConfigModule.forRoot(),
     ScheduleModule.forRoot(),
     CqrsModule.forRoot(),
+    JwtModule,
     TerminusModule,
     HttpModule,
     SharedModule,

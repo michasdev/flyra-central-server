@@ -5,7 +5,7 @@ import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.m
 
 import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
 import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
-import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
+import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 

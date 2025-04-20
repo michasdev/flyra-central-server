@@ -1,9 +1,10 @@
 import { Inject } from '@nestjs/common'
-import { EventBus, QueryBus } from '@nestjs/cqrs'
+import { CommandBus, EventBus, QueryBus } from '@nestjs/cqrs'
 
 import { UseCaseContract } from '@shared/domain/contracts'
 import { left, right } from '@shared/domain/core'
 
+import { ResetPasswordCommand } from '@auth/application/commands/reset-password.command'
 import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
 import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
@@ -32,6 +33,8 @@ export class SendLoginCodeUseCase
     private readonly verificationCodeRepository: VerificationCodeRepositoryContract,
     @Inject('EVENT_BUS')
     private readonly eventBus: EventBus,
+    @Inject('COMMAND_BUS')
+    private readonly commandBus: CommandBus<ResetPasswordCommand>,
   ) {}
 
   async resolve({
@@ -43,6 +46,7 @@ export class SendLoginCodeUseCase
     const user = await this.queryBus.execute(new FindUserQuery({ email }))
     if (user) {
       if (!user.isVerified) {
+        this.commandBus.execute(new ResetPasswordCommand(user.email, 'set'))
         return left(new LoginCodeErrors.UserNotValidated())
       }
 

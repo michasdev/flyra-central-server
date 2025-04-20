@@ -1,6 +1,6 @@
 import { Command } from '@nestjs/cqrs'
 
-import { ValidateJwtUseCase } from '@auth/application/useCases/validate-jwt.useCase'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
 
 export class ValidateJwtCommand extends Command<ValidateJwtUseCase.Output> {
   constructor(

@@ -1,5 +1,6 @@
 import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
+import { APP_GUARD } from '@nestjs/core'
 import { CqrsModule } from '@nestjs/cqrs'
 import { JwtModule, JwtService } from '@nestjs/jwt'
 
@@ -7,11 +8,13 @@ import { ENVIRONMENT } from '@main/env/environment'
 
 import { SharedModule } from '@shared/shared.module'
 
+import { ResetPasswordCommandHandler } from '@auth/application/handlers/reset-password-command.handler'
 import { ValidateJwtHandler } from '@auth/application/handlers/validate-jwt.handler'
 import { ValidateUserHandler } from '@auth/application/handlers/validate-user.handler'
-import { SendLoginCodeUseCase } from '@auth/application/useCases/send-login-code.useCase'
-import { ValidateJwtUseCase } from '@auth/application/useCases/validate-jwt.useCase'
-import { ValidateUserUseCase } from '@auth/application/useCases/validate-user.useCase'
+import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
+import { SendResetPasswordCodeUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
+import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { SendLoginCodeController } from '@auth/infra/controllers/send-login-code/send-login-code.controller'
@@ -19,8 +22,11 @@ import { AuthTokenMapper } from '@auth/infra/database/mappers/auth-token.mapper'
 import { VerificationCodeMapper } from '@auth/infra/database/mappers/verification-code.mapper'
 import { AuthTokenRepository } from '@auth/infra/database/repositories/auth-token.repository'
 import { VerificationCodeRepository } from '@auth/infra/database/repositories/verification-code.repository'
+import { JwtAuthGuard } from '@auth/infra/guards/jwt.guard'
 import { RemoveExpiredTokensJob } from '@auth/infra/jobs/remove-expired-tokens.job'
 import { RemoveExpiredVerificationCodesJob } from '@auth/infra/jobs/remove-expired-verification-codes.job'
+import { AccessControlService } from '@auth/infra/services/access-control.service'
+import { JwtStrategy } from '@auth/infra/strategies/jwt.strategy'
 import { LocalStrategy } from '@auth/infra/strategies/local.strategy'
 
 import { UserModule } from '@user/user.module'
@@ -59,6 +65,10 @@ import { UserModule } from '@user/user.module'
       useClass: SendLoginCodeUseCase,
     },
     {
+      provide: SendResetPasswordCodeUseCase.PROVIDER,
+      useClass: SendResetPasswordCodeUseCase,
+    },
+    {
       provide: ValidateJwtUseCase.PROVIDER,
       useClass: ValidateJwtUseCase,
     },
@@ -67,14 +77,24 @@ import { UserModule } from '@user/user.module'
       useClass: ValidateUserUseCase,
     },
     {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
       provide: 'JWT_SERVICE',
       useExisting: JwtService,
     },
+    {
+      provide: AccessControlService.PROVIDER,
+      useClass: AccessControlService,
+    },
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
+    ResetPasswordCommandHandler,
     ValidateUserHandler,
     ValidateJwtHandler,
     LocalStrategy,
+    JwtStrategy,
   ],
 })
 export class AuthModule {}

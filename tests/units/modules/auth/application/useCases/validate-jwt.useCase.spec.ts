@@ -5,7 +5,7 @@ import { AuthTokenEntityMocked } from '@tests/mocks/modules/auth/domain/auth-tok
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
 import { ValidateJwtErrors } from '@auth/application/errors/validate-jwt.errors'
-import { ValidateJwtUseCase } from '@auth/application/useCases/validate-jwt.useCase'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { AuthTokenEntity } from '@auth/domain/entities/auth-token.entity'
 

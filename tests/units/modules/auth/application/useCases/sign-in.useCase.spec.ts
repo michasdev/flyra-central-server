@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing'
 import { AuthTokenEntityMocked } from '@tests/mocks/modules/auth/domain/auth-token-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
-import { SignInUseCase } from '@auth/application/useCases/sign-in.useCase'
+import { SignInUseCase } from '@auth/application/useCases/validation/sign-in.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { AuthTokenEntity } from '@auth/domain/entities/auth-token.entity'
 

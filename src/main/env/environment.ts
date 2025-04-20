@@ -26,5 +26,8 @@ export const ENVIRONMENT = {
     SECRET: get('JWT_SECRET').required().asString(),
     EXPIRES_IN: get('JWT_EXPIRES_IN').default('1h').asString(),
   },
+  WEB: {
+    RESET_PASSWORD_URL: get('WEB_RESET_PASSWORD_URL').required().asString(),
+  },
   TIMEOUT_OPERATION: get('TIMEOUT_OPERATION').default(1500000).asInt(),
 }

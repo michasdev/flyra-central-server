@@ -7,7 +7,7 @@ import { ExtractJwt, Strategy } from 'passport-jwt'
 import { ENVIRONMENT } from '@main/env/environment'
 
 import { ValidateJwtCommand } from '@auth/application/commands/validate-jwt.command'
-import { ValidateJwtUseCase } from '@auth/application/useCases/validate-jwt.useCase'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
 import { TJwtUserDTO } from '@auth/infra/strategies/jwt-user.dto'
 
 @Injectable()
@@ -34,7 +34,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     const rawToken = authHeader.split(' ')[1]
     const output: ValidateJwtUseCase.Output = await this.commandBus.execute(
       new ValidateJwtCommand(rawToken, payload.sub),
-    )
+    ) // se der erro ja cai no throw desse metodo
 
     const { email, name, organizationId, role } = output.user
     const jwtPayloadUser = {
