@@ -10,7 +10,7 @@
     "format-commit": "npm run format && git add -A .",
     "postinstall": "prisma generate",
     "prepare": "node -e \"if (process.env.NODE_ENV !== 'production' && process.env.NODE_ENV !== 'qas'){process.exit(1)} \" || husky",
-    "test": "npx jest --setupFiles --passWithNoTests --no-cache --runInBand --detectOpenHandles --forceExit --silent",
+    "test": "npx jest --setupFiles --passWithNoTests  --runInBand --detectOpenHandles --forceExit --silent",
     "test:watch": "npm run test -- --watch",
     "test:ci": " npx jest --config=./jest.config.ts --coverage --passWithNoTests --no-cache --runInBand --detectOpenHandles --forceExit",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand -c ./jest.config.ts",

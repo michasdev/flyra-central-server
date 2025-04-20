@@ -1,4 +1,4 @@
-import { EventBus, QueryBus } from '@nestjs/cqrs'
+import { CommandBus, EventBus, QueryBus } from '@nestjs/cqrs'
 import { Test } from '@nestjs/testing'
 import { VerificationCodeEntityMocked } from '@tests/mocks/modules/auth/domain/verification-code-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
@@ -16,6 +16,7 @@ describe('SendLoginCodeUseCase', () => {
   let queryBus: jest.Mocked<QueryBus>
   let verificationCodeRepository: jest.Mocked<VerificationCodeRepositoryContract>
   let eventBus: jest.Mocked<EventBus>
+  let commandBus: jest.Mocked<CommandBus>
   let mockUser: UserEntity
   let mockVerificationCode: VerificationCodeEntity
 
@@ -45,6 +46,12 @@ describe('SendLoginCodeUseCase', () => {
             publish: jest.fn(),
           },
         },
+        {
+          provide: 'COMMAND_BUS',
+          useValue: {
+            execute: jest.fn(),
+          },
+        },
       ],
     }).compile()
 
@@ -54,6 +61,7 @@ describe('SendLoginCodeUseCase', () => {
       VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
     )
     eventBus = moduleRef.get('EVENT_BUS')
+    commandBus = moduleRef.get('COMMAND_BUS')
     mockUser = await UserEntityMocked()
     mockVerificationCode = VerificationCodeEntityMocked()
   })
@@ -69,7 +77,7 @@ describe('SendLoginCodeUseCase', () => {
     expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotFound)
   })
 
-  it('should return UserNotValidated error if user is not verified', async () => {
+  it('should call reset password command return UserNotValidated error if user is not verified', async () => {
     const unverifiedUser: UserEntity = {
       ...mockUser,
       isVerified: false,
@@ -79,7 +87,7 @@ describe('SendLoginCodeUseCase', () => {
     const result = await sendLoginCodeUseCase.resolve({
       email: mockUser.email,
     })
-
+    expect(commandBus.execute).toHaveBeenCalled()
     expect(result.isLeft()).toBe(true)
     expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotValidated)
   })
