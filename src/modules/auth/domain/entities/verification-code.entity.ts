@@ -61,4 +61,9 @@ export class VerificationCodeEntity extends Entity<TVerificationCodeEntityProps>
   public static generateCode(): string {
     return Math.floor(100000 + Math.random() * 900000).toString()
   }
+
+  public isExpired(): boolean {
+    const now = new Date()
+    return this.props.expiresAt.getTime() < now.getTime()
+  }
 }

@@ -5,7 +5,7 @@ import { UseCaseContract } from '@shared/domain/contracts'
 import { left, right } from '@shared/domain/core'
 
 import { ResetPasswordCommand } from '@auth/application/commands/reset-password.command'
-import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
+import { CommonAuthErrors } from '@auth/application/errors/common.errors'
 import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
@@ -14,9 +14,9 @@ import { EVerificationCodeType } from '@auth/domain/enums/verification-code-type
 import { FindUserQuery } from '@user/application/queries/find-user.query'
 
 type Errors =
-  | LoginCodeErrors.InvalidOrExpiredCode
-  | LoginCodeErrors.UserNotValidated
-  | LoginCodeErrors.UserNotFound
+  | CommonAuthErrors.InvalidOrExpiredCode
+  | CommonAuthErrors.UserNotValidated
+  | CommonAuthErrors.UserNotFound
 
 export class SendLoginCodeUseCase
   implements
@@ -47,7 +47,7 @@ export class SendLoginCodeUseCase
     if (user) {
       if (!user.isVerified) {
         this.commandBus.execute(new ResetPasswordCommand(user.email, 'set'))
-        return left(new LoginCodeErrors.UserNotValidated())
+        return left(new CommonAuthErrors.UserNotValidated())
       }
 
       const alreadySendedCode =
@@ -82,7 +82,7 @@ export class SendLoginCodeUseCase
         success: true,
       })
     }
-    return left(new LoginCodeErrors.UserNotFound())
+    return left(new CommonAuthErrors.UserNotFound())
   }
 }
 

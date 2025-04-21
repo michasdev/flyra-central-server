@@ -3,7 +3,7 @@ import {
   ERROR_PROTOCOLS,
 } from '@shared/domain/protocols/baseProjectErrors'
 
-export namespace LoginCodeErrors {
+export namespace CommonAuthErrors {
   export class InvalidOrExpiredCode extends BaseProjectError {
     public constructor() {
       super(ERROR_PROTOCOLS.UNAUTHORIZED, 'Código inválido ou expirado')

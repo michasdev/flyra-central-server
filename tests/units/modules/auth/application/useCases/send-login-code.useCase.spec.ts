@@ -3,7 +3,7 @@ import { Test } from '@nestjs/testing'
 import { VerificationCodeEntityMocked } from '@tests/mocks/modules/auth/domain/verification-code-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
-import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
+import { CommonAuthErrors } from '@auth/application/errors/common.errors'
 import { LoginCodeGeneratedEvent } from '@auth/application/events/login-code-generated.event'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
@@ -74,7 +74,7 @@ describe('SendLoginCodeUseCase', () => {
     })
 
     expect(result.isLeft()).toBe(true)
-    expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotFound)
+    expect(result.value).toBeInstanceOf(CommonAuthErrors.UserNotFound)
   })
 
   it('should call reset password command return UserNotValidated error if user is not verified', async () => {
@@ -89,7 +89,7 @@ describe('SendLoginCodeUseCase', () => {
     })
     expect(commandBus.execute).toHaveBeenCalled()
     expect(result.isLeft()).toBe(true)
-    expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotValidated)
+    expect(result.value).toBeInstanceOf(CommonAuthErrors.UserNotValidated)
   })
 
   it('should reuse an existing non-expired login code', async () => {

@@ -6,7 +6,7 @@ import { ENVIRONMENT } from '@main/env/environment'
 import { UseCaseContract } from '@shared/domain/contracts'
 import { left, right } from '@shared/domain/core'
 
-import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
+import { CommonAuthErrors } from '@auth/application/errors/common.errors'
 import { ResetPasswordEvent } from '@auth/application/events/reset-password.event'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
@@ -15,9 +15,9 @@ import { EVerificationCodeType } from '@auth/domain/enums/verification-code-type
 import { FindUserQuery } from '@user/application/queries/find-user.query'
 
 type Errors =
-  | LoginCodeErrors.InvalidOrExpiredCode
-  | LoginCodeErrors.UserNotValidated
-  | LoginCodeErrors.UserNotFound
+  | CommonAuthErrors.InvalidOrExpiredCode
+  | CommonAuthErrors.UserNotValidated
+  | CommonAuthErrors.UserNotFound
 
 export class SendResetPasswordCodeUseCase
   implements
@@ -81,7 +81,7 @@ export class SendResetPasswordCodeUseCase
         success: true,
       })
     }
-    return left(new LoginCodeErrors.UserNotFound())
+    return left(new CommonAuthErrors.UserNotFound())
   }
 }
 

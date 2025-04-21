@@ -11,7 +11,7 @@ import { Test } from '@nestjs/testing'
 import { VerificationCodeEntityMocked } from '@tests/mocks/modules/auth/domain/verification-code-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
 
-import { LoginCodeErrors } from '@auth/application/errors/login-code.errors'
+import { CommonAuthErrors } from '@auth/application/errors/common.errors'
 import { ResetPasswordEvent } from '@auth/application/events/reset-password.event'
 import { SendResetPasswordCodeUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
@@ -75,7 +75,7 @@ describe('SendResetPasswordCodeUseCase', () => {
     })
 
     expect(result.isLeft()).toBe(true)
-    expect(result.value).toBeInstanceOf(LoginCodeErrors.UserNotFound)
+    expect(result.value).toBeInstanceOf(CommonAuthErrors.UserNotFound)
   })
 
   it('should use "set" type when user is not validated', async () => {
