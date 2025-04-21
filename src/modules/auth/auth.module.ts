@@ -9,11 +9,15 @@ import { ENVIRONMENT } from '@main/env/environment'
 import { SharedModule } from '@shared/shared.module'
 
 import { ResetPasswordCommandHandler } from '@auth/application/handlers/reset-password-command.handler'
+import { SignInCommandHandler } from '@auth/application/handlers/sign-in-command.handler'
 import { ValidateJwtHandler } from '@auth/application/handlers/validate-jwt.handler'
 import { ValidateUserHandler } from '@auth/application/handlers/validate-user.handler'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
 import { SendResetPasswordCodeUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
+import { ResetPasswordUseCase } from '@auth/application/useCases/validation/reset-password.useCase'
+import { SignInUseCase } from '@auth/application/useCases/validation/sign-in.useCase'
 import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
+import { ValidateOTPLoginUseCase } from '@auth/application/useCases/validation/validate-otp-login.useCase'
 import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
@@ -77,6 +81,22 @@ import { UserModule } from '@user/user.module'
       useClass: ValidateUserUseCase,
     },
     {
+      provide: SignInUseCase.PROVIDER,
+      useClass: SignInUseCase,
+    },
+    {
+      provide: ValidateOTPLoginUseCase.PROVIDER,
+      useClass: ValidateOTPLoginUseCase,
+    },
+    {
+      provide: ResetPasswordUseCase.PROVIDER,
+      useClass: ResetPasswordUseCase,
+    },
+    {
+      provide: SendResetPasswordCodeUseCase.PROVIDER,
+      useClass: SendResetPasswordCodeUseCase,
+    },
+    {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
     },
@@ -90,6 +110,7 @@ import { UserModule } from '@user/user.module'
     },
     RemoveExpiredTokensJob,
     RemoveExpiredVerificationCodesJob,
+    SignInCommandHandler,
     ResetPasswordCommandHandler,
     ValidateUserHandler,
     ValidateJwtHandler,

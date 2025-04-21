@@ -21,9 +21,13 @@ type Errors =
   | CommonAuthErrors.InvalidOrExpiredCode
   | CommonAuthErrors.UserNotFound
   | CommonAuthErrors.UserNotValidated
-export class ValidateOTPLogin
+export class ValidateOTPLoginUseCase
   implements
-    UseCaseContract<ValidateOTPLogin.Input, ValidateOTPLogin.Output, Errors>
+    UseCaseContract<
+      ValidateOTPLoginUseCase.Input,
+      ValidateOTPLoginUseCase.Output,
+      Errors
+    >
 {
   constructor(
     @Inject(VerificationCodeRepositoryContract.REPOSITORY_INJECTOR)
@@ -39,8 +43,8 @@ export class ValidateOTPLogin
   async resolve({
     code,
     email,
-  }: ValidateOTPLogin.Input): UseCaseContract.toResult<
-    ValidateOTPLogin.Output,
+  }: ValidateOTPLoginUseCase.Input): UseCaseContract.toResult<
+    ValidateOTPLoginUseCase.Output,
     Errors
   > {
     const user = await this.queryBus.execute(new FindUserQuery({ email }))
@@ -78,8 +82,8 @@ export class ValidateOTPLogin
   }
 }
 
-export namespace ValidateOTPLogin {
-  export const PROVIDER = Symbol('ValidateOTPLogin')
+export namespace ValidateOTPLoginUseCase {
+  export const PROVIDER = Symbol('ValidateOTPLoginUseCase')
 
   export type Input = {
     code: string

@@ -6,14 +6,14 @@ import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.m
 import { ResetPasswordCommand } from '@auth/application/commands/reset-password.command'
 import { SignInCommand } from '@auth/application/commands/sign-in.command'
 import { CommonAuthErrors } from '@auth/application/errors/common.errors'
-import { ValidateOTPLogin } from '@auth/application/useCases/validation/validate-otp-login.useCase'
+import { ValidateOTPLoginUseCase } from '@auth/application/useCases/validation/validate-otp-login.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 
 import { UserEntity } from '@user/domain/entities/user.entity'
 
 describe('ValidatOTPLogin', () => {
-  let useCase: ValidateOTPLogin
+  let useCase: ValidateOTPLoginUseCase
   let queryBus: jest.Mocked<QueryBus>
   let commandBus: jest.Mocked<CommandBus>
   let verificationCodeRepo: jest.Mocked<VerificationCodeRepositoryContract>
@@ -22,7 +22,7 @@ describe('ValidatOTPLogin', () => {
   beforeEach(async () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
-        ValidateOTPLogin,
+        ValidateOTPLoginUseCase,
         {
           provide: VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,
           useValue: {
@@ -45,7 +45,7 @@ describe('ValidatOTPLogin', () => {
       ],
     }).compile()
 
-    useCase = moduleRef.get(ValidateOTPLogin)
+    useCase = moduleRef.get(ValidateOTPLoginUseCase)
     queryBus = moduleRef.get('QUERY_BUS')
     commandBus = moduleRef.get('COMMAND_BUS')
     verificationCodeRepo = moduleRef.get(
