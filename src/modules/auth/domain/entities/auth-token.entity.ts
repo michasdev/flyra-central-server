@@ -55,4 +55,8 @@ export class AuthTokenEntity extends Entity<TAuthTokenEntityProps> {
   public equals(id: string): boolean {
     return this._id === id
   }
+
+  public getPropsCopy(): TAuthTokenEntityProps {
+    return this.props
+  }
 }

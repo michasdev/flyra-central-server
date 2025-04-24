@@ -90,4 +90,8 @@ export class UserEntity extends Entity<TUserEntityProps> {
   public equals(id: string): boolean {
     return this._id === id
   }
+
+  public getPropsCopy(): TUserEntityProps {
+    return this.props
+  }
 }

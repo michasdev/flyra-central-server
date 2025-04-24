@@ -21,6 +21,7 @@ type Errors =
   | CommonAuthErrors.InvalidOrExpiredCode
   | CommonAuthErrors.UserNotFound
   | CommonAuthErrors.UserNotValidated
+
 export class ValidateOTPLoginUseCase
   implements
     UseCaseContract<
@@ -66,7 +67,7 @@ export class ValidateOTPLoginUseCase
         verificationCode.code === code
       ) {
         const verificationCodeEntity = new VerificationCodeEntity({
-          ...verificationCode,
+          ...verificationCode.getPropsCopy(),
           used: true,
         } as TVerificationCodeEntityProps)
 

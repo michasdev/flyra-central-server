@@ -1,7 +1,11 @@
+import { Exclude } from 'class-transformer'
+
 import { type BaseDomainEntity } from './baseDomainEntity'
 
 export abstract class Entity<T extends BaseDomainEntity> {
+  @Exclude()
   protected readonly _id: string
+  @Exclude()
   protected readonly props: T
 
   public constructor(

@@ -59,8 +59,7 @@ export class ResetPasswordUseCase
       if (user) {
         const userEntity = new UserEntity(
           {
-            ...user,
-            name: user.name,
+            ...user.getPropsCopy(),
             isVerified: true,
             password: await hash(password, 10),
           } as TUserEntityProps,
@@ -68,7 +67,7 @@ export class ResetPasswordUseCase
         )
         const verificationCodeEntity = new VerificationCodeEntity(
           {
-            ...verificationCode,
+            ...verificationCode.getPropsCopy(),
             used: true,
           } as TVerificationCodeEntityProps,
           false,

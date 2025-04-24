@@ -19,11 +19,11 @@ type Errors =
   | CommonAuthErrors.UserNotValidated
   | CommonAuthErrors.UserNotFound
 
-export class SendResetPasswordCodeUseCase
+export class SendResetPasswordUseCase
   implements
     UseCaseContract<
-      SendResetPasswordCodeUseCase.Input,
-      SendResetPasswordCodeUseCase.Output,
+      SendResetPasswordUseCase.Input,
+      SendResetPasswordUseCase.Output,
       Errors
     >
 {
@@ -39,8 +39,8 @@ export class SendResetPasswordCodeUseCase
   async resolve({
     email,
     type,
-  }: UseCaseContract.toInput<SendResetPasswordCodeUseCase.Input>): UseCaseContract.toResult<
-    SendResetPasswordCodeUseCase.Output,
+  }: UseCaseContract.toInput<SendResetPasswordUseCase.Input>): UseCaseContract.toResult<
+    SendResetPasswordUseCase.Output,
     Errors
   > {
     const user = await this.queryBus.execute(new FindUserQuery({ email }))
@@ -85,8 +85,8 @@ export class SendResetPasswordCodeUseCase
   }
 }
 
-export namespace SendResetPasswordCodeUseCase {
-  export const PROVIDER = Symbol('SendResetPasswordCodeUseCase')
+export namespace SendResetPasswordUseCase {
+  export const PROVIDER = Symbol('SendResetPasswordUseCase')
 
   export type Input = {
     email: string

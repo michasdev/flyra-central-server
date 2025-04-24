@@ -9,5 +9,5 @@ export const SwaggerConfig = (app: INestApplication): void => {
     .build()
 
   const document = SwaggerModule.createDocument(app, config)
-  void SwaggerModule.setup('flyra/docs', app, document)
+  void SwaggerModule.setup('docs', app, document)
 }

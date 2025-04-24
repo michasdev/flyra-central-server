@@ -13,7 +13,7 @@ import { SignInCommandHandler } from '@auth/application/handlers/sign-in-command
 import { ValidateJwtHandler } from '@auth/application/handlers/validate-jwt.handler'
 import { ValidateUserHandler } from '@auth/application/handlers/validate-user.handler'
 import { SendLoginCodeUseCase } from '@auth/application/useCases/generation/send-login-code.useCase'
-import { SendResetPasswordCodeUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
+import { SendResetPasswordUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
 import { ResetPasswordUseCase } from '@auth/application/useCases/validation/reset-password.useCase'
 import { SignInUseCase } from '@auth/application/useCases/validation/sign-in.useCase'
 import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
@@ -21,7 +21,11 @@ import { ValidateOTPLoginUseCase } from '@auth/application/useCases/validation/v
 import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
+import { ResetPasswordController } from '@auth/infra/controllers/reset-password/reset-password.controller'
 import { SendLoginCodeController } from '@auth/infra/controllers/send-login-code/send-login-code.controller'
+import { SendResetPasswordController } from '@auth/infra/controllers/send-reset-password/send-reset-password.controller'
+import { SignInController } from '@auth/infra/controllers/sign-in/sign-in.controller'
+import { ValidateOTPLoginController } from '@auth/infra/controllers/validate-otp-login/validate-otp-login.controller'
 import { AuthTokenMapper } from '@auth/infra/database/mappers/auth-token.mapper'
 import { VerificationCodeMapper } from '@auth/infra/database/mappers/verification-code.mapper'
 import { AuthTokenRepository } from '@auth/infra/database/repositories/auth-token.repository'
@@ -46,7 +50,13 @@ import { UserModule } from '@user/user.module'
       signOptions: { expiresIn: ENVIRONMENT.JWT.EXPIRES_IN },
     }),
   ],
-  controllers: [SendLoginCodeController],
+  controllers: [
+    SendLoginCodeController,
+    SendResetPasswordController,
+    ValidateOTPLoginController,
+    SignInController,
+    ResetPasswordController,
+  ],
   providers: [
     {
       provide: AuthTokenMapper.PROVIDER,
@@ -69,8 +79,8 @@ import { UserModule } from '@user/user.module'
       useClass: SendLoginCodeUseCase,
     },
     {
-      provide: SendResetPasswordCodeUseCase.PROVIDER,
-      useClass: SendResetPasswordCodeUseCase,
+      provide: SendResetPasswordUseCase.PROVIDER,
+      useClass: SendResetPasswordUseCase,
     },
     {
       provide: ValidateJwtUseCase.PROVIDER,
@@ -93,8 +103,8 @@ import { UserModule } from '@user/user.module'
       useClass: ResetPasswordUseCase,
     },
     {
-      provide: SendResetPasswordCodeUseCase.PROVIDER,
-      useClass: SendResetPasswordCodeUseCase,
+      provide: SendResetPasswordUseCase.PROVIDER,
+      useClass: SendResetPasswordUseCase,
     },
     {
       provide: APP_GUARD,

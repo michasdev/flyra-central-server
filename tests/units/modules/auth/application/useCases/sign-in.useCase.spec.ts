@@ -2,6 +2,7 @@ import { JwtService } from '@nestjs/jwt'
 import { Test } from '@nestjs/testing'
 import { AuthTokenEntityMocked } from '@tests/mocks/modules/auth/domain/auth-token-entity.mock'
 import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.mock'
+import { instanceToPlain } from 'class-transformer'
 
 import { SignInUseCase } from '@auth/application/useCases/validation/sign-in.useCase'
 import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-repository.contract'
@@ -59,8 +60,8 @@ describe('SignInUseCase', () => {
     expect(result.value).toEqual({
       message: 'Login efetuado com sucesso!',
       success: true,
+      user: instanceToPlain(mockUser),
       token: mockAuthToken.token,
-      user: mockUser,
     })
     expect(authTokenRepository.upsert).not.toHaveBeenCalled()
   })
@@ -80,7 +81,7 @@ describe('SignInUseCase', () => {
       message: 'Login efetuado com sucesso!',
       success: true,
       token: 'test',
-      user: mockUser,
+      user: instanceToPlain(mockUser),
     })
     expect(authTokenRepository.upsert).toHaveBeenCalledWith(
       expect.any(AuthTokenEntity),

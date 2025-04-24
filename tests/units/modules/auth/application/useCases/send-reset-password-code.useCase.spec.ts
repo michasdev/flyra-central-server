@@ -13,14 +13,14 @@ import { UserEntityMocked } from '@tests/mocks/modules/user/domain/user-entity.m
 
 import { CommonAuthErrors } from '@auth/application/errors/common.errors'
 import { ResetPasswordEvent } from '@auth/application/events/reset-password.event'
-import { SendResetPasswordCodeUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
+import { SendResetPasswordUseCase } from '@auth/application/useCases/generation/send-reset-password-code.useCase'
 import { VerificationCodeRepositoryContract } from '@auth/domain/contracts/verification-code-repository.contract'
 import { VerificationCodeEntity } from '@auth/domain/entities/verification-code.entity'
 
 import { UserEntity } from '@user/domain/entities/user.entity'
 
 describe('SendResetPasswordCodeUseCase', () => {
-  let resetPasswordUseCase: SendResetPasswordCodeUseCase
+  let resetPasswordUseCase: SendResetPasswordUseCase
   let queryBus: jest.Mocked<QueryBus>
   let verificationCodeRepository: jest.Mocked<VerificationCodeRepositoryContract>
   let eventBus: jest.Mocked<EventBus<ResetPasswordEvent>>
@@ -31,8 +31,8 @@ describe('SendResetPasswordCodeUseCase', () => {
     const moduleRef = await Test.createTestingModule({
       providers: [
         {
-          provide: SendResetPasswordCodeUseCase.PROVIDER,
-          useClass: SendResetPasswordCodeUseCase,
+          provide: SendResetPasswordUseCase.PROVIDER,
+          useClass: SendResetPasswordUseCase,
         },
         {
           provide: 'QUERY_BUS',
@@ -56,7 +56,7 @@ describe('SendResetPasswordCodeUseCase', () => {
       ],
     }).compile()
 
-    resetPasswordUseCase = moduleRef.get(SendResetPasswordCodeUseCase.PROVIDER)
+    resetPasswordUseCase = moduleRef.get(SendResetPasswordUseCase.PROVIDER)
     queryBus = moduleRef.get('QUERY_BUS')
     verificationCodeRepository = moduleRef.get(
       VerificationCodeRepositoryContract.REPOSITORY_INJECTOR,

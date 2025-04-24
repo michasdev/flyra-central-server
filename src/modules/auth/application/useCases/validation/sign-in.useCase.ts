@@ -1,5 +1,6 @@
 import { Inject } from '@nestjs/common'
 import { JwtService } from '@nestjs/jwt'
+import { instanceToPlain } from 'class-transformer'
 import { randomUUID } from 'node:crypto'
 
 import { UseCaseContract } from '@shared/domain/contracts'
@@ -10,7 +11,7 @@ import { AuthTokenRepositoryContract } from '@auth/domain/contracts/auth-token-r
 import { AuthTokenEntity } from '@auth/domain/entities/auth-token.entity'
 import { TJwtUserDTO } from '@auth/infra/strategies/jwt-user.dto'
 
-import { UserEntity } from '@user/domain/entities/user.entity'
+import { TUserEntityProps, UserEntity } from '@user/domain/entities/user.entity'
 
 type Errors = BaseProjectError
 export class SignInUseCase
@@ -48,7 +49,7 @@ export class SignInUseCase
         message: 'Login efetuado com sucesso!',
         success: true,
         token: jwtToken,
-        user,
+        user: instanceToPlain(user) as TUserEntityProps,
       })
     }
 
@@ -67,7 +68,7 @@ export class SignInUseCase
       message: 'Login efetuado com sucesso!',
       success: true,
       token: jwtToken,
-      user,
+      user: instanceToPlain(user) as TUserEntityProps,
     })
   }
 }
@@ -82,7 +83,7 @@ export namespace SignInUseCase {
   export type Output = {
     message: string
     success: boolean
-    user: UserEntity
+    user: TUserEntityProps
     token: string
   }
 }

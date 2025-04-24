@@ -66,4 +66,8 @@ export class VerificationCodeEntity extends Entity<TVerificationCodeEntityProps>
     const now = new Date()
     return this.props.expiresAt.getTime() < now.getTime()
   }
+
+  public getPropsCopy(): TVerificationCodeEntityProps {
+    return this.props
+  }
 }
