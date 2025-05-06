@@ -1,21 +1,30 @@
-import { Strategy } from 'passport-local'
+import { Inject, Injectable } from '@nestjs/common'
+import { CommandBus } from '@nestjs/cqrs'
 import { PassportStrategy } from '@nestjs/passport'
-import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { ValidateUserUseCase } from '@auth/application/usecases/validateUserUseCase'
-import { CheckResultInterceptor } from '@shared/domain/core/checkResult.interceptor'
-import { UserEntity } from '@user/domain/entities/userEntity'
-import { Result } from '@shared/domain/core'
+import { Strategy } from 'passport-local'
+
+import { ValidateUserCommand } from '@auth/application/commands/validate-user.command'
+import { ValidateUserUseCase } from '@auth/application/useCases/validation/validate-user.useCase'
 
 @Injectable()
 export class LocalStrategy extends PassportStrategy(Strategy) {
-  constructor(private validateUserUseCase: ValidateUserUseCase) {
+  constructor(
+    @Inject('COMMAND_BUS')
+    private readonly commandBus: CommandBus,
+  ) {
     super({
-      usernameField: 'email'
+      usernameField: 'email',
     })
   }
 
-  async validate(email: string, password: string): Promise<Result<UserEntity>> {
-    const user = await this.validateUserUseCase.run({ email, password })
-    return CheckResultInterceptor(user)
+  async validate(
+    email: string,
+    password: string,
+  ): Promise<ValidateUserUseCase.Output> {
+    const user = await this.commandBus.execute(
+      new ValidateUserCommand(email, password),
+    )
+
+    return user
   }
 }

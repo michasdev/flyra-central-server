@@ -3,7 +3,7 @@ export abstract class BaseDomainEntity {
     public createdAt?: Date | null | undefined,
     public updatedAt?: Date | null | undefined,
     public isDeleted?: boolean,
-    public deletedAt?: Date | null | undefined
+    public deletedAt?: Date | null | undefined,
   ) {
     this.createdAt = createdAt ?? new Date()
     this.updatedAt = updatedAt ?? new Date()

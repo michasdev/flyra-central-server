@@ -1,23 +1,24 @@
-import { ENVIRONMENT } from '@config/environment'
+import { LoginCodeGeneratedHandler } from '@mailer/application/handlers/login-code-generated.handler'
+import { ResetPasswordEventHandler } from '@mailer/application/handlers/reset-password.handler'
+import { MailProcessor } from '@mailer/infra/queue/mail.processor'
+import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer'
+import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter'
 import { BullModule } from '@nestjs/bull'
 import { Module } from '@nestjs/common'
-import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer'
+import { CqrsModule } from '@nestjs/cqrs'
 import { join } from 'path'
-import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
-import { MailerController } from '@mailer/presentation/controllers/mailer.controller'
-import { SendValidateAccountEmailUseCase } from '@mailer/application/usecases/sendValidateAccountEmailUseCase'
-import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
 
+import { ENVIRONMENT } from '@main/env/environment'
 @Module({
   imports: [
     BullModule.forRoot({
       redis: {
         host: ENVIRONMENT.REDIS.HOST,
         port: ENVIRONMENT.REDIS.PORT,
-      }
+      },
     }),
     BullModule.registerQueue({
-      name: 'emailSending'
+      name: 'emailSending',
     }),
     NestMailerModule.forRoot({
       transport: {
@@ -26,19 +27,25 @@ import { EmailProcessor } from '@mailer/infra/bull/processors/email.processor'
         secure: true,
         auth: {
           user: ENVIRONMENT.EMAIL.USERNAME,
-          pass: ENVIRONMENT.EMAIL.PASSWORD
-        }
+          pass: ENVIRONMENT.EMAIL.PASSWORD,
+        },
       },
       defaults: {
-        from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>` // E-mail que aparecerá no "De"
+        from: `"Flyra - Não Responda" <${ENVIRONMENT.EMAIL.USERNAME}>`, // E-mail que aparecerá no "De"
       },
       template: {
-        dir: join(__dirname, 'presentation', 'templates'),
+        dir: join(__dirname, 'infra', 'templates'),
         adapter: new HandlebarsAdapter(),
       },
-    })
+    }),
+    CqrsModule,
   ],
-  controllers: [MailerController],
-  providers: [SendValidateAccountEmailUseCase, EmailProcessor]
+  controllers: [],
+  providers: [
+    MailProcessor,
+    LoginCodeGeneratedHandler,
+    ResetPasswordEventHandler,
+  ],
+  exports: [],
 })
 export class MailerModule {}

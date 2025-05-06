@@ -1,33 +1,52 @@
 {
-  "compilerOptions": {
-    "module": "commonjs",
-    "declaration": true,
-    "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "allowSyntheticDefaultImports": true,
-    "target": "ES2021",
-    "sourceMap": true,
-    "outDir": "./dist",
-    "baseUrl": "./",
-    "incremental": true,
-    "skipLibCheck": true,
-    "strictNullChecks": true,
-    "noImplicitAny": false,
-    "strictBindCallApply": false,
-    "forceConsistentCasingInFileNames": false,
-    "noFallthroughCasesInSwitch": false,
-    "strictPropertyInitialization": false,
-    "paths": {
-      "@shared/*": ["src/shared/*"],
-      "@config/*": ["src/config/*"],
-      "@test/*": ["src/test/*"],
-      "@auth/*": ["src/modules/auth/*"],
-      "@user/*": ["src/modules/user/*"],
-      "@database/*": ["src/modules/database/*"],
-      "@mailer/*": ["src/modules/mailer/*"]
+    "ts-node": {
+      "require": [
+        "tsconfig-paths/register"
+      ],
+      "compilerOptions": {
+        "module": "CommonJS",
+        "typeRoots": ["./node_modules/@types", "./src/@types"]
+      },
     },
-    "strict": true
-  },
-  "exclude": ["node_modules", "dist"]
-}
+    "compilerOptions": {
+      "sourceMap": true,
+      "module": "ESNext",
+      "target": "ESNext",
+      "moduleResolution": "node",
+      "allowJs": true,
+      "outDir": "./dist",
+      "rootDir": ".",
+      "removeComments": true,
+      "typeRoots": [
+        "./node_modules/@types", 
+        "./src/@types"
+      ],
+      "esModuleInterop": true,
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true,
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "baseUrl": "./",
+      "strict": true,
+      "paths": {
+        "@tests/*": ["tests/*"],
+        "@main/*": ["src/main/*"],
+        "@shared/*": ["src/shared/*"],
+        "@auth/*": ["src/modules/auth/*"],
+        "@user/*": ["src/modules/user/*"],
+        "@mailer/*": ["src/modules/mailer/*"],
+      }
+    },
+    "include": [
+      "src/**/*.ts",
+      "tests/**/*.ts",
+      "jest.config.ts",
+      "jest.integration.config.ts",
+      "src/@types/**/*"
+     ],
+    "exclude": [
+      "node_modules",
+      "**/*.html",
+      "indexes"
+    ]
+  }

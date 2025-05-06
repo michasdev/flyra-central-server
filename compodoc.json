@@ -1,0 +1,17 @@
+{
+  "includes": "src/main/docs",
+  "exclude": [],
+  "navTabConfig": [],
+  "tsconfig": "tsconfig.doc.json",
+  "includesName": "Documentation",
+  "assetsFolder": "./assets",
+  "extTheme": "./public/themes",
+  "customFavicon": "./assets/fav.png",
+  "output": "./documentation",
+  "disableDependencies": true,
+  "disableProperties": true,
+  "serve": true,
+  "port": 8080,
+  "hideGenerator": true,
+  "name": "Docs - Flyra Central Server"
+}
