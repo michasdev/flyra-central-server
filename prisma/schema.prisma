@@ -9,12 +9,12 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mongodb"
   url      = env("DATABASE_URL")
 }
 
 model Logs {
-  id            String   @id @unique @default(uuid())
+  id            String   @id @default(uuid()) @map("_id")
   runner        String
   startTime     String
   totalTime     String?
@@ -25,7 +25,6 @@ model Logs {
   failed        Int      @default(0)
   errorMessages String[] @default([])
 
-  @@index([id])
   @@index([runner])
   @@index([startTime])
   @@index([totalTime])
@@ -33,7 +32,7 @@ model Logs {
 }
 
 model User {
-  id         String   @id @default(cuid())
+  id         String   @id @default(cuid()) @map("_id")
   name       String
   email      String   @unique
   password   String
@@ -52,7 +51,7 @@ model User {
 }
 
 model AuthToken {
-  id        String  @id @default(cuid())
+  id        String  @id @default(cuid()) @map("_id")
   userId    String
   token     String  @unique
   isRevoked Boolean @default(false)
@@ -63,11 +62,12 @@ model AuthToken {
 
   user User @relation(fields: [userId], references: [id])
 
+  @@index([userId])
   @@map("auth_token")
 }
 
 model VerificationCodes {
-  id     String               @id @default(cuid())
+  id     String               @id @default(cuid()) @map("_id")
   userId String
   code   String
   type   VerificationCodeType
@@ -75,9 +75,13 @@ model VerificationCodes {
 
   expiresAt DateTime
   createdAt DateTime @default(now())
-
+  
   user User @relation(fields: [userId], references: [id])
 
+  @@index([type])
+  @@index([userId])
+  @@index([expiresAt])
+  @@index([code])
   @@map("verification_codes")
 }
 

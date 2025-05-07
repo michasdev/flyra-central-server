@@ -32,6 +32,8 @@
     "migrate:qas": "dotenv -e .env.qas -- npx prisma migrate deploy-qas",
     "migrate:prd": "dotenv -e .env.production -- npx prisma migrate deploy-prd",
     "prisma:studio": "dotenv -e .env.development -- npx prisma studio",
+    "prisma:pull": "dotenv -e .env.development -- npx prisma db pull",
+    "prisma:push": "dotenv -e .env.development -- npx prisma db push",
     "docker:up": "docker compose --env-file .env.development up -d",
     "docker:down": "docker compose down",
     "docker:prune": "docker compose down -v"
