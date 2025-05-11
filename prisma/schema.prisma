@@ -46,6 +46,9 @@ model User {
   organizationId    String
   AuthToken         AuthToken[]
   VerificationCodes VerificationCodes[]
+  Organization      Organization        @relation(fields: [organizationId], references: [id])
+  Team              Team?               @relation(fields: [teamId], references: [id])
+  teamId            String?
 
   @@map("users")
 }
@@ -75,7 +78,7 @@ model VerificationCodes {
 
   expiresAt DateTime
   createdAt DateTime @default(now())
-  
+
   user User @relation(fields: [userId], references: [id])
 
   @@index([type])
@@ -85,17 +88,31 @@ model VerificationCodes {
   @@map("verification_codes")
 }
 
-// model Organization {
-//   id          String  @id @default(cuid())
-//   name        String
-//   description String?
+model Organization {
+  id          String   @id @default(cuid()) @map("_id")
+  name        String   @unique
+  description String
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  teams       Team[]
+  users       User[]
+}
 
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-//   users     User[]
+model Team {
+  id             String       @id @default(cuid()) @map("_id")
+  name           String // Nome da equipe (ex: "Pirituba", "Jaraguá")
+  description    String?
+  region         String // Região de atuação (ex: "SP", "AM")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  organizationId String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  users          User[]
 
-//   @@map("organizations")
-// }
+  // Garante que não haja equipes duplicadas na mesma organização
+  @@unique([organizationId, name])
+}
 
 enum UserRole {
   ORG_ADMIN
