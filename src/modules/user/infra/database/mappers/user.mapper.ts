@@ -18,6 +18,7 @@ export class UserMapper implements IMapperContract<PrismaUser, UserEntity> {
       updatedAt: target.updatedAt,
       deletedAt: target.deletedAt,
       organizationId: target.organizationId,
+      teamIDs: target.teamIDs,
     }
   }
 
@@ -33,6 +34,7 @@ export class UserMapper implements IMapperContract<PrismaUser, UserEntity> {
       updatedAt: target.updatedAt,
       deletedAt: target.deletedAt,
       organizationId: target.organizationId,
+      teamIDs: target.teamIDs,
     })
   }
 }

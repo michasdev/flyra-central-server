@@ -15,6 +15,7 @@ export type TUserEntityProps = {
   updatedAt: Date
   deletedAt: Date | null
   organizationId: string
+  teamIDs: string[]
 } & BaseDomainEntity
 
 export class UserEntity extends Entity<TUserEntityProps> {
@@ -50,6 +51,11 @@ export class UserEntity extends Entity<TUserEntityProps> {
   @Exclude()
   public get isVerified(): boolean {
     return this.props.isVerified
+  }
+
+  @Expose()
+  public get teamIDs(): string[] {
+    return this.props.teamIDs || []
   }
 
   @Expose()

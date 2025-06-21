@@ -38,7 +38,6 @@ model User {
   password   String
   role       UserRole @default(ORG_OBSERVER)
   isVerified Boolean  @default(false)
-  // organization Organization? @relation(fields: [organizationId], references: [id])
 
   createdAt         DateTime            @default(now())
   updatedAt         DateTime            @updatedAt
@@ -46,9 +45,10 @@ model User {
   organizationId    String
   AuthToken         AuthToken[]
   VerificationCodes VerificationCodes[]
-  Organization      Organization        @relation(fields: [organizationId], references: [id])
-  Team              Team?               @relation(fields: [teamId], references: [id])
-  teamId            String?
+  organization      Organization        @relation(fields: [organizationId], references: [id])
+  teamIDs           String[]            @default([])
+  teams             Team[]              @relation(fields: [teamIDs], references: [id])
+  userTeamsProps     UserTeamProps[]
 
   @@map("users")
 }
@@ -97,18 +97,39 @@ model Organization {
   updatedAt   DateTime @updatedAt
   teams       Team[]
   users       User[]
+
+  @@map("organizations")
+}
+
+model UserTeamProps {
+  id        String       @id @default(cuid()) @map("_id")
+  teamRole  UserTeamRole
+  userId    String
+  teamId    String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+  team Team @relation(fields: [teamId], references: [id])
+
+  @@index([userId])
+  @@index([teamId])
+  @@map("user_team_props")
 }
 
 model Team {
-  id             String       @id @default(cuid()) @map("_id")
+  id             String          @id @default(cuid()) @map("_id")
   name           String // Nome da equipe (ex: "Pirituba", "Jaraguá")
   description    String?
   region         String // Região de atuação (ex: "SP", "AM")
-  organization   Organization @relation(fields: [organizationId], references: [id])
+  organization   Organization    @relation(fields: [organizationId], references: [id])
   organizationId String
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-  users          User[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  deletedAt      DateTime?
+  userIDs        String[]        @default([])
+  users          User[]          @relation(fields: [userIDs], references: [id])
+  UserTeamProps  UserTeamProps[]
 
   // Garante que não haja equipes duplicadas na mesma organização
   @@unique([organizationId, name])
@@ -119,6 +140,11 @@ enum UserRole {
   ORG_OPERATOR
   ORG_OBSERVER
   SYSTEM_ADMIN
+}
+
+enum UserTeamRole {
+  TEAM_ADMIN
+  COMMON_USER
 }
 
 enum VerificationCodeType {
