@@ -24,7 +24,6 @@ export class BroadcastGateway
   ) {}
 
   async handleConnection(client: Socket) {
-    console.log('connection stablished', client.id)
     this.clients.add(client.id)
     const cachedMessages = await this.queryBus.execute(
       new CachedBroadcastQuery(),
@@ -45,24 +44,12 @@ export class BroadcastGateway
   }
 
   broadcast(message: BroadcastMessageEntity): boolean {
-    console.log(this.clients.size, this.clients)
     if (this.clients.size === 0) return false
-    try {
-      console.log('New Socketed', {
-        topic: message.topic,
-        data: message.data,
-        createdAt: message.createdAt,
-      })
-      this.server.emit('data', {
-        topic: message.topic,
-        data: message.data,
-        createdAt: message.createdAt,
-      })
-    } catch (err) {
-      console.log('Websocket Error: ', err)
-    } finally {
-      console.log('Websocket sent')
-    }
+    this.server.emit('data', {
+      topic: message.topic,
+      data: message.data,
+      createdAt: message.createdAt,
+    })
     return true
   }
 }
