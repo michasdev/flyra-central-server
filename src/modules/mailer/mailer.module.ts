@@ -1,6 +1,3 @@
-import { LoginCodeGeneratedHandler } from '@mailer/application/handlers/login-code-generated.handler'
-import { ResetPasswordEventHandler } from '@mailer/application/handlers/reset-password.handler'
-import { MailProcessor } from '@mailer/infra/queue/mail.processor'
 import { MailerModule as NestMailerModule } from '@nestjs-modules/mailer'
 import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter'
 import { BullModule } from '@nestjs/bull'
@@ -9,6 +6,10 @@ import { CqrsModule } from '@nestjs/cqrs'
 import { join } from 'path'
 
 import { ENVIRONMENT } from '@main/env/environment'
+
+import { LoginCodeGeneratedHandler } from '@mailer/application/handlers/login-code-generated.handler'
+import { ResetPasswordEventHandler } from '@mailer/application/handlers/reset-password.handler'
+import { MailProcessor } from '@mailer/infra/queue/mail.processor'
 @Module({
   imports: [
     BullModule.forRoot({

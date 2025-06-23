@@ -31,6 +31,7 @@ const config: Config = {
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
     '@user/(.*)': '<rootDir>/src/modules/user/$1',
     '@mailer/(.*)': '<rootDir>/src/modules/mailer/$1',
+    '@drone/(.*)': '<rootDir>/src/modules/drone/$1',
   },
   testRegex: ['.+\\.test\\.ts$'],
   modulePaths: ['<rootDir>', '/home/some/other/path'],

@@ -1,4 +1,3 @@
-import { MailerModule } from '@mailer/mailer.module'
 import { Module } from '@nestjs/common'
 import { APP_GUARD } from '@nestjs/core'
 import { CqrsModule } from '@nestjs/cqrs'
@@ -38,6 +37,8 @@ import { JwtStrategy } from '@auth/infra/strategies/jwt.strategy'
 import { LocalStrategy } from '@auth/infra/strategies/local.strategy'
 
 import { UserModule } from '@user/user.module'
+
+import { MailerModule } from '@mailer/mailer.module'
 
 @Module({
   imports: [

@@ -45,6 +45,8 @@ const rules = {
         '/^@shared/',
         '/^@auth/',
         '/^@user/',
+        '/^@drone/',
+        '/^@mailer/',
         'parent',
         'sibling',
         'index',

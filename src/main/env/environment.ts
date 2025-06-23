@@ -8,6 +8,11 @@ export const ENVIRONMENT = {
     USER: get('POSTGRES_USER').required().asString(),
     NAME: get('POSTGRES_DB').required().asString(),
   },
+  RABBITMQ: {
+    URL: get('RABBITMQ_URL').required().asString(),
+    USER: get('RABBITMQ_USER').required().asString(),
+    PASSWORD: get('RABBITMQ_PASSWORD').required().asString(),
+  },
   LOGS: {
     SENTRY_DNS: get('SENTRY_DNS').asString(),
     ENABLED: get('LOG_ENABLED').default('false').asBool().valueOf(),

@@ -7,6 +7,7 @@ const config: Config = {
     '@main/(.*)': '<rootDir>/src/main/$1',
     '@shared/(.*)': '<rootDir>/src/shared/$1',
     '@auth/(.*)': '<rootDir>/src/modules/auth/$1',
+    '@drone/(.*)': '<rootDir>/src/modules/drone/$1',
     '@user/(.*)': '<rootDir>/src/modules/user/$1',
     '@mailer/(.*)': '<rootDir>/src/modules/mailer/$1',
   },

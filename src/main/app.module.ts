@@ -1,4 +1,3 @@
-import { MailerModule } from '@mailer/mailer.module'
 import { HttpModule } from '@nestjs/axios'
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
@@ -12,6 +11,10 @@ import { SharedModule } from '@shared/shared.module'
 import { AuthModule } from '@auth/auth.module'
 
 import { UserModule } from '@user/user.module'
+
+import { DroneModule } from '@drone/drone.module'
+
+import { MailerModule } from '@mailer/mailer.module'
 
 import { HealthController } from './healthCheck/heathCheck.controller'
 
@@ -27,6 +30,7 @@ import { HealthController } from './healthCheck/heathCheck.controller'
     UserModule,
     AuthModule,
     MailerModule,
+    DroneModule,
   ],
   controllers: [HealthController],
   providers: [],

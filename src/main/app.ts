@@ -1,5 +1,6 @@
 import { Logger, ValidationPipe } from '@nestjs/common'
 import { AbstractHttpAdapter, HttpAdapterHost } from '@nestjs/core'
+import { MicroserviceOptions, Transport } from '@nestjs/microservices'
 import { NestFastifyApplication } from '@nestjs/platform-fastify'
 import 'colors'
 import {
@@ -49,6 +50,7 @@ export class AppComponent {
     this.useSecurityHeaders()
     this.useCaptureExceptions(app.get(HttpAdapterHost))
     this.registerValidators()
+    this.registerMicroservices()
   }
 
   public getInstance(): NestFastifyApplication<RawServerDefault> {
@@ -106,6 +108,17 @@ export class AppComponent {
     this.#appLogger.log('Validators registered')
   }
 
+  private registerMicroservices(): void {
+    void this.app.connectMicroservice<MicroserviceOptions>({
+      transport: Transport.RMQ,
+      options: {
+        urls: [ENVIRONMENT.RABBITMQ.URL],
+        queue: 'data_queue',
+        queueOptions: { durable: false },
+      },
+    })
+  }
+
   public registerEnvironmentVariables(): void {
     this.#appLogger.log(
       '=============== ENVIRONMENT VARIABLES ==============='.blue,
@@ -131,6 +144,7 @@ export class AppComponent {
   }
 
   public async listen(port = ENVIRONMENT.PORT): Promise<this> {
+    await this.app.startAllMicroservices()
     void (await this.app.listen(port, '0.0.0.0', () => {
       this.#appLogger.log(
         `Application is running is litenning on ${port} when in ${hostname}`,

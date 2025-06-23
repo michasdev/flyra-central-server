@@ -85,6 +85,21 @@ model VerificationCodes {
   @@map("verification_codes")
 }
 
+model Drone {
+  id          String   @id @default(cuid()) @map("_id")
+  name        String
+  description String?
+  status      String   @default("offline")
+  lastSeen    DateTime?
+  teamId     String?
+  organizationId String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("drones")
+}
+
 // model Organization {
 //   id          String  @id @default(cuid())
 //   name        String
