@@ -1,1 +1,1 @@
-npx lint-staged
+npm run format-commit && npx lint-staged

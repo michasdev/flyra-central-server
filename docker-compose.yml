@@ -1,15 +1,46 @@
-version: "3.8"
-
 services:
-  postgres:
-    container_name: flyra-pg
-    image: postgres
+  # postgres:
+  #   container_name: flyra-pg
+  #   image: postgres
+  #   ports:
+  #     - "5432:5432"
+  #   env_file:
+  #     - .env.development
+  #   environment:
+  #     POSTGRES_USER: ${POSTGRES_USER}
+  #     POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+  #     POSTGRES_DB: ${POSTGRES_DB}
+  #     PGDATA: /data/postgres
+  #   volumes: 
+  #     - ./data/pg:/data/postgres
+  redis:
+    container_name: flyra-redis
+    image: redis:latest
     ports:
-      - "5432:5432"
+      - "6379:6379"
+  rabbitmq:
+    image: rabbitmq:latest
+    container_name: rabbitmq
+    restart: always
+    ports:
+      - 5672:5672
+      - 15672:15672
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
-      PGDATA: /data/postgres
-    volumes: 
-      - ./data/pg:/data/postgres
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    configs:
+      - source: rabbitmq-plugins
+        target: /etc/rabbitmq/enabled_plugins
+    volumes:
+      - rabbitmq-lib:/var/lib/rabbitmq/
+      - rabbitmq-log:/var/log/rabbitmq
+      
+configs:
+  rabbitmq-plugins:
+    content: "[rabbitmq_management]."  
+      
+volumes:
+  rabbitmq-lib:
+    driver: local
+  rabbitmq-log:
+    driver: local

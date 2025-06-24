@@ -1,0 +1,11 @@
+[
+  {
+    "file": "../../modules/auth/domain/docs/auth.md",
+    "title": "Autenticação"
+  },
+  {
+    "title": "Casos de uso",
+    "file": "../../application/docs/useCases.md",
+    "children": []
+  }
+]

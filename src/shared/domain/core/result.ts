@@ -7,12 +7,12 @@ export class Result<T> {
   public constructor(isSuccess: boolean, error?: T | string | null, value?: T) {
     if (isSuccess && error) {
       throw new Error(
-        'InvalidOperation: A result cannot be successful and contain an error'
+        'InvalidOperation: A result cannot be successful and contain an error',
       )
     }
     if (!isSuccess && !error) {
       throw new Error(
-        'InvalidOperation: A failing result needs to contain an error message'
+        'InvalidOperation: A failing result needs to contain an error message',
       )
     }
 
@@ -23,11 +23,11 @@ export class Result<T> {
     Object.freeze(this)
   }
 
-  public getResult(): T {
+  public getResult() {
     if (!this.isSuccess) {
       throw new Error(
-        'Can not get the value of an error result. Use errorValue instead, val: ' +
-          this._value
+        ('Can not get the value of an error result. Use errorValue instead, val: ' +
+          this._value) as any,
       )
     }
     return this._value

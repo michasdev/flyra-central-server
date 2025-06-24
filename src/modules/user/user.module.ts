@@ -1,13 +1,35 @@
 import { Module } from '@nestjs/common'
-import { UserController } from '@user/presentation/controllers/user.controller'
-import { DatabaseModule } from '@database/database.module'
-import { CreateUserUseCase } from '@user/application/usecases/createUserUseCase'
-import { FindUserUseCase } from '@user/application/usecases/find-user'
+import { CqrsModule } from '@nestjs/cqrs'
+
+import { SharedModule } from '@shared/shared.module'
+
+import { FindUserHandler } from '@user/application/handlers/find-user.handler'
+import { UpdateUserHandler } from '@user/application/handlers/update-user.handler'
+import { UserMapper } from '@user/infra/database/mappers/user.mapper'
+import { UserRepository } from '@user/infra/database/repositories/user.repository'
+
+import { UserRepositoryContract } from './domain/contracts/repositories/user-repository.contract'
 
 @Module({
-  controllers: [UserController],
-  providers: [CreateUserUseCase, FindUserUseCase],
-  imports: [DatabaseModule],
-  exports: [FindUserUseCase]
+  imports: [SharedModule, CqrsModule],
+  controllers: [],
+  providers: [
+    {
+      provide: UserMapper.PROVIDER,
+      useClass: UserMapper,
+    },
+    {
+      provide: UserRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: UserRepository,
+    },
+    FindUserHandler,
+    UpdateUserHandler,
+  ],
+  exports: [
+    {
+      provide: UserRepositoryContract.REPOSITORY_INJECTOR,
+      useClass: UserRepository,
+    },
+  ],
 })
 export class UserModule {}

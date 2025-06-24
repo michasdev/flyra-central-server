@@ -1,56 +1,49 @@
-import { ExtractJwt, Strategy } from 'passport-jwt'
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common'
+import { CommandBus } from '@nestjs/cqrs'
 import { PassportStrategy } from '@nestjs/passport'
-import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { IUserPayload } from '@auth/domain/models/userPayload.model'
-import { ENVIRONMENT } from '@config/environment'
-import { FindUserUseCase } from '@user/application/usecases/find-user'
-import { ValidateTokenUseCase } from '@auth/application/usecases/validateTokenUseCase'
-import { Request } from 'express'
+import { FastifyRequest } from 'fastify'
+import { ExtractJwt, Strategy } from 'passport-jwt'
+
+import { ENVIRONMENT } from '@main/env/environment'
+
+import { ValidateJwtCommand } from '@auth/application/commands/validate-jwt.command'
+import { ValidateJwtUseCase } from '@auth/application/useCases/validation/validate-jwt.useCase'
+import { TJwtUserDTO } from '@auth/infra/strategies/jwt-user.dto'
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
   constructor(
-    private readonly findUserUseCase: FindUserUseCase,
-    private readonly validateTokenUseCase: ValidateTokenUseCase
+    @Inject('COMMAND_BUS')
+    private readonly commandBus: CommandBus,
   ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
       secretOrKey: ENVIRONMENT.JWT.SECRET,
-      passReqToCallback: true
+      passReqToCallback: true,
     })
   }
-
-  async validate(req: Request, { sub, ...payload }: IUserPayload) {
+  async validate(req: FastifyRequest, payload: TJwtUserDTO) {
     const authHeader = req.headers['authorization']
     if (!authHeader) {
-      throw new UnauthorizedException('Authorization header not found')
+      throw new UnauthorizedException({
+        message: 'Authorization header not found',
+      })
     }
 
     const rawToken = authHeader.split(' ')[1]
-    const user = await this.findUserUseCase.run({ id: sub })
+    const output: ValidateJwtUseCase.Output = await this.commandBus.execute(
+      new ValidateJwtCommand(rawToken, payload.sub),
+    ) // se der erro ja cai no throw desse metodo
 
-    if (user.isLeft()) {
-      throw new UnauthorizedException('User not found')
-    }
-
-    const isValidJwt = await this.validateTokenUseCase.run({
-      token: rawToken,
-      userId: sub
-    })
-    
-    if (isValidJwt.isLeft()) {
-      throw new UnauthorizedException(isValidJwt.value.errorValue().message)
-    }
-
-    const { email, name, organizationId, role } = user.value.getResult().user
+    const { email, name, organizationId, role } = output.user
     const jwtPayloadUser = {
-      id: sub,
+      id: payload.sub,
       email,
       name,
       organizationId,
       role,
-      createdAt: payload.createdAt
+      createdAt: payload.createdAt,
     }
 
     return jwtPayloadUser
