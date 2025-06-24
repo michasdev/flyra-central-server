@@ -1,9 +1,12 @@
 import { Result, ValueObject } from '@shared/domain/core'
 
 export type TStatusTopicProps = {
-  ramUsage: number
   cpuUsage: number
+  ramUsage: number
   diskUsage: number
+  wifiSignal: number | null
+  cpuTemp: number | null
+  uptime: number
 }
 
 export class StatusTopicValueObject extends ValueObject<TStatusTopicProps> {
