@@ -11,7 +11,7 @@ export class BME280TopicValueObject extends ValueObject<TBME280TopicProps> {
     super(props)
   }
 
-  public get topic(): 'bme280' | 'gps' | 'status' | 'detection' {
+  public get topic(): 'bme280' | 'gps' | 'status' | 'alert' {
     return 'bme280'
   }
 

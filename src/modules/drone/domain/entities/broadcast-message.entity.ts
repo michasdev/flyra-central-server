@@ -4,11 +4,17 @@ import { StatusTopicValueObject } from 'src/modules/drone/domain/value-objects/s
 
 import { BaseDomainEntity, Entity } from '@shared/domain/core'
 
+import { AlertTopicValueObject } from '../value-objects/alert-topic.value-object'
+
 export type TBroadcastMessageEntityProps = {
   id: string
   droneId: string
-  topic: 'bme280' | 'status' | 'gps'
-  data: BME280TopicValueObject | StatusTopicValueObject
+  topic: 'bme280' | 'status' | 'gps' | 'alert'
+  data:
+    | BME280TopicValueObject
+    | StatusTopicValueObject
+    | AlertTopicValueObject
+    | any
   createdAt: Date
   updatedAt: Date
 } & BaseDomainEntity
@@ -29,12 +35,16 @@ export class BroadcastMessageEntity extends Entity<TBroadcastMessageEntityProps>
   }
 
   @Expose()
-  public get topic(): 'bme280' | 'gps' | 'status' | 'detection' {
+  public get topic(): 'bme280' | 'gps' | 'status' | 'alert' {
     return this.props.topic
   }
 
   @Expose()
-  public get data(): BME280TopicValueObject | StatusTopicValueObject | any {
+  public get data():
+    | BME280TopicValueObject
+    | StatusTopicValueObject
+    | AlertTopicValueObject
+    | any {
     return this.props.data
   }
 

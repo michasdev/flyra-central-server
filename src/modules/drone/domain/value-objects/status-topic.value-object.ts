@@ -14,7 +14,7 @@ export class StatusTopicValueObject extends ValueObject<TStatusTopicProps> {
     super(props)
   }
 
-  public get topic(): 'bme280' | 'gps' | 'status' | 'detection' {
+  public get topic(): 'bme280' | 'gps' | 'status' | 'alert' {
     return 'status'
   }
 
