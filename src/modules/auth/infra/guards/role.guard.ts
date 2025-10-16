@@ -24,6 +24,11 @@ export class RoleGuard implements CanActivate {
     ])
 
     const request = context.switchToHttp().getRequest()
+    const route = request.route?.path || request.url
+
+    if (route === '/alerts/upload-image') {
+      return true
+    }
     const user = request.user
     if (!user) return false
 

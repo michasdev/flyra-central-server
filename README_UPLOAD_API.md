@@ -186,3 +186,4 @@ def upload_alert_image(image_base64, alert_time):
 - Reduza o tamanho da imagem
 - Verifique a conexão de rede
 - Considere comprimir a imagem antes do upload
+
