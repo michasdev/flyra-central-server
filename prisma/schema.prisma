@@ -75,7 +75,7 @@ model VerificationCodes {
 
   expiresAt DateTime
   createdAt DateTime @default(now())
-  
+
   user User @relation(fields: [userId], references: [id])
 
   @@index([type])
@@ -86,12 +86,12 @@ model VerificationCodes {
 }
 
 model Drone {
-  id          String   @id @default(cuid()) @map("_id")
-  name        String
-  description String?
-  status      String   @default("offline")
-  lastSeen    DateTime?
-  teamId     String?
+  id             String    @id @default(cuid()) @map("_id")
+  name           String
+  description    String?
+  status         String    @default("offline")
+  lastSeen       DateTime?
+  teamId         String?
   organizationId String?
 
   createdAt DateTime @default(now())
@@ -111,6 +111,23 @@ model Drone {
 
 //   @@map("organizations")
 // }
+
+model Alert {
+  id         String   @id @default(cuid()) @map("_id")
+  time       DateTime @default(now())
+  type       AlertType
+  approved   Boolean  @default(false)
+  approvedBy String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum AlertType {
+  Fire
+  Smoke
+  FireAndSmoke @map("Fire+Smoke")
+}
 
 enum UserRole {
   ORG_ADMIN
