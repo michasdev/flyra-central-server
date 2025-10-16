@@ -106,7 +106,7 @@ export class GetAlertImageController {
         imageUrl: `/alerts/${params.id}/image`,
         alertId: params.id,
       })
-    } catch (error) {
+    } catch (error: any) {
       throw new Error(error.message || 'Erro ao buscar URL da imagem')
     }
   }

@@ -1,8 +1,10 @@
 import {
   ClassSerializerInterceptor,
   Controller,
+  HttpException,
   Inject,
   Patch,
+  Param,
   UseInterceptors,
 } from '@nestjs/common'
 import { CommandBus } from '@nestjs/cqrs'
@@ -44,8 +46,11 @@ export class ApproveAlertController {
         new ApproveAlertCommand(params.alertId, user.sub),
       )
       return BaseProjectAccept.OK(alert)
-    } catch (error) {
-      return BaseProjectAccept.BAD_REQUEST(error.message)
+    } catch (error: any) {
+      return new HttpException(
+        error && error.message ? error.message : 'error approveAlert',
+        500,
+      )
     }
   }
 }
