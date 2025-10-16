@@ -8,7 +8,7 @@ export class UploadAlertImageDTO {
   })
   @IsString()
   @IsNotEmpty()
-  imageBase64: string
+  imageBase64!: string
 
   @ApiProperty({
     description: 'Tempo do alerta (ISO string)',
@@ -16,5 +16,5 @@ export class UploadAlertImageDTO {
   })
   @IsDateString()
   @IsNotEmpty()
-  time: string
+  time!: string
 }

@@ -32,15 +32,16 @@ export class UploadAlertImageController {
 
     if (executeCase.isLeft()) {
       const error = executeCase.value
-      if (error === 'AlertNotFound') {
+      if (error.name === 'AlertNotFound') {
         throw new Error('Alerta não encontrado para o tempo especificado')
       }
-      if (error === 'InvalidImageFormat') {
+      if (error.name === 'InvalidImageFormat') {
         throw new Error('Formato de imagem inválido')
       }
-      if (error === 'FileSystemError') {
+      if (error.name === 'FileSystemError') {
         throw new Error('Erro ao salvar imagem no sistema de arquivos')
       }
+      throw executeCase.value
     }
 
     return BaseProjectAccept.OK<UploadAlertImageUseCase.Output>(
